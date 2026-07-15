@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
 
@@ -22,15 +23,15 @@ public class ApiResponse<T> {
     private T data;
 
     //response for RestAPI
-    public static <T> ApiResponse<T> success(int status, String code, String message, T data) {
+    public static <T> ApiResponse<T> success(String message, T data) {
         return new ApiResponse<>(
-                LocalDateTime.now(), status, true, code,
+                LocalDateTime.now(), HttpStatus.OK.value(), true, HttpStatus.OK.getReasonPhrase(),
                 message, null, data);
     }
 
-    public static <T> ApiResponse<T> success(int status, String code, String message) {
+    public static <T> ApiResponse<T> success(String message) {
         return new ApiResponse<>(
-                LocalDateTime.now(), status, true, code,
+                LocalDateTime.now(), HttpStatus.OK.value(), true, HttpStatus.OK.getReasonPhrase(),
                 message, null, null);
     }
 
