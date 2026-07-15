@@ -1,0 +1,7 @@
+type PageDetails{
+    page:Int!
+    size:Int!
+    hasNext:Boolean!
+    totalElements:Int
+    totalPages:Int
+}

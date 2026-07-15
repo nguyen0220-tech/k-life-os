@@ -1,0 +1,25 @@
+type Query{
+    users(page:Int!, size:Int!):ListUser
+}
+
+type ListUser{
+    data:[User]
+    pageDetails:PageDetails
+}
+
+type User{
+    id:ID!
+    username:String!
+    email:String!
+    phone:String!
+    firstName:String!
+    lastName:String!
+    role:UserRole!
+    visa:Visa!
+    visaExpire:String!
+    topikLevel:TopikLevel!
+    gpa:Float!
+    isBlocked:Boolean!
+    enabled:Boolean!
+    createdAt:String!
+}

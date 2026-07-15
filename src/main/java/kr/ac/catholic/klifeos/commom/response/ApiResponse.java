@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.compoments;
+package kr.ac.catholic.klifeos.commom.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

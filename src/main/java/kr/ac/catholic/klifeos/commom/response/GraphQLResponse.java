@@ -1,15 +1,17 @@
-package kr.ac.catholic.klifeos.compoments;
+package kr.ac.catholic.klifeos.commom.response;
 
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 public class GraphQLResponse<T> {
-    private T data;
+    private List<T> data;
     private PageDetails page;
 
-    public GraphQLResponse( T data,  PageDetails page) {
+    public GraphQLResponse( List<T> data,  PageDetails page) {
         this.data = data;
         this.page = page;
     }

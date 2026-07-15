@@ -56,7 +56,7 @@
 backend
  ├── auth            # 로그인/회원가입 인증 흐름 (JWT 발급 및 검증)
  ├── visa            # 비자 자격 요건 및 허용 근로 시간 검증 엔진
- ├── helper          # 공통 유틸리티 클래스 (Date, String, Validation 등)
+ ├── compoments          # 공통 유틸리티 클래스 (Date, String, Validation 등)
  ├── infrastructure  # 글로벌 설정 (DB Persistence, Security, Global Exception, API 문서화)
  ├── notification    # 알림 발송 서비스 (Email, Push Alert)
  ├── profile         # 사용자 개인 설정, 계정 복구 및 개인정보 관리
