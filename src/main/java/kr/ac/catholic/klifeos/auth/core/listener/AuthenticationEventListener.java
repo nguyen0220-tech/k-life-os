@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.auth.core.listerner;
+package kr.ac.catholic.klifeos.auth.core.listener;
 
 import kr.ac.catholic.klifeos.auth.core.LoginAttemptService;
 import org.springframework.context.event.EventListener;

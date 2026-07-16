@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.infrastructure.exception;
 
 import kr.ac.catholic.klifeos.commom.response.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -150,6 +151,26 @@ public class GlobalExceptionHandler {
                 request.getDescription(false).replace("uri=", "")
         );
 
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(exception);
+    }
+
+
+    //DB Constraint
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(DataIntegrityViolationException e, WebRequest request) {
+        String message = "데이터 제약 조건 오류";
+        String detail = e.getMostSpecificCause().getMessage();
+
+        if (detail.contains("uni_username")) message = "사용중인 아이디입니다.";
+        else if (detail.contains("uni_email")) message = "사용중인 이메일입니다.";
+        else if (detail.contains("uni_phone")) message = "사용중인 휴대폰입니다.";
+
+        ApiResponse<Void> exception = ApiResponse.exception(
+                HttpStatus.CONFLICT.value(),
+                HttpStatus.CONFLICT.getReasonPhrase(),
+                message,
+                request.getDescription(false).replace("uri=", "")
+        );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(exception);
     }
 

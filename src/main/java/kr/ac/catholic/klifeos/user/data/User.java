@@ -80,15 +80,25 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    public User(Long id, String username, String role){
-        this.id = id;
-        this.username = username;
-        this.role = UserRole.valueOf(role);
+    @PrePersist
+    protected void create() {
+        this.isBlocked = false;
+        this.enabled = false;
+        this.createdAt = LocalDateTime.now();
     }
 
-//    @PrePersist
-//    protected void create() {
-//        this.isBlocked = false;
-//        this.createdAt = LocalDateTime.now();
-//    }
+    public void setUserInfo(String username, String password, String email, String phone, String firstName, String lastName,
+                            UserRole role, Visa visa, LocalDate visaExpire, TopikLevel topikLevel, Float gpa) {
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.phone = phone;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.role = role;
+        this.visa = visa;
+        this.visaExpire = visaExpire;
+        this.topikLevel = topikLevel;
+        this.gpa = gpa;
+    }
 }
