@@ -5,7 +5,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import kr.ac.catholic.klifeos.auth.core.AuthService;
 import kr.ac.catholic.klifeos.auth.dto.LoginRequest;
-import kr.ac.catholic.klifeos.auth.dto.LogoutRequest;
 import kr.ac.catholic.klifeos.auth.dto.RegistryRequest;
 import kr.ac.catholic.klifeos.auth.dto.TokenResponse;
 import kr.ac.catholic.klifeos.commom.response.ApiResponse;
@@ -43,8 +42,11 @@ public class AuthController {
         return authService.refreshToken(refreshTokenString, httpResponse);
     }
 
-    @PostMapping("logout")
-    public ApiResponse<String> logout(@RequestBody LogoutRequest request) {
-        return authService.logout(request);
+    @PostMapping("/logout")
+    public ApiResponse<String> logout(
+            @CookieValue(name = "refreshToken", required = false) String refreshToken,
+            HttpServletResponse httpResponse) {
+
+        return authService.logout(refreshToken, httpResponse);
     }
 }

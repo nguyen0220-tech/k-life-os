@@ -7,7 +7,6 @@ import kr.ac.catholic.klifeos.auth.data.AccountVerifyToken;
 import kr.ac.catholic.klifeos.auth.data.AccountVerifyTokenRepository;
 import kr.ac.catholic.klifeos.auth.data.RefreshToken;
 import kr.ac.catholic.klifeos.auth.dto.LoginRequest;
-import kr.ac.catholic.klifeos.auth.dto.LogoutRequest;
 import kr.ac.catholic.klifeos.auth.dto.RegistryRequest;
 import kr.ac.catholic.klifeos.auth.dto.TokenResponse;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
@@ -238,8 +237,17 @@ public class AuthService {
         return ApiResponse.success("refresh token success", response);
     }
 
-    public ApiResponse<String> logout(LogoutRequest request) {
-        refreshTokenService.deleteRefreshToken(request.getRefreshToken());
+    public ApiResponse<String> logout(String refreshToken, HttpServletResponse httpResponse) {
+        refreshTokenService.deleteRefreshToken(refreshToken);
+        if (refreshToken != null) {
+            ResponseCookie cleanCookie = ResponseCookie.from("refreshToken", "")
+                    .httpOnly(true)
+                    .path("/")
+                    .maxAge(0)
+                    .build();
+            httpResponse.addHeader(HttpHeaders.SET_COOKIE, cleanCookie.toString());
+        }
+
         return ApiResponse.success("로그아웃 성공");
     }
 }
