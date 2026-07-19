@@ -1,5 +1,7 @@
 package kr.ac.catholic.klifeos.commom;
 
+import kr.ac.catholic.klifeos.core.domain.User;
+
 public class HelperUtils {
     public static String encodeEmail(String email) {
         StringBuilder rs = new StringBuilder();
@@ -38,5 +40,9 @@ public class HelperUtils {
 
     public static String normalizePhone(String phone) {
         return phone.replaceAll("\\s+", "");
+    }
+
+    public static String extractFullName(User user) {
+        return user.getFirstName() + " " + user.getLastName();
     }
 }

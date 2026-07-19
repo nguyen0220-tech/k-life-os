@@ -7,22 +7,19 @@ import kr.ac.catholic.klifeos.adapter.in.dto.LoginRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.TokenResponse;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.commom.response.ApiResponse;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LoginCommand;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LoginResult;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LoginUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.auth.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("auth")
 @RequiredArgsConstructor
 public class AuthController {
     private final LoginUseCase loginUseCase;
+    private final RefreshTokenUseCase refreshTokenUseCase;
+    private final LogoutUseCase logoutUseCase;
 
     @PostMapping("login")
     public ApiResponse<TokenResponse> login(
@@ -40,12 +37,12 @@ public class AuthController {
                 HelperUtils.normalizeString(loginRequest.getPassword()),
                 deviceId);
 
-        LoginResult loginResult = loginUseCase.execute(command);
+        AuthResult authResult = loginUseCase.execute(command);
 
-        setHttpOnlyCookie(response, loginResult.getRefreshToken());
+        setHttpOnlyCookie(response, authResult.getRefreshToken());
 
         TokenResponse tokenResponse = new TokenResponse(
-                loginResult.getUsername(), loginResult.getAccessToken());
+                authResult.getUsername(), authResult.getAccessToken());
 
         return ApiResponse.success("로그인 성공", tokenResponse);
 
@@ -60,5 +57,39 @@ public class AuthController {
                 .sameSite("Lax")   // Bảo vệ khỏi tấn công CSRF ("Strict" hoặc "Lax")
                 .build();
         httpResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+    }
+
+    @PostMapping("/refresh")
+    public ApiResponse<TokenResponse> refresh(
+            @CookieValue(name = "refreshToken", required = false) String refreshTokenString,
+            HttpServletResponse response) {
+
+        AuthResult authResult = refreshTokenUseCase.execute(refreshTokenString);
+
+        setHttpOnlyCookie(response, authResult.getRefreshToken());
+
+        TokenResponse tokenResponse = new TokenResponse(
+                authResult.getUsername(), authResult.getAccessToken()
+        );
+
+        return ApiResponse.success("성공", tokenResponse);
+    }
+
+    @PostMapping("logout")
+    public ApiResponse<String> logout(
+            @CookieValue(name = "refreshToken", required = false) String refreshTokenString,
+            HttpServletResponse response) {
+
+        String result = logoutUseCase.execute(refreshTokenString);
+        if (refreshTokenString != null) {
+            ResponseCookie cleanCookie = ResponseCookie.from("refreshToken", "")
+                    .httpOnly(true)
+                    .path("/")
+                    .maxAge(0)
+                    .build();
+            response.addHeader(HttpHeaders.SET_COOKIE, cleanCookie.toString());
+        }
+
+        return ApiResponse.success(result);
     }
 }

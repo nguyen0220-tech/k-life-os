@@ -10,5 +10,4 @@ import lombok.Setter;
 public class TokenResponse {
     private String username;
     private String accessToken;
-//    private String refreshToken;
 }

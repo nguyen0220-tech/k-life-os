@@ -13,20 +13,24 @@ import java.time.LocalDateTime;
 @Setter
 public class RefreshToken {
     private String token;
-    private Long userId;
+    private User user;
     private String deviceId;
     private LocalDateTime expiryDate;
     private boolean revoked;
     private LocalDateTime createAt;
 
-    public static RefreshToken create(String token, Long userId, String deviceId) {
+    public static RefreshToken create(String token, User user, String deviceId) {
         return new RefreshToken(
                 token,
-                userId,
+                user,
                 deviceId,
                 LocalDateTime.now().plusDays(3),
                 false,
                 LocalDateTime.now()
         );
+    }
+
+    public boolean isValid() {
+        return !this.isRevoked() && this.getExpiryDate().isAfter(LocalDateTime.now());
     }
 }

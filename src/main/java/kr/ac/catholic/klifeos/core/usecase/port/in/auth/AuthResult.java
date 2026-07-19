@@ -7,7 +7,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
-public class LoginResult {
+public class AuthResult {
     private String username;
     private String accessToken;
     private String refreshToken;

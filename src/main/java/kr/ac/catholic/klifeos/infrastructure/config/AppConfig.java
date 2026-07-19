@@ -1,11 +1,11 @@
 package kr.ac.catholic.klifeos.infrastructure.config;
 
-import kr.ac.catholic.klifeos.core.usecase.LoginUserUseCaseImpl;
+import kr.ac.catholic.klifeos.core.usecase.*;
 import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LoginUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LogoutUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RefreshTokenUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.in.user.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.*;
-import kr.ac.catholic.klifeos.core.usecase.GetUserByIdUseCaseImpl;
-import kr.ac.catholic.klifeos.core.usecase.GetUsersUseCaseImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -37,5 +37,15 @@ public class AppConfig {
                 tokenGeneratorPort,
                 refreshTokenPort
         );
+    }
+
+    @Bean
+    public RefreshTokenUseCase refreshTokenUseCase(RefreshTokenPort refreshTokenPort, TokenGeneratorPort tokenGeneratorPort) {
+        return new RefreshTokenUseCaseImpl(refreshTokenPort, tokenGeneratorPort);
+    }
+
+    @Bean
+    public LogoutUseCase logoutUserUseCase(RefreshTokenPort refreshTokenPort) {
+        return new LogoutUseCaseImpl(refreshTokenPort);
     }
 }
