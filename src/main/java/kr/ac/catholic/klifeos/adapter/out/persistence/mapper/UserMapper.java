@@ -1,0 +1,54 @@
+package kr.ac.catholic.klifeos.adapter.out.persistence.mapper;
+
+
+import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
+import kr.ac.catholic.klifeos.core.domain.User;
+import kr.ac.catholic.klifeos.adapter.in.dto.UserDTO;
+
+@SuppressWarnings("DuplicatedCode")
+public class UserMapper {
+
+    public static UserDTO toDTO(User user) {
+        UserDTO userDTO = new UserDTO();
+
+        userDTO.setId(user.getId());
+        userDTO.setUsername(user.getUsername());
+        userDTO.setEmail(user.getEmail());
+        userDTO.setPhone(user.getPhone());
+        userDTO.setFirstName(user.getFirstName());
+        userDTO.setLastName(user.getLastName());
+        userDTO.setRole(user.getRole());
+        userDTO.setVisa(user.getVisa());
+        userDTO.setVisaExpire(user.getVisaExpire());
+        userDTO.setTopikLevel(user.getTopikLevel());
+        userDTO.setGpa(user.getGpa());
+        userDTO.setBlocked(user.isBlocked());
+        userDTO.setEnabled(user.isEnabled());
+        userDTO.setCreatedAt(user.getCreatedAt());
+
+        return userDTO;
+    }
+
+    public static User toDomain(UserJpaEntity entity) {
+        User user = new User();
+
+        user.setId(entity.getId());
+        user.setUsername(entity.getUsername());
+        user.setPassword(entity.getPassword());
+        user.setEmail(entity.getEmail());
+        user.setPhone(entity.getPhone());
+        user.setFirstName(entity.getFirstName());
+        user.setLastName(entity.getLastName());
+        user.setRole(entity.getRole());
+        user.setVisa(entity.getVisa());
+        user.setVisaExpire(entity.getVisaExpire());
+        user.setTopikLevel(entity.getTopikLevel());
+        user.setGpa(entity.getGpa());
+        user.setBlocked(entity.isBlocked());
+        user.setEnabled(entity.isEnabled());
+        user.setCreatedAt(entity.getCreatedAt());
+
+        return user;
+    }
+
+}

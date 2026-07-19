@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.infrastructure.exception.graphql.strategy;
 
-import kr.ac.catholic.klifeos.infrastructure.exception.BadRequestException;
+import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import graphql.GraphQLError;
 import graphql.GraphqlErrorBuilder;
 import graphql.schema.DataFetchingEnvironment;

@@ -1,11 +1,11 @@
 //package kr.ac.catholic.klifeos.commom;
 //
 //import jakarta.annotation.PostConstruct;
-//import kr.ac.catholic.klifeos.user.constant.TopikLevel;
-//import kr.ac.catholic.klifeos.user.constant.UserRole;
-//import kr.ac.catholic.klifeos.user.constant.Visa;
-//import kr.ac.catholic.klifeos.user.data.User;
-//import kr.ac.catholic.klifeos.user.data.UserRepository;
+//import kr.ac.catholic.klifeos.adapter.out.persistence.SDataUserRepository;
+//import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
+//import kr.ac.catholic.klifeos.core.constant.TopikLevel;
+//import kr.ac.catholic.klifeos.core.constant.UserRole;
+//import kr.ac.catholic.klifeos.core.constant.Visa;
 //import lombok.RequiredArgsConstructor;
 //import org.springframework.security.crypto.password.PasswordEncoder;
 //import org.springframework.stereotype.Component;
@@ -18,11 +18,11 @@
 //public class DataGenerate {
 //
 //    private final PasswordEncoder passwordEncoder;
-//    private final UserRepository userRepository;
+//    private final SDataUserRepository userRepository;
 //
 //    @PostConstruct
 //    public void init() {
-//        User admin = new User();
+//        UserJpaEntity admin = new UserJpaEntity();
 //        admin.setUsername("admin");
 //        admin.setPassword(passwordEncoder.encode("123456"));
 //        admin.setEmail("my-app@gmail.com");
@@ -40,7 +40,7 @@
 //        userRepository.save(admin);
 //
 //        for (int i = 0; i < 10; i++) {
-//            User user = new User();
+//            UserJpaEntity user = new UserJpaEntity();
 //            user.setUsername("user" + i);
 //            user.setPassword(passwordEncoder.encode("123456"));
 //            user.setEmail("user-" + i + ".com");

@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.infrastructure.security;
 
-import kr.ac.catholic.klifeos.user.data.User;
+import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
 import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
@@ -20,7 +20,7 @@ public class UserDetailsImpl implements UserDetails {
     private final boolean blocked;
     private final String authorities;
 
-    public UserDetailsImpl(User user) {
+    public UserDetailsImpl(UserJpaEntity user) {
         this.id = user.getId();
         this.username = user.getUsername();
         this.password = user.getPassword();

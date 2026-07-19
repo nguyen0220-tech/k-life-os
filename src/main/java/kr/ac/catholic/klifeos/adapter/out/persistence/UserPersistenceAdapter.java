@@ -1,0 +1,58 @@
+package kr.ac.catholic.klifeos.adapter.out.persistence;
+
+import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
+import kr.ac.catholic.klifeos.adapter.out.persistence.mapper.UserMapper;
+import kr.ac.catholic.klifeos.core.domain.User;
+import kr.ac.catholic.klifeos.core.usecase.port.out.LoadUserPort;
+import kr.ac.catholic.klifeos.core.wrapper.PageResult;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Component
+@RequiredArgsConstructor
+public class UserPersistenceAdapter implements LoadUserPort {
+
+    private final SDataUserRepository repository;
+
+    @Override
+    public PageResult<User> getAll(int page, int size) {
+        // Xử lý Pagination của Spring Framework tại đây
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
+        Page<UserJpaEntity> entityPage = repository.findAll(pageable);
+
+        // Map JPA Entity -> Domain Model
+        List<User> domainUsers = entityPage.getContent().stream()
+                .map(UserMapper::toDomain)
+                .collect(Collectors.toList());
+
+        return new PageResult<>(domainUsers, page, size, entityPage.hasNext());
+    }
+
+    @Override
+    public Optional<User> getById(Long id) {
+        return repository.findById(id)
+                .map(UserMapper::toDomain);
+    }
+
+    @Override
+    public Optional<User> getByUsername(String username) {
+        return repository.findByUsername(username)
+                .map(UserMapper::toDomain);
+    }
+
+    //login only
+    @Override
+    public Optional<User> loadUserUsername(String username) {
+        return repository.findByUsername(username)
+                .map(UserMapper::toDomain);
+    }
+
+}

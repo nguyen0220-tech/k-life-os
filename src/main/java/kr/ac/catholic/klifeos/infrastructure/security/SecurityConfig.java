@@ -1,8 +1,8 @@
 package kr.ac.catholic.klifeos.infrastructure.security;
 
+import kr.ac.catholic.klifeos.adapter.out.persistence.SDataUserRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
 import kr.ac.catholic.klifeos.infrastructure.security.jwt.JwtAuthFilter;
-import kr.ac.catholic.klifeos.user.data.User;
-import kr.ac.catholic.klifeos.user.data.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,13 +19,12 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
-    private final UserRepository userRepository;
+    private final SDataUserRepository userRepository;
     private final JwtAuthFilter jwtAuthFilter;
 
     @Bean
@@ -36,7 +35,7 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService userDetailsService() {
         return username -> {
-            User user = userRepository.findByUsername(username)
+            UserJpaEntity user = userRepository.findByUsername(username)
                     .orElseThrow(() -> new UsernameNotFoundException("user not found"));
 
             if (!user.isEnabled()) {
@@ -68,8 +67,8 @@ public class SecurityConfig {
                                 .requestMatchers("/graphql").permitAll()
                                 .anyRequest()
                                 .authenticated()
-                )
-                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                );
+//                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

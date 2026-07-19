@@ -1,5 +1,6 @@
 type Query{
     users(page:Int!, size:Int!):ListUser
+    user(id:ID!):User
 }
 
 type ListUser{

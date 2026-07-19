@@ -1,14 +1,13 @@
 package kr.ac.catholic.klifeos.infrastructure.exception;
 
 import kr.ac.catholic.klifeos.commom.response.ApiResponse;
+import kr.ac.catholic.klifeos.core.exception.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.LockedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -103,25 +102,34 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception);
     }
 
-    // 423
-    @ExceptionHandler(LockedException.class)
-    public ResponseEntity<ApiResponse<Void>> handleLockedException(LockedException ex, WebRequest request) {
+    @ExceptionHandler(AccountInactiveException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAccountInactiveException(AccountInactiveException ex, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
                 HttpStatus.LOCKED.value(),
                 HttpStatus.LOCKED.getReasonPhrase(),
-                "계정 blocked: " + ex.getMessage(),
+                ex.getMessage(),
                 request.getDescription(false).replace("uri=", "")
         );
         return ResponseEntity.status(HttpStatus.LOCKED).body(exception);
     }
 
-    // login fail
-    @ExceptionHandler(BadCredentialsException.class)
-    public ResponseEntity<ApiResponse<Void>> handBadCredentialsException(WebRequest request) {
+    @ExceptionHandler(AccountBlockedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAccountLockedException(AccountBlockedException ex, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
                 HttpStatus.UNAUTHORIZED.value(),
                 HttpStatus.UNAUTHORIZED.getReasonPhrase(),
-                "아이디나 비밀번호를 다시 확인하세요",
+                ex.getMessage(),
+                request.getDescription(false).replace("uri=", "")
+        );
+        return ResponseEntity.status(HttpStatus.LOCKED).body(exception);
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ApiResponse<Void>> handleInvalidCredentialsException(InvalidCredentialsException ex, WebRequest request) {
+        ApiResponse<Void> exception = ApiResponse.exception(
+                HttpStatus.UNAUTHORIZED.value(),
+                HttpStatus.UNAUTHORIZED.getReasonPhrase(),
+                ex.getMessage(),
                 request.getDescription(false).replace("uri=", "")
         );
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(exception);

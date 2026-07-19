@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.infrastructure.exception.graphql.strategy;
 
-import kr.ac.catholic.klifeos.infrastructure.exception.ResourceNotFoundException;
+import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
 import graphql.GraphQLError;
 import graphql.GraphqlErrorBuilder;
 import graphql.schema.DataFetchingEnvironment;
