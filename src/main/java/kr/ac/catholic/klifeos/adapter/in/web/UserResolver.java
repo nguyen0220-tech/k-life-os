@@ -2,8 +2,8 @@ package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.UserDTO;
 import kr.ac.catholic.klifeos.adapter.out.persistence.mapper.UserMapper;
-import kr.ac.catholic.klifeos.commom.response.GraphQLResponse;
-import kr.ac.catholic.klifeos.commom.response.PageDetails;
+import kr.ac.catholic.klifeos.adapter.in.dto.GraphQLResponse;
+import kr.ac.catholic.klifeos.adapter.in.dto.PageDetails;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.usecase.port.in.user.GetUserByIdUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.in.user.GetUsersUseCase;

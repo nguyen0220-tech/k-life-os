@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.persistence;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.mapper.UserMapper;
+import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.usecase.port.out.LoadUserPort;
 import kr.ac.catholic.klifeos.core.wrapper.PageResult;

@@ -43,14 +43,14 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        String username = jwtUtils.extractUsername(token);
+        Long userId = jwtUtils.extractUserId(token);
         String roleClaim = jwtUtils.extractRole(token);
 
-        if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+        if (userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             List<GrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(roleClaim));
 
             UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
-                    username,
+                    userId,
                     null,
                     authorities
             );

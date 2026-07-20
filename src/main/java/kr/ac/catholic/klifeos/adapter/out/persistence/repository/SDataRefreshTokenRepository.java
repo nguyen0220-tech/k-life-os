@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.adapter.out.persistence;
+package kr.ac.catholic.klifeos.adapter.out.persistence.repository;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.RefreshTokenJpaEntity;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.infrastructure.exception;
 
-import kr.ac.catholic.klifeos.commom.response.ApiResponse;
+import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
 import kr.ac.catholic.klifeos.core.exception.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -69,7 +69,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ApiResponse<Void>> handleIllegalArgument(IllegalArgumentException e, WebRequest request) {
+    public ResponseEntity<ApiResponse<Void>> handleIllegalArgumentException(IllegalArgumentException e, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
                 HttpStatus.BAD_REQUEST.value(),
                 "INVALID_INPUT",
@@ -80,7 +80,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<ApiResponse<Void>> handleIllegalState(IllegalStateException e, WebRequest request) {
+    public ResponseEntity<ApiResponse<Void>> handleIllegalStateException(IllegalStateException e, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
                 HttpStatus.BAD_REQUEST.value(),
                 "INVALID_STATE",
@@ -105,8 +105,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccountInactiveException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccountInactiveException(AccountInactiveException ex, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
-                HttpStatus.LOCKED.value(),
-                HttpStatus.LOCKED.getReasonPhrase(),
+                HttpStatus.UNAUTHORIZED.value(),
+                HttpStatus.UNAUTHORIZED.getReasonPhrase(),
                 ex.getMessage(),
                 request.getDescription(false).replace("uri=", "")
         );
@@ -116,14 +116,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccountBlockedException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccountLockedException(AccountBlockedException ex, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
-                HttpStatus.UNAUTHORIZED.value(),
-                HttpStatus.UNAUTHORIZED.getReasonPhrase(),
+                HttpStatus.LOCKED.value(),
+                HttpStatus.LOCKED.getReasonPhrase(),
                 ex.getMessage(),
                 request.getDescription(false).replace("uri=", "")
         );
         return ResponseEntity.status(HttpStatus.LOCKED).body(exception);
     }
 
+    //login
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ApiResponse<Void>> handleInvalidCredentialsException(InvalidCredentialsException ex, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(

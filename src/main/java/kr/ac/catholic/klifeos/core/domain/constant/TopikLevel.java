@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.constant;
+package kr.ac.catholic.klifeos.core.domain.constant;
 
 import lombok.Getter;
 

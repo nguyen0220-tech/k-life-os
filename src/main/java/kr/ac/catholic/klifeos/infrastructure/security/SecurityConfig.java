@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.infrastructure.security;
 
-import kr.ac.catholic.klifeos.adapter.out.persistence.SDataUserRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
 import kr.ac.catholic.klifeos.infrastructure.security.jwt.JwtAuthFilter;
 import lombok.RequiredArgsConstructor;

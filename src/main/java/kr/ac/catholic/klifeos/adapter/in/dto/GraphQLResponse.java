@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.commom.response;
+package kr.ac.catholic.klifeos.adapter.in.dto;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -11,7 +11,7 @@ public class GraphQLResponse<T> {
     private List<T> data;
     private PageDetails page;
 
-    public GraphQLResponse( List<T> data,  PageDetails page) {
+    public GraphQLResponse(List<T> data, PageDetails page) {
         this.data = data;
         this.page = page;
     }

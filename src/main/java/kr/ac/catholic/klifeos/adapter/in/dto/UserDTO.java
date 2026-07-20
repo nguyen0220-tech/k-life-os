@@ -1,8 +1,8 @@
 package kr.ac.catholic.klifeos.adapter.in.dto;
 
-import kr.ac.catholic.klifeos.core.constant.TopikLevel;
-import kr.ac.catholic.klifeos.core.constant.UserRole;
-import kr.ac.catholic.klifeos.core.constant.Visa;
+import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
+import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
+import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -3,9 +3,9 @@ package kr.ac.catholic.klifeos.adapter.out.persistence.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
-import kr.ac.catholic.klifeos.core.constant.TopikLevel;
-import kr.ac.catholic.klifeos.core.constant.UserRole;
-import kr.ac.catholic.klifeos.core.constant.Visa;
+import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
+import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
+import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import lombok.*;
 
 import java.time.LocalDate;

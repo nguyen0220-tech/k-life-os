@@ -6,7 +6,7 @@ import jakarta.validation.Valid;
 import kr.ac.catholic.klifeos.adapter.in.dto.LoginRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.TokenResponse;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.commom.response.ApiResponse;
+import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
 import kr.ac.catholic.klifeos.core.usecase.port.in.auth.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
