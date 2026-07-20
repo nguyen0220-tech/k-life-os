@@ -29,6 +29,26 @@ public class UserMapper {
         return userDTO;
     }
 
+    public static UserJpaEntity toEntity(User domain) {
+        UserJpaEntity entity = new UserJpaEntity();
+        entity.setUsername(domain.getUsername());
+        entity.setPassword(domain.getPassword());
+        entity.setEmail(domain.getEmail());
+        entity.setPhone(domain.getPhone());
+        entity.setFirstName(domain.getFirstName());
+        entity.setLastName(domain.getLastName());
+        entity.setRole(domain.getRole());
+        entity.setVisa(domain.getVisa());
+        entity.setVisaExpire(domain.getVisaExpire());
+        entity.setTopikLevel(domain.getTopikLevel());
+        entity.setGpa(domain.getGpa());
+        entity.setBlocked(domain.isBlocked());
+        entity.setEnabled(domain.isEnabled());
+        entity.setCreatedAt(domain.getCreatedAt());
+
+        return entity;
+    }
+
     public static User toDomain(UserJpaEntity entity) {
         User user = new User();
 

@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.adapter.out.persistence;
+package kr.ac.catholic.klifeos.adapter.out.security;
 
 import kr.ac.catholic.klifeos.core.usecase.port.out.PasswordEncoderPort;
 import lombok.RequiredArgsConstructor;

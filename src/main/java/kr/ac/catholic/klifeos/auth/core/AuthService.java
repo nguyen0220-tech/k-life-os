@@ -4,7 +4,7 @@
 //import jakarta.servlet.http.HttpServletResponse;
 //import kr.ac.catholic.klifeos.auth.core.event.NewRegistryEvent;
 //import kr.ac.catholic.klifeos.adapter.out.persistence.entity.AccountVerifyTokenJpaEntity;
-//import kr.ac.catholic.klifeos.auth.data.AccountVerifyTokenRepository;
+//import kr.ac.catholic.klifeos.auth.data.SDataAccountVerifyTokenRepository;
 //import kr.ac.catholic.klifeos.adapter.out.persistence.entity.RefreshTokenJpaEntity;
 //import kr.ac.catholic.klifeos.auth.dto.LoginRequest;
 //import kr.ac.catholic.klifeos.auth.dto.RegistryRequest;
@@ -46,7 +46,7 @@
 //    private final UserRepository userRepository;
 //    private final AccountVerifyTokenService accountVerifyTokenService;
 //    private final PasswordEncoder passwordEncoder;
-//    private final AccountVerifyTokenRepository accountVerifyTokenRepository;
+//    private final SDataAccountVerifyTokenRepository accountVerifyTokenRepository;
 //
 //    @Transactional
 //    public ApiResponse<String> register(RegistryRequest request) {

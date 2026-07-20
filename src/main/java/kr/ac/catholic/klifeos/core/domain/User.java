@@ -3,6 +3,7 @@ package kr.ac.catholic.klifeos.core.domain;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
+import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RegistryCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,18 +33,19 @@ public class User {
     private boolean enabled;
     private LocalDateTime createdAt;
 
-    public void setUserInfo(String username, String password, String email, String phone, String firstName, String lastName,
-                            UserRole role, Visa visa, LocalDate visaExpire, TopikLevel topikLevel, Float gpa) {
-        this.username = username;
-        this.password = password;
-        this.email = email;
-        this.phone = phone;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.role = role;
-        this.visa = visa;
-        this.visaExpire = visaExpire;
-        this.topikLevel = topikLevel;
-        this.gpa = gpa;
+    public void setNewUserInfo(RegistryCommand command) {
+        this.username = command.getUsername();
+        this.email = command.getEmail();
+        this.phone = command.getPhone();
+        this.firstName = command.getFirstName();
+        this.lastName = command.getLastName();
+        this.role = UserRole.USER;
+        this.visa = command.getVisa();
+        this.visaExpire = command.getVisaExpire();
+        this.topikLevel = command.getTopikLevel();
+        this.gpa = command.getGpa();
+        this.isBlocked = false;
+        this.enabled = false;
+        this.createdAt = LocalDateTime.now();
     }
 }

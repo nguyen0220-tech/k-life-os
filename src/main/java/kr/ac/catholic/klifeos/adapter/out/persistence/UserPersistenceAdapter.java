@@ -25,11 +25,9 @@ public class UserPersistenceAdapter implements LoadUserPort {
 
     @Override
     public PageResult<User> getAll(int page, int size) {
-        // Xử lý Pagination của Spring Framework tại đây
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
         Page<UserJpaEntity> entityPage = repository.findAll(pageable);
 
-        // Map JPA Entity -> Domain Model
         List<User> domainUsers = entityPage.getContent().stream()
                 .map(UserMapper::toDomain)
                 .collect(Collectors.toList());
@@ -54,6 +52,14 @@ public class UserPersistenceAdapter implements LoadUserPort {
     public Optional<User> loadUserUsername(String username) {
         return repository.findByUsername(username)
                 .map(UserMapper::toDomain);
+    }
+
+    @Override
+    public User save(User user) {
+        UserJpaEntity entity = UserMapper.toEntity(user);
+        repository.save(entity);
+
+        return UserMapper.toDomain(entity);
     }
 
 }

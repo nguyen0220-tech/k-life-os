@@ -40,11 +40,4 @@ public class RefreshTokenJpaEntity {
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
-
-    @PrePersist
-    protected void create() {
-        this.createdAt = LocalDateTime.now();
-        this.revoked = false;
-    }
-
 }

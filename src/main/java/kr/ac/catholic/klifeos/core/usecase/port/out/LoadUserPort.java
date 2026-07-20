@@ -13,4 +13,6 @@ public interface LoadUserPort {
     Optional<User> getByUsername(String username);
 
     Optional<User> loadUserUsername(String username);
+
+    User save(User user);
 }

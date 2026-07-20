@@ -79,11 +79,5 @@ public class UserJpaEntity {
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
-
-    @PrePersist
-    protected void create() {
-        this.isBlocked = false;
-        this.enabled = true;
-        this.createdAt = LocalDateTime.now();
-    }
+    
 }

@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import kr.ac.catholic.klifeos.adapter.in.dto.LoginRequest;
+import kr.ac.catholic.klifeos.adapter.in.dto.RegistryRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.TokenResponse;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
@@ -11,6 +12,7 @@ import kr.ac.catholic.klifeos.core.usecase.port.in.auth.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,6 +22,28 @@ public class AuthController {
     private final LoginUseCase loginUseCase;
     private final RefreshTokenUseCase refreshTokenUseCase;
     private final LogoutUseCase logoutUseCase;
+    private final RegistryUseCase registryUseCase;
+
+    @PostMapping("registry")
+    @Transactional
+    public ApiResponse<String> register(@Valid @RequestBody RegistryRequest request) {
+        RegistryCommand command = new RegistryCommand(
+                HelperUtils.normalizeString(request.getUsername()),
+                HelperUtils.normalizeString(request.getPassword()),
+                request.getEmail(),
+                request.getPhone(),
+                HelperUtils.normalizeString(request.getFirstName()),
+                HelperUtils.normalizeString(request.getLastName()),
+                request.getVisa(),
+                request.getVisaExpire(),
+                request.getTopikLevel(),
+                request.getGpa()
+        );
+
+        String response = registryUseCase.execute(command);
+
+        return ApiResponse.success(response);
+    }
 
     @PostMapping("login")
     public ApiResponse<TokenResponse> login(
