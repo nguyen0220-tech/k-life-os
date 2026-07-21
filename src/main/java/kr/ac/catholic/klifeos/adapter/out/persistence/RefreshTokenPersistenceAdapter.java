@@ -9,7 +9,6 @@ import kr.ac.catholic.klifeos.core.domain.RefreshToken;
 import kr.ac.catholic.klifeos.core.usecase.port.out.RefreshTokenPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -26,7 +25,6 @@ public class RefreshTokenPersistenceAdapter implements RefreshTokenPort {
     }
 
     @Override
-    @Transactional
     public void revokeTokenByUserIdAndDeviceId(Long userId, String deviceId) {
         refreshTokenRepository.revokeByUserIdAndDeviceId(userId, deviceId);
     }
@@ -50,5 +48,4 @@ public class RefreshTokenPersistenceAdapter implements RefreshTokenPort {
     public int deleteByRefreshToken(String refreshToken) {
         return refreshTokenRepository.deleteByRefreshToken(refreshToken);
     }
-
 }

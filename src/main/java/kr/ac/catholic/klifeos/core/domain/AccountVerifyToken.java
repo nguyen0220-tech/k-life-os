@@ -13,6 +13,7 @@ import java.util.UUID;
 @Getter
 @Setter
 public class AccountVerifyToken {
+    private Long id;
     private User user;
     private String verifyToken;
     private LocalDateTime expiryDate;

@@ -19,6 +19,13 @@ public class AccountVerifyTokenPortPersistenceAdapter implements AccountVerifyTo
     private final SDataUserRepository userRepository;
 
     @Override
+    public AccountVerifyToken findByToken(String token) {
+        AccountVerifyTokenJpaEntity entity = verifyTokenRepository.findByVerifyTokenWithUser(token);
+
+        return AccountVerifyTokenMapper.toDomain(entity);
+    }
+
+    @Override
     public void save(AccountVerifyToken verifyToken) {
         AccountVerifyTokenJpaEntity entity = AccountVerifyTokenMapper.toEntity(verifyToken);
         UserJpaEntity user = userRepository.getReferenceById(verifyToken.getUser().getId());
@@ -31,5 +38,10 @@ public class AccountVerifyTokenPortPersistenceAdapter implements AccountVerifyTo
     public Optional<AccountVerifyToken> findByUserId(Long userId) {
         return verifyTokenRepository.findByUserId(userId)
                 .map(AccountVerifyTokenMapper::toDomain);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        verifyTokenRepository.deleteByIdCustom(id);
     }
 }

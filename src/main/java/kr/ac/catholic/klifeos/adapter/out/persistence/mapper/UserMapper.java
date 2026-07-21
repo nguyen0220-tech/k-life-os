@@ -31,6 +31,8 @@ public class UserMapper {
 
     public static UserJpaEntity toEntity(User domain) {
         UserJpaEntity entity = new UserJpaEntity();
+
+        entity.setId(domain.getId());
         entity.setUsername(domain.getUsername());
         entity.setPassword(domain.getPassword());
         entity.setEmail(domain.getEmail());

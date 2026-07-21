@@ -1,10 +1,7 @@
 package kr.ac.catholic.klifeos.infrastructure.config;
 
 import kr.ac.catholic.klifeos.core.usecase.*;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LoginUseCase;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LogoutUseCase;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RefreshTokenUseCase;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RegistryUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.auth.*;
 import kr.ac.catholic.klifeos.core.usecase.port.in.user.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.*;
 import org.springframework.context.annotation.Bean;
@@ -43,6 +40,7 @@ public class AppConfig {
     @Bean
     public RefreshTokenUseCase refreshTokenUseCase(RefreshTokenPort refreshTokenPort, TokenGeneratorPort tokenGeneratorPort) {
         return new RefreshTokenUseCaseImpl(refreshTokenPort, tokenGeneratorPort);
+
     }
 
     @Bean
@@ -57,5 +55,13 @@ public class AppConfig {
             AccountVerifyTokenPort verifyTokenPort,
             EventPublisherPort publisherPort) {
         return new RegistryUseCaseImpl(loadUserPort, encoderPort, verifyTokenPort, publisherPort);
+    }
+
+    @Bean
+    public VerifyUseCase verifyTokenUseCase(
+            AccountVerifyTokenPort verifyTokenPort,
+            LoadUserPort loadUserPort,
+            EventPublisherPort publisherPort) {
+        return new VerifyUseCaseImpl(verifyTokenPort, loadUserPort, publisherPort);
     }
 }
