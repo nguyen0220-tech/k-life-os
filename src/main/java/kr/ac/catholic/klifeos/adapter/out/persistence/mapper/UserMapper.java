@@ -76,4 +76,11 @@ public class UserMapper {
         return user;
     }
 
+    public static User toDomainProxy(UserJpaEntity entity) {
+        User user = new User();
+        user.setId(entity.getId());
+
+        return user;
+    }
+
 }

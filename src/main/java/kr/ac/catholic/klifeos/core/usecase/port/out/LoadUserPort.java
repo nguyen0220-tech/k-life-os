@@ -15,4 +15,6 @@ public interface LoadUserPort {
     Optional<User> loadUserUsername(String username);
 
     User save(User user);
+
+    User getReferenceById(Long userId);
 }

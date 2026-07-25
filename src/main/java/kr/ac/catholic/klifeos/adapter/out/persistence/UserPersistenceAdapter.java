@@ -62,4 +62,11 @@ public class UserPersistenceAdapter implements LoadUserPort {
         return UserMapper.toDomain(entity);
     }
 
+    @Override
+    public User getReferenceById(Long userId) {
+        UserJpaEntity entity = repository.getReferenceById(userId);
+
+        return UserMapper.toDomainProxy(entity);
+    }
+
 }

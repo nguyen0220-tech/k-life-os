@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.core.usecase;
 
 import kr.ac.catholic.klifeos.core.domain.User;
-import kr.ac.catholic.klifeos.core.usecase.port.in.user.GetUsersUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.usermanager.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.LoadUserPort;
 import kr.ac.catholic.klifeos.core.wrapper.PageResult;
 

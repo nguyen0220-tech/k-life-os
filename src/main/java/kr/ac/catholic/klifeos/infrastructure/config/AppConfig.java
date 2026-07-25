@@ -2,7 +2,8 @@ package kr.ac.catholic.klifeos.infrastructure.config;
 
 import kr.ac.catholic.klifeos.core.usecase.*;
 import kr.ac.catholic.klifeos.core.usecase.port.in.auth.*;
-import kr.ac.catholic.klifeos.core.usecase.port.in.user.GetUsersUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.profile.UploadAvatarUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.usermanager.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -63,5 +64,11 @@ public class AppConfig {
             LoadUserPort loadUserPort,
             EventPublisherPort publisherPort) {
         return new VerificationUseCaseImpl(verificationPort, loadUserPort, publisherPort);
+    }
+
+    @Bean
+    public UploadAvatarUseCase uploadAvatarUseCase(
+            UserAvatarPort userAvatarPort, LoadUserPort loadUserPort, FileStoragePort fileStoragePort) {
+        return new UploadAvatarUseCaseImpl(userAvatarPort, loadUserPort, fileStoragePort);
     }
 }
