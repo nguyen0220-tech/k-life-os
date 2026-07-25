@@ -52,16 +52,16 @@ public class AppConfig {
     public RegistryUseCase registryUseCase(
             LoadUserPort loadUserPort,
             PasswordEncoderPort encoderPort,
-            AccountVerifyTokenPort verifyTokenPort,
+            AccountVerificationPort verificationPort,
             EventPublisherPort publisherPort) {
-        return new RegistryUseCaseImpl(loadUserPort, encoderPort, verifyTokenPort, publisherPort);
+        return new RegistryUseCaseImpl(loadUserPort, encoderPort, verificationPort, publisherPort);
     }
 
     @Bean
-    public VerifyUseCase verifyTokenUseCase(
-            AccountVerifyTokenPort verifyTokenPort,
+    public VerificationUseCase verifyTokenUseCase(
+            AccountVerificationPort verificationPort,
             LoadUserPort loadUserPort,
             EventPublisherPort publisherPort) {
-        return new VerifyUseCaseImpl(verifyTokenPort, loadUserPort, publisherPort);
+        return new VerificationUseCaseImpl(verificationPort, loadUserPort, publisherPort);
     }
 }

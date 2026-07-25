@@ -23,7 +23,7 @@ public class AuthController {
     private final RefreshTokenUseCase refreshTokenUseCase;
     private final LogoutUseCase logoutUseCase;
     private final RegistryUseCase registryUseCase;
-    private final VerifyUseCase verifyUseCase;
+    private final VerificationUseCase verificationUseCase;
 
     @PostMapping("registry")
     @Transactional
@@ -47,9 +47,9 @@ public class AuthController {
         return ApiResponse.success(response);
     }
 
-    @PostMapping("account-verify")
-    public ApiResponse<String> accountVerify(@RequestParam String token) {
-        String response = verifyUseCase.execute(token);
+    @PostMapping("account-verification")
+    public ApiResponse<String> accountVerify(@RequestParam String code) {
+        String response = verificationUseCase.execute(code);
         return ApiResponse.success(response);
     }
 

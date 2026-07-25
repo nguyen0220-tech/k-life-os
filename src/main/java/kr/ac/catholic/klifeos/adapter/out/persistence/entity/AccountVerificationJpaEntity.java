@@ -10,30 +10,30 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(
-        name = "account_verify_token",
-        indexes = @Index(columnList = "verify_token")
+        name = "account_verification",
+        indexes = @Index(columnList = "code")
 )
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-public class AccountVerifyTokenJpaEntity {
+public class AccountVerificationJpaEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private UserJpaEntity user;
 
     @Column(nullable = false, unique = true)
-    private String verifyToken;
+    private String code;
 
     @Column(nullable = false)
     private LocalDateTime expiryDate;
 
     @Column(nullable = false)
-    private int retry;
+    private int failedAttempts;
 
     @Column(nullable = false)
     private LocalDateTime created;

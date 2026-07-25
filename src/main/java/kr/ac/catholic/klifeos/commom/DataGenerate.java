@@ -31,7 +31,7 @@
 //        admin.setLastName("admin");
 //        admin.setRole(UserRole.ADMIN);
 //        admin.setTopikLevel(TopikLevel.LEVEL_1);
-//        admin.setTopikExpire(LocalDate.now());
+//        admin.setTopikExpire(LocalDate.of(9999, 1, 1));
 //        admin.setVisa(Visa.D_2_2);
 //        admin.setVisaExpire(LocalDate.of(9999, 1, 1));
 //        admin.setEnabled(true);

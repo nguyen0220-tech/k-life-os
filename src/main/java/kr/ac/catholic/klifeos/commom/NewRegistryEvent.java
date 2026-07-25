@@ -5,6 +5,6 @@ import kr.ac.catholic.klifeos.core.domain.DomainEvent;
 public record NewRegistryEvent(
         String userFullName,
         String userEmail,
-        String verifyToken
+        String code
 ) implements DomainEvent {
 }

@@ -67,6 +67,10 @@ public class User {
         if (topikLevel == TopikLevel.UNKNOW) {
             this.topikExpire = null;
         } else {
+            if (topikExpire == null) {
+                throw new BadRequestException("토픽 유효기간 필수입니다");
+            }
+
             LocalDate now = LocalDate.now();
             if (topikExpire.isBefore(now)) {
                 throw new BadRequestException("토픽 유효기간이 지났습니다");
