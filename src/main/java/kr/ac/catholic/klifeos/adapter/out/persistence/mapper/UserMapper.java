@@ -21,6 +21,7 @@ public class UserMapper {
         userDTO.setVisa(user.getVisa());
         userDTO.setVisaExpire(user.getVisaExpire());
         userDTO.setTopikLevel(user.getTopikLevel());
+        userDTO.setTopikExpire(user.getTopikExpire());
         userDTO.setGpa(user.getGpa());
         userDTO.setBlocked(user.isBlocked());
         userDTO.setEnabled(user.isEnabled());
@@ -43,6 +44,7 @@ public class UserMapper {
         entity.setVisa(domain.getVisa());
         entity.setVisaExpire(domain.getVisaExpire());
         entity.setTopikLevel(domain.getTopikLevel());
+        entity.setTopikExpire(domain.getTopikExpire());
         entity.setGpa(domain.getGpa());
         entity.setBlocked(domain.isBlocked());
         entity.setEnabled(domain.isEnabled());
@@ -65,6 +67,7 @@ public class UserMapper {
         user.setVisa(entity.getVisa());
         user.setVisaExpire(entity.getVisaExpire());
         user.setTopikLevel(entity.getTopikLevel());
+        user.setTopikExpire(entity.getTopikExpire());
         user.setGpa(entity.getGpa());
         user.setBlocked(entity.isBlocked());
         user.setEnabled(entity.isEnabled());

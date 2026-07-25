@@ -1,9 +1,9 @@
 package kr.ac.catholic.klifeos.infrastructure.security;
 
-import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
+import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.infrastructure.security.jwt.JwtAuthFilter;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -19,13 +19,27 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+
+import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 @EnableMethodSecurity
-@RequiredArgsConstructor
 public class SecurityConfig {
     private final SDataUserRepository userRepository;
     private final JwtAuthFilter jwtAuthFilter;
+    private final String REACT_PORT;
+
+    public SecurityConfig(SDataUserRepository userRepository,
+                          JwtAuthFilter jwtAuthFilter,
+                          @Value("${react.port}") String REACT_PORT) {
+        this.userRepository = userRepository;
+        this.jwtAuthFilter = jwtAuthFilter;
+        this.REACT_PORT = REACT_PORT;
+    }
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -60,15 +74,22 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http.csrf(AbstractHttpConfigurer::disable)
+                .cors(cors -> cors.configurationSource(request -> {
+                    CorsConfiguration config = new CorsConfiguration();
+                    config.setAllowedOrigins(List.of(REACT_PORT));
+                    config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                    config.setAllowedHeaders(List.of("*"));
+                    config.setAllowCredentials(true);
+                    return config;
+                }))
                 .authorizeHttpRequests(
                         auth -> auth
                                 .requestMatchers("/auth/**").permitAll()
                                 .requestMatchers("/graphiql", "/graphiql/**").permitAll()
                                 .requestMatchers("/graphql").permitAll()
                                 .anyRequest()
-                                .authenticated()
-                );
-//                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+                                .authenticated())
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

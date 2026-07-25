@@ -1,11 +1,11 @@
 //package kr.ac.catholic.klifeos.commom;
 //
 //import jakarta.annotation.PostConstruct;
-//import kr.ac.catholic.klifeos.adapter.out.persistence.SDataUserRepository;
 //import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
-//import kr.ac.catholic.klifeos.core.constant.TopikLevel;
-//import kr.ac.catholic.klifeos.core.constant.UserRole;
-//import kr.ac.catholic.klifeos.core.constant.Visa;
+//import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
+//import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
+//import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
+//import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 //import lombok.RequiredArgsConstructor;
 //import org.springframework.security.crypto.password.PasswordEncoder;
 //import org.springframework.stereotype.Component;
@@ -31,6 +31,7 @@
 //        admin.setLastName("admin");
 //        admin.setRole(UserRole.ADMIN);
 //        admin.setTopikLevel(TopikLevel.LEVEL_1);
+//        admin.setTopikExpire(LocalDate.now());
 //        admin.setVisa(Visa.D_2_2);
 //        admin.setVisaExpire(LocalDate.of(9999, 1, 1));
 //        admin.setEnabled(true);

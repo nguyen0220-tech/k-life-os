@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
-public class JwrTokenAdapter implements TokenGeneratorPort {
+public class JwtTokenAdapter implements TokenGeneratorPort {
     private final JwtUtils jwtUtils;
 
     @Override

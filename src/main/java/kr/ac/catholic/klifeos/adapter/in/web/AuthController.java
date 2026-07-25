@@ -33,11 +33,12 @@ public class AuthController {
                 HelperUtils.normalizeString(request.getPassword()),
                 request.getEmail(),
                 request.getPhone(),
-                HelperUtils.normalizeString(request.getFirstName()),
-                HelperUtils.normalizeString(request.getLastName()),
+                HelperUtils.toUpperCase(request.getFirstName()),
+                HelperUtils.toUpperCase(request.getLastName()),
                 request.getVisa(),
                 request.getVisaExpire(),
                 request.getTopikLevel(),
+                request.getTopikExpire(),
                 request.getGpa()
         );
 
@@ -47,8 +48,8 @@ public class AuthController {
     }
 
     @PostMapping("account-verify")
-    public ApiResponse<String> accountVerify(@RequestParam String verifyToken) {
-        String response = verifyUseCase.execute(verifyToken);
+    public ApiResponse<String> accountVerify(@RequestParam String token) {
+        String response = verifyUseCase.execute(token);
         return ApiResponse.success(response);
     }
 

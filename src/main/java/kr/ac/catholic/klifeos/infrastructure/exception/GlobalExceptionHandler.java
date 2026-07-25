@@ -16,30 +16,28 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     //check input
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiResponse<Map<String, String>>> handleValidationException(
+    public ResponseEntity<ApiResponse<Void>> handleValidationException(
             MethodArgumentNotValidException exception,
             WebRequest request) {
-        Map<String, String> errors = new HashMap<>();
 
-        for (FieldError error : exception.getBindingResult().getFieldErrors()) {
-            errors.put(error.getField(), error.getDefaultMessage());
-        }
+        String errorMessage = exception.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .findFirst()
+                .map(FieldError::getDefaultMessage)
+                .orElse("입력값이 올바르지 않습니다.");
 
-        ApiResponse<Map<String, String>> apiError = ApiResponse.exception(
+        ApiResponse<Void> apiError = ApiResponse.exception(
                 HttpStatus.BAD_REQUEST.value(),
                 HttpStatus.BAD_REQUEST.getReasonPhrase(),
-                "BAD_REQUEST",
-                request.getDescription(false).replace("uri=", ""),
-                errors
+                errorMessage,
+                request.getDescription(false).replace("uri=", "")
         );
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(apiError);

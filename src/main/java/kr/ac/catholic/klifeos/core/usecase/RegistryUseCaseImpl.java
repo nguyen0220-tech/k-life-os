@@ -28,7 +28,6 @@ public class RegistryUseCaseImpl implements RegistryUseCase {
     public String execute(RegistryCommand command) {
         Optional<User> userOpt = userPort.getByUsername(command.getUsername());
         if (userOpt.isPresent()) {
-            System.out.println("user ton tai");
             User user = userOpt.get();
             if (!user.isEnabled()) {
                 verifyUserProcess(user);

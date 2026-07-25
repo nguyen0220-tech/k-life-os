@@ -23,5 +23,6 @@ public class RegistryCommand {
     private Visa visa;
     private LocalDate visaExpire;
     private TopikLevel topikLevel;
+    private LocalDate topikExpire;
     private Float gpa;
 }

@@ -38,6 +38,10 @@ public class HelperUtils {
         return string.trim();
     }
 
+    public static String toUpperCase(String string) {
+        return string.trim().toUpperCase();
+    }
+
     public static String normalizePhone(String phone) {
         return phone.replaceAll("\\s+", "");
     }

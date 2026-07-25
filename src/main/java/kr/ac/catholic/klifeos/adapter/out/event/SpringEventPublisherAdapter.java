@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 public class SpringEventPublisherAdapter implements EventPublisherPort {
     private final ApplicationEventPublisher publisher;
 
-
     @Override
     public void publish(DomainEvent event) {
         publisher.publishEvent(event);

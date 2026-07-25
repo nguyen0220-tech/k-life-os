@@ -20,6 +20,4 @@ public enum Visa {
     Visa(String korName) {
         this.korName = korName;
     }
-
-
 }

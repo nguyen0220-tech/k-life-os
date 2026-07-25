@@ -67,6 +67,8 @@ public class UserJpaEntity {
     @Column(nullable = false)
     private TopikLevel topikLevel;
 
+    private LocalDate topikExpire;
+
     @DecimalMin(value = "0.0")
     @DecimalMax(value = "4.5")
     private Float gpa;
@@ -79,5 +81,5 @@ public class UserJpaEntity {
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
-    
+
 }

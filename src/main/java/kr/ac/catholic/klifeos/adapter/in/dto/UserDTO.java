@@ -22,6 +22,7 @@ public class UserDTO {
     private Visa visa;
     private LocalDate visaExpire;
     private TopikLevel topikLevel;
+    private LocalDate topikExpire;
     private Float gpa;
     private boolean blocked;
     private boolean enabled;

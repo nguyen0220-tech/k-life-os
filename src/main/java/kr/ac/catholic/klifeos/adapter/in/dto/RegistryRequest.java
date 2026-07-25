@@ -45,6 +45,8 @@ public class RegistryRequest {
     @NotNull(message = "필수 항목")
     private TopikLevel topikLevel;
 
+    private LocalDate topikExpire;
+
     @DecimalMin(value = "0.0", message = "다시 확인하세요")
     @DecimalMax(value = "4.5", message = "다시 확인하세요")
     private Float gpa;
