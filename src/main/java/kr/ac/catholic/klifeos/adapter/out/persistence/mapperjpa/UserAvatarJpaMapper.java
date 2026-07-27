@@ -1,14 +1,14 @@
-package kr.ac.catholic.klifeos.adapter.out.persistence.mapper;
+package kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserAvatarJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
 
-public class UserAvatarMapper {
+public class UserAvatarJpaMapper {
     public static UserAvatar toDomain(UserAvatarJpaEntity entity) {
         UserAvatar domain = new UserAvatar();
 
         domain.setId(entity.getId());
-        domain.setUser(UserMapper.toDomainProxy(entity.getUser()));
+        domain.setUser(UserJpaMapper.toDomainProxy(entity.getUser()));
         domain.setAvatarUrl(entity.getAvatarUrl());
         domain.setPublicId(entity.getPublicId());
         domain.setCreatedAt(entity.getCreatedAt());

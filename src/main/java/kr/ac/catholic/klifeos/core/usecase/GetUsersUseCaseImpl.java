@@ -1,9 +1,13 @@
 package kr.ac.catholic.klifeos.core.usecase;
 
 import kr.ac.catholic.klifeos.core.domain.User;
+import kr.ac.catholic.klifeos.core.usecase.mapperdomain.UserDomainMapper;
 import kr.ac.catholic.klifeos.core.usecase.port.in.usermanager.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.LoadUserPort;
+import kr.ac.catholic.klifeos.core.usecase.result.UserResult;
 import kr.ac.catholic.klifeos.core.wrapper.PageResult;
+
+import java.util.List;
 
 
 public class GetUsersUseCaseImpl implements GetUsersUseCase {
@@ -14,7 +18,15 @@ public class GetUsersUseCaseImpl implements GetUsersUseCase {
     }
 
     @Override
-    public PageResult<User> execute(int page, int size) {
-        return loadUserPort.getAll(page, size);
+    public PageResult<UserResult> execute(int page, int size) {
+        PageResult<User> users = loadUserPort.getAll(page, size);
+
+        List<User> userList = users.getResults();
+
+        List<UserResult> results = userList.stream()
+                .map(UserDomainMapper::toUserResult)
+                .toList();
+
+        return new PageResult<>(results, users.getPage(), users.getSize(), users.isHasNext());
     }
 }

@@ -1,34 +1,11 @@
-package kr.ac.catholic.klifeos.adapter.out.persistence.mapper;
+package kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa;
 
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.User;
-import kr.ac.catholic.klifeos.adapter.in.dto.UserDTO;
 
 @SuppressWarnings("DuplicatedCode")
-public class UserMapper {
-
-    public static UserDTO toDTO(User user) {
-        UserDTO userDTO = new UserDTO();
-
-        userDTO.setId(user.getId());
-        userDTO.setUsername(user.getUsername());
-        userDTO.setEmail(user.getEmail());
-        userDTO.setPhone(user.getPhone());
-        userDTO.setFirstName(user.getFirstName());
-        userDTO.setLastName(user.getLastName());
-        userDTO.setRole(user.getRole());
-        userDTO.setVisa(user.getVisa());
-        userDTO.setVisaExpire(user.getVisaExpire());
-        userDTO.setTopikLevel(user.getTopikLevel());
-        userDTO.setTopikExpire(user.getTopikExpire());
-        userDTO.setGpa(user.getGpa());
-        userDTO.setBlocked(user.isBlocked());
-        userDTO.setEnabled(user.isEnabled());
-        userDTO.setCreatedAt(user.getCreatedAt());
-
-        return userDTO;
-    }
+public class UserJpaMapper {
 
     public static UserJpaEntity toEntity(User domain) {
         UserJpaEntity entity = new UserJpaEntity();

@@ -6,8 +6,8 @@ import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AccountBlockedException;
 import kr.ac.catholic.klifeos.core.exception.AccountInactiveException;
 import kr.ac.catholic.klifeos.core.exception.InvalidCredentialsException;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.AuthResult;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LoginCommand;
+import kr.ac.catholic.klifeos.core.usecase.result.AuthResult;
+import kr.ac.catholic.klifeos.core.usecase.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.usecase.port.in.auth.LoginUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.*;
 import lombok.RequiredArgsConstructor;
@@ -54,6 +54,6 @@ public class LoginUserUseCaseImpl implements LoginUseCase {
 
         refreshTokenPort.save(refreshToken);
 
-        return new AuthResult(HelperUtils.extractFullName(user), accessToken, refreshTokenStr);
+        return new AuthResult(HelperUtils.extractFullName(user.getFirstName(), user.getLastName()), accessToken, refreshTokenStr);
     }
 }

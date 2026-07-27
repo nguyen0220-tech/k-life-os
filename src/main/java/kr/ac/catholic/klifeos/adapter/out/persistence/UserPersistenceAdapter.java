@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
-import kr.ac.catholic.klifeos.adapter.out.persistence.mapper.UserMapper;
+import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.UserJpaMapper;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.usecase.port.out.LoadUserPort;
@@ -29,7 +29,7 @@ public class UserPersistenceAdapter implements LoadUserPort {
         Page<UserJpaEntity> entityPage = repository.findAll(pageable);
 
         List<User> domainUsers = entityPage.getContent().stream()
-                .map(UserMapper::toDomain)
+                .map(UserJpaMapper::toDomain)
                 .collect(Collectors.toList());
 
         return new PageResult<>(domainUsers, page, size, entityPage.hasNext());
@@ -38,35 +38,35 @@ public class UserPersistenceAdapter implements LoadUserPort {
     @Override
     public Optional<User> getById(Long id) {
         return repository.findById(id)
-                .map(UserMapper::toDomain);
+                .map(UserJpaMapper::toDomain);
     }
 
     @Override
     public Optional<User> getByUsername(String username) {
         return repository.findByUsername(username)
-                .map(UserMapper::toDomain);
+                .map(UserJpaMapper::toDomain);
     }
 
     //login only
     @Override
     public Optional<User> loadUserUsername(String username) {
         return repository.findByUsername(username)
-                .map(UserMapper::toDomain);
+                .map(UserJpaMapper::toDomain);
     }
 
     @Override
     public User save(User user) {
-        UserJpaEntity entity = UserMapper.toEntity(user);
+        UserJpaEntity entity = UserJpaMapper.toEntity(user);
         repository.save(entity);
 
-        return UserMapper.toDomain(entity);
+        return UserJpaMapper.toDomain(entity);
     }
 
     @Override
     public User getReferenceById(Long userId) {
         UserJpaEntity entity = repository.getReferenceById(userId);
 
-        return UserMapper.toDomainProxy(entity);
+        return UserJpaMapper.toDomainProxy(entity);
     }
 
 }

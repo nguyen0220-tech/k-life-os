@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.adapter.out.persistence.mapper;
+package kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.AccountVerificationJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
@@ -21,7 +21,7 @@ public class AccountVerificationMapper {
 
         domain.setId(entity.getId());
         domain.setCode(entity.getCode());
-        domain.setUser(UserMapper.toDomain(entity.getUser()));
+        domain.setUser(UserJpaMapper.toDomain(entity.getUser()));
         domain.setExpiryDate(entity.getExpiryDate());
         domain.setFailedAttempts(entity.getFailedAttempts());
         domain.setCreated(entity.getCreated());

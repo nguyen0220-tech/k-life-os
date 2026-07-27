@@ -1,0 +1,14 @@
+extend type Query{
+    profile:ProfileDashboard
+}
+
+type ProfileDashboard{
+    fullName:String!
+    visa:Visa!
+    visaExpire:String!
+    topikLevel:TopikLevel!
+    topikExpire:String
+    gpa:Float
+
+    avatarUrl:String
+}

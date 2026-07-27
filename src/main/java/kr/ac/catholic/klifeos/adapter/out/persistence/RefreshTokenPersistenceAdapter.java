@@ -2,7 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.persistence;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.RefreshTokenJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
-import kr.ac.catholic.klifeos.adapter.out.persistence.mapper.RefreshTokenMapper;
+import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.RefreshTokenMapper;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataRefreshTokenRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.RefreshToken;

@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.usecase.port.in.auth;
+package kr.ac.catholic.klifeos.adapter.in.dto;
 
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
@@ -13,13 +13,9 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Getter
 @Setter
-public class RegistryCommand {
-    private String username;
-    private String password;
-    private String email;
-    private String phone;
-    private String firstName;
-    private String lastName;
+public class ProfileDashboard {
+    private Long id;
+    private String fullName;
     private Visa visa;
     private LocalDate visaExpire;
     private TopikLevel topikLevel;

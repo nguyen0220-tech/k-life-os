@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.usecase.port.in.auth;
+package kr.ac.catholic.klifeos.core.usecase.result;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

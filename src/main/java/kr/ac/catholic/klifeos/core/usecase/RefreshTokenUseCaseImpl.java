@@ -4,7 +4,7 @@ import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.domain.RefreshToken;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.AuthResult;
+import kr.ac.catholic.klifeos.core.usecase.result.AuthResult;
 import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RefreshTokenUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.RefreshTokenPort;
 import kr.ac.catholic.klifeos.core.usecase.port.out.TokenGeneratorPort;
@@ -39,6 +39,9 @@ public class RefreshTokenUseCaseImpl implements RefreshTokenUseCase {
 
         refreshTokenPort.save(newRefreshToken);
 
-        return new AuthResult(HelperUtils.extractFullName(refreshToken.getUser()), accessToken, newRefreshTokenStr);
+        return new AuthResult(
+                HelperUtils.extractFullName(refreshToken.getUser().getFirstName(), refreshToken.getUser().getLastName()),
+                accessToken,
+                newRefreshTokenStr);
     }
 }

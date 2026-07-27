@@ -2,7 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.persistence;
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
-import kr.ac.catholic.klifeos.core.usecase.port.in.profile.FileStorageResult;
+import kr.ac.catholic.klifeos.core.usecase.result.FileStorageResult;
 import kr.ac.catholic.klifeos.core.usecase.port.out.FileStoragePort;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;

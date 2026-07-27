@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.usecase.port.in.profile;
+package kr.ac.catholic.klifeos.core.usecase.result;
 
 public record FileStorageResult(
         String url, String publicId

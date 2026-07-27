@@ -1,0 +1,47 @@
+package kr.ac.catholic.klifeos.adapter.in.web;
+
+import kr.ac.catholic.klifeos.adapter.in.dto.ProfileDashboard;
+import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.UserWebMapper;
+import kr.ac.catholic.klifeos.core.usecase.port.in.profile.GetAvatarUrlsByUserIdsUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.profile.GetMyProfileUseCase;
+import kr.ac.catholic.klifeos.core.usecase.result.ProfileResult;
+import lombok.RequiredArgsConstructor;
+import org.springframework.graphql.data.method.annotation.BatchMapping;
+import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Controller
+@RequiredArgsConstructor
+public class ProfileResolver {
+    private final GetMyProfileUseCase myProfileUseCase;
+    private final GetAvatarUrlsByUserIdsUseCase getAvatarUrlsByUserIdsUseCase;
+
+    @QueryMapping
+    public ProfileDashboard profile(@AuthenticationPrincipal Long myId) {
+        ProfileResult myProfile = myProfileUseCase.execute(myId);
+
+        return UserWebMapper.toProfileDashboard(myProfile);
+    }
+
+    @BatchMapping
+    public Map<ProfileDashboard, String> avatarUrl(List<ProfileDashboard> dashboards) {
+        List<Long> userIds = dashboards.stream()
+                .map(ProfileDashboard::getId)
+                .toList();
+
+        Map<Long, String> map = getAvatarUrlsByUserIdsUseCase.execute(userIds);
+
+        //null OK
+        Map<ProfileDashboard, String> resultMap = new HashMap<>();
+        for (ProfileDashboard p : dashboards) {
+            resultMap.put(p, map.get(p.getId()));
+        }
+
+        return resultMap;
+    }
+}

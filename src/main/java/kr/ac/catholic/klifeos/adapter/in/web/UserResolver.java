@@ -1,12 +1,12 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.UserDTO;
-import kr.ac.catholic.klifeos.adapter.out.persistence.mapper.UserMapper;
+import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.UserWebMapper;
 import kr.ac.catholic.klifeos.adapter.in.dto.GraphQLResponse;
 import kr.ac.catholic.klifeos.adapter.in.dto.PageDetails;
-import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.usecase.port.in.usermanager.GetUserByIdUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.in.usermanager.GetUsersUseCase;
+import kr.ac.catholic.klifeos.core.usecase.result.UserResult;
 import kr.ac.catholic.klifeos.core.wrapper.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
@@ -27,12 +27,10 @@ public class UserResolver {
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public GraphQLResponse<UserDTO> users(@Argument int page, @Argument int size) {
 
-        // Gọi Core Use Case
-        PageResult<User> result = getUsersUseCase.execute(page, size);
-        List<User> users = result.getResults();
+        PageResult<UserResult> result = getUsersUseCase.execute(page, size);
 
-        List<UserDTO> userDTOList = users.stream()
-                .map(UserMapper::toDTO)
+        List<UserDTO> userDTOList = result.getResults().stream()
+                .map(UserWebMapper::userDTO)
                 .collect(Collectors.toList());
 
         return new GraphQLResponse<>(
@@ -41,9 +39,10 @@ public class UserResolver {
         );
     }
 
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     @QueryMapping
     public UserDTO user(@Argument Long id) {
-        User user = getUserByIdUseCase.execute(id);
-        return UserMapper.toDTO(user);
+        UserResult result = getUserByIdUseCase.execute(id);
+        return UserWebMapper.userDTO(result);
     }
 }

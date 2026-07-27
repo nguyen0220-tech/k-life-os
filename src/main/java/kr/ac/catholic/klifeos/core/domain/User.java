@@ -4,7 +4,7 @@ import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RegistryCommand;
+import kr.ac.catholic.klifeos.core.usecase.command.RegistryCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

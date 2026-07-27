@@ -2,6 +2,8 @@ package kr.ac.catholic.klifeos.infrastructure.config;
 
 import kr.ac.catholic.klifeos.core.usecase.*;
 import kr.ac.catholic.klifeos.core.usecase.port.in.auth.*;
+import kr.ac.catholic.klifeos.core.usecase.port.in.profile.GetAvatarUrlsByUserIdsUseCase;
+import kr.ac.catholic.klifeos.core.usecase.port.in.profile.GetMyProfileUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.in.profile.UploadAvatarUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.in.usermanager.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.*;
@@ -70,5 +72,15 @@ public class AppConfig {
     public UploadAvatarUseCase uploadAvatarUseCase(
             UserAvatarPort userAvatarPort, LoadUserPort loadUserPort, FileStoragePort fileStoragePort) {
         return new UploadAvatarUseCaseImpl(userAvatarPort, loadUserPort, fileStoragePort);
+    }
+
+    @Bean
+    public GetMyProfileUseCase getMyProfileUseCase(LoadUserPort loadUserPort) {
+        return new GetMyProfileUseCaseImpl(loadUserPort);
+    }
+
+    @Bean
+    public GetAvatarUrlsByUserIdsUseCase getAvatarUrlUseCase(UserAvatarPort userAvatarPort) {
+        return new GetAvatarUrlsByUserIdsUseCaseImpl(userAvatarPort);
     }
 }

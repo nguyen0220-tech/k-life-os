@@ -53,7 +53,7 @@ public class VerificationUseCaseImpl implements VerificationUseCase {
         User user = verification.getUser();
         publisherPort.publish(
                 new NewRegistryEvent(
-                        HelperUtils.extractFullName(user),
+                        HelperUtils.extractFullName(user.getFirstName(), user.getLastName()),
                         user.getEmail(),
                         verification.getCode()));
     }

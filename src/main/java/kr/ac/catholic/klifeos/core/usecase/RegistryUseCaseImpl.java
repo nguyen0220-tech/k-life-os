@@ -5,7 +5,7 @@ import kr.ac.catholic.klifeos.commom.NewRegistryEvent;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AlreadyExistsException;
-import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RegistryCommand;
+import kr.ac.catholic.klifeos.core.usecase.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.usecase.port.in.auth.RegistryUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.AccountVerificationPort;
 import kr.ac.catholic.klifeos.core.usecase.port.out.EventPublisherPort;
@@ -84,7 +84,7 @@ public class RegistryUseCaseImpl implements RegistryUseCase {
         verificationPort.save(verification);
 
         publisherPort.publish(new NewRegistryEvent(
-                HelperUtils.extractFullName(user),
+                HelperUtils.extractFullName(user.getFirstName(), user.getLastName()),
                 user.getEmail(),
                 verification.getCode()
         ));

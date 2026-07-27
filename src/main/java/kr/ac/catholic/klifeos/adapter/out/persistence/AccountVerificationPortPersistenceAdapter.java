@@ -2,7 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.persistence;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.AccountVerificationJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
-import kr.ac.catholic.klifeos.adapter.out.persistence.mapper.AccountVerificationMapper;
+import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.AccountVerificationMapper;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataAccountVerificationRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;

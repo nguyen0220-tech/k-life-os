@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.core.usecase;
 
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
-import kr.ac.catholic.klifeos.core.usecase.port.in.profile.FileStorageResult;
+import kr.ac.catholic.klifeos.core.usecase.result.FileStorageResult;
 import kr.ac.catholic.klifeos.core.usecase.port.in.profile.UploadAvatarUseCase;
 import kr.ac.catholic.klifeos.core.usecase.port.out.FileStoragePort;
 import kr.ac.catholic.klifeos.core.usecase.port.out.LoadUserPort;
