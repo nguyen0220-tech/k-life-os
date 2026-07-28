@@ -28,7 +28,7 @@ public class JwtUtils {
         return generateToken(username, claims, Duration.ofMinutes(15));
     }
 
-    public String generateToken(String username, Map<String, Object> claims, Duration duration) {
+    private String generateToken(String username, Map<String, Object> claims, Duration duration) {
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(username)
