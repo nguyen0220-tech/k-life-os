@@ -2,8 +2,8 @@ package kr.ac.catholic.klifeos.adapter.in.web.mapperweb;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.ProfileDashboard;
 import kr.ac.catholic.klifeos.adapter.in.dto.UserDTO;
-import kr.ac.catholic.klifeos.core.usecase.result.ProfileResult;
-import kr.ac.catholic.klifeos.core.usecase.result.UserResult;
+import kr.ac.catholic.klifeos.core.result.ProfileResult;
+import kr.ac.catholic.klifeos.core.result.UserResult;
 
 public class UserWebMapper {
     public static UserDTO userDTO(UserResult result) {

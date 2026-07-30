@@ -1,0 +1,14 @@
+package kr.ac.catholic.klifeos.core.command;
+
+import kr.ac.catholic.klifeos.core.domain.constant.Visa;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@Getter
+@Setter
+public class UpdateVisaCommand {
+    private Visa visa;
+    private LocalDate visaExpire;
+}

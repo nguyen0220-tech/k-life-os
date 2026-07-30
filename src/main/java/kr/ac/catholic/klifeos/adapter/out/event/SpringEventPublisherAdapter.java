@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.out.event;
 
 import kr.ac.catholic.klifeos.core.domain.DomainEvent;
-import kr.ac.catholic.klifeos.core.usecase.port.out.EventPublisherPort;
+import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;

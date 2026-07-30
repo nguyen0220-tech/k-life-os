@@ -1,0 +1,24 @@
+package kr.ac.catholic.klifeos.core.usecase.profile;
+
+import kr.ac.catholic.klifeos.core.domain.User;
+import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+public abstract class AbstractUpdateUserUseCase<C> {
+    private final UserProfilePort profilePort;
+
+    public String updateUserTemplate(Long userId, C command) {
+        User user = profilePort.loadUserProfileById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        updateData(user, command);
+
+        profilePort.saveProfile(user);
+
+        return "success";
+    }
+
+    protected abstract void updateData(User user, C command);
+}

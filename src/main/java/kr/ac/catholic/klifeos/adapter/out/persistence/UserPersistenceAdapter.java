@@ -4,8 +4,11 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.UserJpaMapper;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.User;
-import kr.ac.catholic.klifeos.core.usecase.port.out.LoadUserPort;
-import kr.ac.catholic.klifeos.core.wrapper.PageResult;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AuthenticationPort;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.out.UpdateAccountStatusPort;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
+import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.common.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,7 +22,8 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
-public class UserPersistenceAdapter implements LoadUserPort {
+public class UserPersistenceAdapter
+        implements UserPort, AuthenticationPort, UserProfilePort, UpdateAccountStatusPort {
 
     private final SDataUserRepository repository;
 
@@ -69,4 +73,18 @@ public class UserPersistenceAdapter implements LoadUserPort {
         return UserJpaMapper.toDomainProxy(entity);
     }
 
+    @Override
+    public void saveProfile(User user) {
+        repository.save(UserJpaMapper.toEntity(user));
+    }
+
+    @Override
+    public Optional<User> loadUserProfileById(Long userId) {
+        return this.getById(userId);
+    }
+
+    @Override
+    public void updateAccountStatus(User user) {
+        repository.save(UserJpaMapper.toEntity(user));
+    }
 }

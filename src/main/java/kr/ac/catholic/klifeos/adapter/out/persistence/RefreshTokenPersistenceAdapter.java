@@ -6,7 +6,7 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.RefreshTokenMapp
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataRefreshTokenRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.RefreshToken;
-import kr.ac.catholic.klifeos.core.usecase.port.out.RefreshTokenPort;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.out.RefreshTokenPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

@@ -6,7 +6,7 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.AccountVerificat
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataAccountVerificationRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
-import kr.ac.catholic.klifeos.core.usecase.port.out.AccountVerificationPort;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AccountVerificationPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

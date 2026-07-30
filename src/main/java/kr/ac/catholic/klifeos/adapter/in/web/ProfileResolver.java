@@ -2,9 +2,9 @@ package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.ProfileDashboard;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.UserWebMapper;
-import kr.ac.catholic.klifeos.core.usecase.port.in.profile.GetAvatarUrlsByUserIdsUseCase;
-import kr.ac.catholic.klifeos.core.usecase.port.in.profile.GetMyProfileUseCase;
-import kr.ac.catholic.klifeos.core.usecase.result.ProfileResult;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserIdsUseCase;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetMyProfileUseCase;
+import kr.ac.catholic.klifeos.core.result.ProfileResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;

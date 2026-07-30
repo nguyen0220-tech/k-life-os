@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.out.security;
 
-import kr.ac.catholic.klifeos.core.usecase.port.out.PasswordEncoderPort;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.out.PasswordEncoderPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;

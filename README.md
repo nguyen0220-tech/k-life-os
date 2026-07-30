@@ -59,16 +59,22 @@ User 등)은 아래의 계층 구조 내부에 알맞게 배치됩니다.
 
 ```text
 backend/
-├── core/                           # [내부 레이어] 프레임워크 의존성 제로 (순수 Java 영역)
-│   ├── domain/                     # 1. 엔티티 계층: 핵심 비즈니스 객체 및 규칙
-│   │   └── constant/               # 공통 도메인 상수 및 Enum (VisaType, ShiftStatus 등)
+├── core/                               # [내부 레이어] 프레임워크 의존성 제로 (순수 Java 영역)
+│   ├── command/                        # Use Case의 입력 파라미터 객체 (Command DTOs)
+│   ├── common/                         # Core 전반에서 사용되는 공통 컴포넌트 및 이벤트
+│   ├── domain/                         # 1. 엔티티 계층: 핵심 비즈니스 객체 및 규칙
+│   │   └── constant/                   # 공통 도메인 상수 및 Enum
 │   │
-│   ├── exception/                  # 2.도메인 전용 비즈니스 예외 (UserNotFoundException 등)
+│   ├── exception/                      # 2. 도메인 전용 비즈니스 예외 (ResourceNotFoundException 등)
+│   ├── mapperdomain/                   # Domain 객체 - DTO/Result 간 변환 매퍼
+│   ├── result/                         # Use Case 실행 결과 응답 객체 (Result DTOs)
 │   │
-│   └── usecase/                    # 3. 유스케이스 계층: 애플리케이션 비즈니스 흐름 (구 Services)
-│       └── port/                   # 외부 세계와 소통하기 위한 인터페이스 계약
-│           ├── in/                 # Input Ports: 외부에서 Use Case를 호출하기 위한 인터페이스
-│           └── out/                # Output Ports: Use Case가 외부(DB, 인프라)에 요구하는 인터페이스
+│   └── usecase/                            # 3. 유스케이스 계층: 기능(Feature) quy định theo mô hình Package-by-Feature
+│       └── <feature_name>/                 # 기능별 도메인 패키지 (예: auth, profile, usermanager 등)
+│           ├── port/                       # 해당 Feature 전용 인터페이스 계약 (ISP 원칙 준수)
+│           │   ├── in/                     # Input Ports: Controller/API에서 호출하는 유스케이스 인터페이스
+│           │   └── out/                    # Output Ports: 유스케이스가 외부(DB, Mail, API)에 요구하는 인터페이스
+│           └── <Feature>UseCaseImpl.java   # 비즈니스 로직 구현체 (Interactor)
 │
 ├── adapter/                        # [외부 레이어] 외부 세계(Web, DB, 외부 API)와의 상호작용
 │   ├── in/                         # 들어오는 요청 처리 (Driving Adapters)
@@ -79,7 +85,7 @@ backend/
 │       ├── persistence/            # DB 영속성 처리 (Spring Data JPA)
 │       │   ├── entity/             # JPA @Entity 객체 (DB 테이블 매핑)
 │       │   ├── repository/         # Spring Data JPA Repositories 및 Port 구현체
-│       │   └── mapper/             # Domain Entity <-> JPA Entity 변환 매퍼
+│       │   └── mapperjpa/          # Domain Entity <-> JPA Entity 변환 매퍼
 │       │
 │       ├── security/               # 보안 구현체 (JWT 발급/검증, PasswordEncoder 어댑터 등)
 │       └── external/               # 외부 서비스 연동 (Email, Push Alert 알림 발송 등)

@@ -6,7 +6,7 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.UserAvatarJpaMap
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserAvatarRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
-import kr.ac.catholic.klifeos.core.usecase.port.out.UserAvatarPort;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserAvatarPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
