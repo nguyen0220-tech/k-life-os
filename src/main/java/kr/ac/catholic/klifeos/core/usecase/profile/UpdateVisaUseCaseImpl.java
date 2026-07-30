@@ -5,6 +5,8 @@ import kr.ac.catholic.klifeos.core.command.UpdateVisaCommand;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateVisaUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
 
+import java.util.Objects;
+
 public class UpdateVisaUseCaseImpl extends AbstractUpdateUserUseCase<UpdateVisaCommand>
         implements UpdateVisaUseCase {
     public UpdateVisaUseCaseImpl(UserProfilePort profilePort) {
@@ -20,5 +22,11 @@ public class UpdateVisaUseCaseImpl extends AbstractUpdateUserUseCase<UpdateVisaC
     protected void updateData(User user, UpdateVisaCommand command) {
         user.setVisa(command.getVisa());
         user.setVisaExpire(command.getVisaExpire());
+    }
+
+    @Override
+    protected boolean checkChange(User user, UpdateVisaCommand command) {
+        return Objects.equals(user.getVisa(), command.getVisa())
+                && Objects.equals(user.getVisaExpire(), command.getVisaExpire());
     }
 }

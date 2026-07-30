@@ -5,6 +5,8 @@ import kr.ac.catholic.klifeos.core.command.UpdateStudyCommand;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateStudyUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
 
+import java.util.Objects;
+
 public class UpdateStudyUseCaseImpl extends AbstractUpdateUserUseCase<UpdateStudyCommand>
         implements UpdateStudyUseCase {
     public UpdateStudyUseCaseImpl(UserProfilePort profilePort) {
@@ -21,5 +23,12 @@ public class UpdateStudyUseCaseImpl extends AbstractUpdateUserUseCase<UpdateStud
         user.setTopikLevel(command.getTopikLeve());
         user.setTopikExpire(command.getTopikExpire());
         user.setGpa(command.getGpa());
+    }
+
+    @Override
+    protected boolean checkChange(User user, UpdateStudyCommand command) {
+        return Objects.equals(user.getTopikLevel(), command.getTopikLeve())
+                && Objects.equals(user.getTopikExpire(), command.getTopikExpire())
+                && Objects.equals(user.getGpa(), command.getGpa());
     }
 }

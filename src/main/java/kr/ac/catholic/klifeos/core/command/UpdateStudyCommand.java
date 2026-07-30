@@ -1,11 +1,13 @@
 package kr.ac.catholic.klifeos.core.command;
 
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
 
+@AllArgsConstructor
 @Getter
 @Setter
 public class UpdateStudyCommand {

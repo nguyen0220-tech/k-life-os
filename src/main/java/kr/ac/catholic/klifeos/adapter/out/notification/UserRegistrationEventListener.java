@@ -82,11 +82,10 @@ public class UserRegistrationEventListener {
                 </div>
                 """.formatted(userFullName, code, verificationUrl, verificationUrl, verificationUrl);
 
-        System.out.println("code: " + code);
 
-//        emailService.sendEmail(
-//                event.userEmail(),
-//                "[KLifeOS] 가입을 환영합니다! 이메일 인증 코드를 확인해 주세요.",
-//                body);
+        emailService.sendEmail(
+                event.userEmail(),
+                "[KLifeOS] 가입을 환영합니다! 이메일 인증 코드를 확인해 주세요.",
+                body);
     }
 }

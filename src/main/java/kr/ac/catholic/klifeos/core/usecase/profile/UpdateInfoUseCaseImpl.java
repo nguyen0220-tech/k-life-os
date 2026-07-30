@@ -5,6 +5,8 @@ import kr.ac.catholic.klifeos.core.command.UpdateInfoCommand;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateInfoUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
 
+import java.util.Objects;
+
 public class UpdateInfoUseCaseImpl extends AbstractUpdateUserUseCase<UpdateInfoCommand>
         implements UpdateInfoUseCase {
 
@@ -22,5 +24,11 @@ public class UpdateInfoUseCaseImpl extends AbstractUpdateUserUseCase<UpdateInfoC
     protected void updateData(User user, UpdateInfoCommand command) {
         user.setFirstName(command.getFirstName());
         user.setLastName(command.getLastName());
+    }
+
+    @Override
+    protected boolean checkChange(User user, UpdateInfoCommand command) {
+        return Objects.equals(user.getFirstName(), command.getFirstName())
+                && Objects.equals(user.getLastName(), command.getLastName());
     }
 }
