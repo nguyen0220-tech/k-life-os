@@ -60,7 +60,7 @@ public class GlobalExceptionHandler {
         ApiResponse<Void> exception = ApiResponse.exception(
                 HttpStatus.BAD_REQUEST.value(),
                 HttpStatus.BAD_REQUEST.getReasonPhrase(),
-                "REQUEST_FAIL: " + e.getMessage(),
+                e.getMessage(),
                 request.getDescription(false).replace("uri=", "")
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(exception);

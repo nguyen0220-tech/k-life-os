@@ -69,9 +69,9 @@ public class AppConfig {
     @Bean
     public VerificationUseCase verifyTokenUseCase(
             AccountVerificationPort verificationPort,
-            UpdateAccountStatusPort updateAccountStatusPort,
+            AuthenticationPort authenticationPort,
             EventPublisherPort publisherPort) {
-        return new VerificationUseCaseImpl(verificationPort, updateAccountStatusPort, publisherPort);
+        return new VerificationUseCaseImpl(verificationPort, authenticationPort, publisherPort);
     }
 
     @Bean
@@ -103,5 +103,10 @@ public class AppConfig {
     @Bean
     public UpdateStudyUseCase updateStudyUseCase(UserProfilePort profilePort) {
         return new UpdateStudyUseCaseImpl(profilePort);
+    }
+
+    @Bean
+    public CheckExistingUserUseCase checkExistingUserUseCase(AuthenticationPort authenticationPort) {
+        return new CheckExistingUserUseCaseImpl(authenticationPort);
     }
 }

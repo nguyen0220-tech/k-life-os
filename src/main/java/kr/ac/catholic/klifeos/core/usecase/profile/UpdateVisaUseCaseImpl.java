@@ -25,8 +25,8 @@ public class UpdateVisaUseCaseImpl extends AbstractUpdateUserUseCase<UpdateVisaC
     }
 
     @Override
-    protected boolean checkChange(User user, UpdateVisaCommand command) {
-        return Objects.equals(user.getVisa(), command.getVisa())
-                && Objects.equals(user.getVisaExpire(), command.getVisaExpire());
+    protected boolean hasChanges(User user, UpdateVisaCommand command) {
+        return !Objects.equals(user.getVisa(), command.getVisa())
+                || !Objects.equals(user.getVisaExpire(), command.getVisaExpire());
     }
 }

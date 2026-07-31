@@ -8,7 +8,7 @@ import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.VerificationUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AccountVerificationPort;
 import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.out.UpdateAccountStatusPort;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AuthenticationPort;
 import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDateTime;
@@ -17,7 +17,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class VerificationUseCaseImpl implements VerificationUseCase {
     private final AccountVerificationPort accountVerificationPort;
-    private final UpdateAccountStatusPort updateAccountStatusPort;
+    private final AuthenticationPort authenticationPort;
     private final EventPublisherPort publisherPort;
 
     @Override
@@ -37,7 +37,7 @@ public class VerificationUseCaseImpl implements VerificationUseCase {
         }
 
         user.setEnabled(true);
-        updateAccountStatusPort.updateAccountStatus(user);
+        authenticationPort.updateAccountStatus(user);
 
         accountVerificationPort.deleteById(verification.getId());
 

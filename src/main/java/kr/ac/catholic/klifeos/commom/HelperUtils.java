@@ -47,4 +47,16 @@ public class HelperUtils {
     public static String extractFullName(String firstName, String lastName) {
         return firstName + " " + lastName;
     }
+
+    public static boolean isUsername(String username) {
+        return username.matches("^[a-zA-Z0-9]+$");
+    }
+
+    public static boolean isEmail(String email) {
+        return email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+    }
+
+    public static boolean isPhone(String phone) {
+        return phone.matches("^\\d{9,11}$");
+    }
 }

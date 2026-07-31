@@ -26,9 +26,9 @@ public class UpdateStudyUseCaseImpl extends AbstractUpdateUserUseCase<UpdateStud
     }
 
     @Override
-    protected boolean checkChange(User user, UpdateStudyCommand command) {
-        return Objects.equals(user.getTopikLevel(), command.getTopikLeve())
-                && Objects.equals(user.getTopikExpire(), command.getTopikExpire())
-                && Objects.equals(user.getGpa(), command.getGpa());
+    protected boolean hasChanges(User user, UpdateStudyCommand command) {
+        return !Objects.equals(user.getTopikLevel(), command.getTopikLeve())
+                || !Objects.equals(user.getTopikExpire(), command.getTopikExpire())
+                || !Objects.equals(user.getGpa(), command.getGpa());
     }
 }

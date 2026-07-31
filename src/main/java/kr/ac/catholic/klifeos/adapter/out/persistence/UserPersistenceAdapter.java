@@ -5,7 +5,6 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.UserJpaMapper;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AuthenticationPort;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.out.UpdateAccountStatusPort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.common.PageResult;
@@ -23,7 +22,7 @@ import java.util.stream.Collectors;
 @Component
 @RequiredArgsConstructor
 public class UserPersistenceAdapter
-        implements UserPort, AuthenticationPort, UserProfilePort, UpdateAccountStatusPort {
+        implements UserPort, AuthenticationPort, UserProfilePort {
 
     private final SDataUserRepository repository;
 
@@ -86,5 +85,20 @@ public class UserPersistenceAdapter
     @Override
     public void updateAccountStatus(User user) {
         repository.save(UserJpaMapper.toEntity(user));
+    }
+
+    @Override
+    public boolean existingByUsername(String username) {
+        return repository.existsByUsername(username);
+    }
+
+    @Override
+    public boolean existingByEmail(String email) {
+        return repository.existsByEmail(email);
+    }
+
+    @Override
+    public boolean existingByPhone(String phone) {
+        return repository.existsByPhone(phone);
     }
 }

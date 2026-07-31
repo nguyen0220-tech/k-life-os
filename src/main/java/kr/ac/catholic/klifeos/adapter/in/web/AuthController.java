@@ -3,15 +3,14 @@ package kr.ac.catholic.klifeos.adapter.in.web;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import kr.ac.catholic.klifeos.adapter.in.dto.LoginRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.RegistryRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.TokenResponse;
+import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.in.*;
+import kr.ac.catholic.klifeos.core.command.CheckExistingCommand;
 import kr.ac.catholic.klifeos.core.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.result.AuthResult;
+import kr.ac.catholic.klifeos.core.result.CheckExistingResult;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.in.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
@@ -26,6 +25,7 @@ public class AuthController {
     private final RefreshTokenUseCase refreshTokenUseCase;
     private final LogoutUseCase logoutUseCase;
     private final RegistryUseCase registryUseCase;
+    private final CheckExistingUserUseCase checkExistingUserUseCase;
     private final VerificationUseCase verificationUseCase;
 
     @PostMapping("registry")
@@ -48,6 +48,18 @@ public class AuthController {
         String response = registryUseCase.execute(command);
 
         return ApiResponse.success(response);
+    }
+
+    @PostMapping("exists")
+    public ApiResponse<CheckExistingResponse> checkExistingUser(@Valid @RequestBody CheckExistingRequest request) {
+        CheckExistingCommand command = new CheckExistingCommand(
+                request.getType(), request.getInfo());
+
+        CheckExistingResult result = checkExistingUserUseCase.execute(command);
+
+        CheckExistingResponse response = new CheckExistingResponse(result.exist());
+
+        return ApiResponse.success(result.message(), response);
     }
 
     @PostMapping("account-verification")

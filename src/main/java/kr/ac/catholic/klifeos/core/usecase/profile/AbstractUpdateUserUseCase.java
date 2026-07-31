@@ -13,7 +13,7 @@ public abstract class AbstractUpdateUserUseCase<C> {
         User user = profilePort.loadUserProfileById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        if (!checkChange(user, command)) {
+        if (!hasChanges(user, command)) {
             return "success";
         }
 
@@ -26,5 +26,5 @@ public abstract class AbstractUpdateUserUseCase<C> {
 
     protected abstract void updateData(User user, C command);
 
-    protected abstract boolean checkChange(User user, C command);
+    protected abstract boolean hasChanges(User user, C command);
 }
