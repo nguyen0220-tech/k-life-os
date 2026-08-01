@@ -5,7 +5,7 @@ import kr.ac.catholic.klifeos.core.mapperdomain.UserDomainMapper;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.result.UserResult;
-import kr.ac.catholic.klifeos.core.common.PageResult;
+import kr.ac.catholic.klifeos.core.result.PageResult;
 
 import java.util.List;
 

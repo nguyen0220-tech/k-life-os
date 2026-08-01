@@ -109,4 +109,17 @@ public class AppConfig {
     public CheckExistingUserUseCase checkExistingUserUseCase(AuthenticationPort authenticationPort) {
         return new CheckExistingUserUseCaseImpl(authenticationPort);
     }
+
+    @Bean
+    public ForgotUsernameUseCase forgotUsernameUseCase(
+            AuthenticationPort authenticationPort,
+            FindUsernamePort findUsernamePort,
+            EventPublisherPort publisherPort) {
+        return new FindUsernameUseCaseImpl(authenticationPort, findUsernamePort, publisherPort);
+    }
+
+    @Bean
+    public VerifyOtpUsernameUseCase verifyOtpUsernameUseCase(FindUsernamePort findUsernamePort) {
+        return new VerifyOtpUsernameUseCaseImpl(findUsernamePort);
+    }
 }

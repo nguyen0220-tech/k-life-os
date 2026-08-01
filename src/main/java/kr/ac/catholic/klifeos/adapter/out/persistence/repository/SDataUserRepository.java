@@ -10,6 +10,8 @@ import java.util.Optional;
 public interface SDataUserRepository extends JpaRepository<UserJpaEntity, Long> {
     Optional<UserJpaEntity> findByUsername(String username);
 
+    Optional<UserJpaEntity> findByEmail(String email);
+
     boolean existsByUsername(String username);
 
     boolean existsByEmail(String email);

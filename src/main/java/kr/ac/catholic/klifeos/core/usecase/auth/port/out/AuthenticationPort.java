@@ -7,6 +7,8 @@ import java.util.Optional;
 public interface AuthenticationPort {
     Optional<User> loadUserUsername(String username);
 
+    Optional<User> getUserByEmail(String email);
+
     void updateAccountStatus(User user);
 
     boolean existingByUsername(String username);

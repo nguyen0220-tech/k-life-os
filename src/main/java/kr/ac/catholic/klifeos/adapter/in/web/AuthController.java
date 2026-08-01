@@ -27,6 +27,8 @@ public class AuthController {
     private final RegistryUseCase registryUseCase;
     private final CheckExistingUserUseCase checkExistingUserUseCase;
     private final VerificationUseCase verificationUseCase;
+    private final ForgotUsernameUseCase forgotUsernameUseCase;
+    private final VerifyOtpUsernameUseCase verifyOtpUsernameUseCase;
 
     @PostMapping("registry")
     @Transactional
@@ -138,5 +140,19 @@ public class AuthController {
         }
 
         return ApiResponse.success(result);
+    }
+
+    @PostMapping("find-username/request")
+    public ApiResponse<String> forgotUsername(@RequestParam String email) {
+        String message = forgotUsernameUseCase.execute(email);
+        return ApiResponse.success(message);
+    }
+
+    @PostMapping("find-username/verify")
+    public ApiResponse<String> verifyOtpUsername(@Valid @RequestBody VerifyOtpRequest request) {
+        String response = verifyOtpUsernameUseCase.execute(
+                request.getEmail(), request.getOtp()
+        );
+        return ApiResponse.success("", response);
     }
 }

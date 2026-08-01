@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.core.usecase.usermanager.port.out;
 
 import kr.ac.catholic.klifeos.core.domain.User;
-import kr.ac.catholic.klifeos.core.common.PageResult;
+import kr.ac.catholic.klifeos.core.result.PageResult;
 
 import java.util.Optional;
 

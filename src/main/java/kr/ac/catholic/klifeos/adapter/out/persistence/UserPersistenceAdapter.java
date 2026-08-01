@@ -7,7 +7,7 @@ import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AuthenticationPort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
-import kr.ac.catholic.klifeos.core.common.PageResult;
+import kr.ac.catholic.klifeos.core.result.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -54,6 +54,12 @@ public class UserPersistenceAdapter
     @Override
     public Optional<User> loadUserUsername(String username) {
         return repository.findByUsername(username)
+                .map(UserJpaMapper::toDomain);
+    }
+
+    @Override
+    public Optional<User> getUserByEmail(String email) {
+        return repository.findByEmail(email)
                 .map(UserJpaMapper::toDomain);
     }
 

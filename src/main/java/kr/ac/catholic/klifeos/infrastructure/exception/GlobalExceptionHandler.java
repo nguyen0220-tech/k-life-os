@@ -100,6 +100,17 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception);
     }
 
+    @ExceptionHandler(VerifyOtpFailureException.class)
+    public ResponseEntity<ApiResponse<Void>> handleVerifyOtpFailureException(VerifyOtpFailureException e, WebRequest request) {
+        ApiResponse<Void> exception = ApiResponse.exception(
+                HttpStatus.FORBIDDEN.value(),
+                HttpStatus.FORBIDDEN.getReasonPhrase(),
+                e.getMessage(),
+                request.getDescription(false).replace("uri=", "")
+        );
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception);
+    }
+
     @ExceptionHandler(AccountInactiveException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccountInactiveException(AccountInactiveException ex, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
@@ -197,7 +208,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleTooManyRequests(TooManyRequestsException e, WebRequest request) {
         ApiResponse<Void> exception = ApiResponse.exception(
                 HttpStatus.TOO_MANY_REQUESTS.value(), HttpStatus.TOO_MANY_REQUESTS.getReasonPhrase(),
-                "TOO_MANY: " + e.getMessage(),
+                e.getMessage(),
                 request.getDescription(false).replace("uri=", "")
         );
 

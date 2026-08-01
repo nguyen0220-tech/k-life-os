@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.out.notification;
 
+import kr.ac.catholic.klifeos.commom.FindUsernameEvent;
 import kr.ac.catholic.klifeos.commom.NewRegistryEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -7,14 +8,17 @@ import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 @Slf4j
 @Component
-public class UserRegistrationEventListener {
+public class AuthenticationEventListener {
     private final String REACT_PORT;
     private final ResendEmailService emailService;
 
-    public UserRegistrationEventListener(@Value("${react.port}") String reactPort,
-                                         ResendEmailService emailService) {
+    public AuthenticationEventListener(@Value("${react.port}") String reactPort,
+                                       ResendEmailService emailService) {
         this.REACT_PORT = reactPort;
         this.emailService = emailService;
     }
@@ -87,5 +91,42 @@ public class UserRegistrationEventListener {
                 event.userEmail(),
                 "[KLifeOS] 가입을 환영합니다! 이메일 인증 코드를 확인해 주세요.",
                 body);
+    }
+
+    @EventListener
+    public void handleFindUsernameEvent(FindUsernameEvent event) {
+        String email = event.email();
+        String otp = event.otp();
+        String verifyUrl = REACT_PORT + "/find-account?email="
+                + URLEncoder.encode(email, StandardCharsets.UTF_8);
+
+        String subject = "[KLifeOS] 아이디 찾기 인증번호 안내";
+
+        String body = """
+                <div style="font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; color: #1f2937;">
+                  <h2 style="color: #2563eb; margin-bottom: 8px;">아이디 찾기</h2>
+                  <p style="font-size: 14px; color: #4b5563; line-height: 1.6;">
+                    안녕하세요. KLifeOS입니다.<br/>
+                    요청하신 아이디 찾기 인증번호를 안내드립니다.
+                  </p>
+                  <div style="background-color: #f3f4f6; border-radius: 12px; padding: 20px; text-align: center; margin: 24px 0;">
+                    <span style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #111827;">%s</span>
+                  </div>
+                  <p style="font-size: 13px; color: #6b7280; line-height: 1.6;">
+                    인증번호는 발급 시점으로부터 <strong>10분간</strong> 유효합니다.<br/>
+                    아래 버튼을 눌러 인증 페이지로 이동한 뒤 인증번호를 입력해주세요.
+                  </p>
+                  <div style="text-align: center; margin: 24px 0;">
+                    <a href="%s" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+                      인증 페이지로 이동
+                    </a>
+                  </div>
+                  <p style="font-size: 12px; color: #9ca3af; line-height: 1.6;">
+                    본인이 요청하지 않았다면 이 메일을 무시하셔도 됩니다.
+                  </p>
+                </div>
+                """.formatted(otp, verifyUrl);
+
+        emailService.sendEmail(email, subject, body);
     }
 }

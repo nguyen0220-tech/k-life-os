@@ -7,7 +7,7 @@ import kr.ac.catholic.klifeos.adapter.in.dto.PageDetails;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.GetUserByIdUseCase;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.GetUsersUseCase;
 import kr.ac.catholic.klifeos.core.result.UserResult;
-import kr.ac.catholic.klifeos.core.common.PageResult;
+import kr.ac.catholic.klifeos.core.result.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
