@@ -40,8 +40,6 @@ public class VerifyOtpPasswordUseCaseImpl implements VerifyOtpPasswordUseCase {
         String resetToken = generateResetToken();
         findPasswordPort.issueResetPassword(resetToken, user);
 
-        System.out.println("token: " + resetToken);
-
         return resetToken;
     }
 
