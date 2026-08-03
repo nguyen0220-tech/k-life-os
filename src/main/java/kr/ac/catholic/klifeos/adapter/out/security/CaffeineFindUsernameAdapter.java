@@ -2,7 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.security;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import kr.ac.catholic.klifeos.commom.FindUsernameResult;
+import kr.ac.catholic.klifeos.core.result.FindUsernameResult;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.FindUsernamePort;
 import org.springframework.stereotype.Component;
 

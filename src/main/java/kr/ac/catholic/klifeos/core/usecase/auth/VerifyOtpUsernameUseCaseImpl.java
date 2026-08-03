@@ -1,8 +1,6 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
-import kr.ac.catholic.klifeos.commom.FindUsernameResult;
-import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.core.exception.BadRequestException;
+import kr.ac.catholic.klifeos.core.result.FindUsernameResult;
 import kr.ac.catholic.klifeos.core.exception.VerifyOtpFailureException;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.VerifyOtpUsernameUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.FindUsernamePort;
@@ -14,9 +12,6 @@ public class VerifyOtpUsernameUseCaseImpl implements VerifyOtpUsernameUseCase {
 
     @Override
     public String execute(String email, String otp) {
-//        if (!HelperUtils.isEmail(email)) {
-//            throw new BadRequestException("이메일 형식이 올바르지 않습니다");
-//        }
 
         if (findUsernamePort.isMaxAttempts(email)) {
             throw new IllegalStateException("코드입력이 제한됩니다. 다시 시도하세요");
@@ -37,6 +32,6 @@ public class VerifyOtpUsernameUseCaseImpl implements VerifyOtpUsernameUseCase {
         }
         findUsernamePort.verifySuccess(email);
 
-        return "아이디 [" + result.getUsername() + "]입니다";
+        return result.getUsername();
     }
 }

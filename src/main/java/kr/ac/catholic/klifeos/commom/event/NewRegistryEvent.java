@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.commom;
+package kr.ac.catholic.klifeos.commom.event;
 
 import kr.ac.catholic.klifeos.core.domain.DomainEvent;
 

@@ -111,7 +111,7 @@ public class AppConfig {
     }
 
     @Bean
-    public ForgotUsernameUseCase forgotUsernameUseCase(
+    public FindUsernameUseCase forgotUsernameUseCase(
             AuthenticationPort authenticationPort,
             FindUsernamePort findUsernamePort,
             EventPublisherPort publisherPort) {
@@ -121,5 +121,27 @@ public class AppConfig {
     @Bean
     public VerifyOtpUsernameUseCase verifyOtpUsernameUseCase(FindUsernamePort findUsernamePort) {
         return new VerifyOtpUsernameUseCaseImpl(findUsernamePort);
+    }
+
+    @Bean
+    public FindPasswordUseCase findPasswordUseCase(
+            FindPasswordPort findPasswordPort,
+            AuthenticationPort authenticationPort,
+            EventPublisherPort publisherPort) {
+        return new FindPasswordUseCaseImpl(findPasswordPort, authenticationPort, publisherPort);
+    }
+
+    @Bean
+    public VerifyOtpPasswordUseCase verifyOtpPasswordUseCase(FindPasswordPort findPasswordPort) {
+        return new VerifyOtpPasswordUseCaseImpl(findPasswordPort);
+    }
+
+    @Bean
+    public ResetPasswordUseCase resetPasswordUseCase(
+            FindPasswordPort findPasswordPort,
+            UserPort userPort,
+            PasswordEncoderPort passwordEncoderPort,
+            EventPublisherPort publisherPort) {
+        return new ResetPasswordUseCaseImpl(findPasswordPort, passwordEncoderPort, userPort, publisherPort);
     }
 }

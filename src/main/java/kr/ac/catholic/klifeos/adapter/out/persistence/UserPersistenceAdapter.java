@@ -50,10 +50,15 @@ public class UserPersistenceAdapter
                 .map(UserJpaMapper::toDomain);
     }
 
-    //login only
     @Override
     public Optional<User> loadUserUsername(String username) {
         return repository.findByUsername(username)
+                .map(UserJpaMapper::toDomain);
+    }
+
+    @Override
+    public Optional<User> findByUsernameAndEmail(String username, String email) {
+        return repository.findByUsernameAndEmail(username, email)
                 .map(UserJpaMapper::toDomain);
     }
 

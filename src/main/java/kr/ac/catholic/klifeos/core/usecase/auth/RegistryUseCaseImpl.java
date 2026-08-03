@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.commom.NewRegistryEvent;
+import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AlreadyExistsException;

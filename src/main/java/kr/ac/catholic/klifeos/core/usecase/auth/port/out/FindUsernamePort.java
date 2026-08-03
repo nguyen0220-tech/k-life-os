@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.core.usecase.auth.port.out;
 
-import kr.ac.catholic.klifeos.commom.FindUsernameResult;
+import kr.ac.catholic.klifeos.core.result.FindUsernameResult;
 
 public interface FindUsernamePort {
     boolean isRecentlyRequested(String email);

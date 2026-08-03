@@ -1,13 +1,13 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
-import kr.ac.catholic.klifeos.commom.FindUsernameResult;
-import kr.ac.catholic.klifeos.commom.FindUsernameEvent;
+import kr.ac.catholic.klifeos.core.result.FindUsernameResult;
+import kr.ac.catholic.klifeos.commom.event.FindUsernameEvent;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.exception.TooManyRequestsException;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.in.ForgotUsernameUseCase;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.in.FindUsernameUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AuthenticationPort;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.FindUsernamePort;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 
 @RequiredArgsConstructor
-public class FindUsernameUseCaseImpl implements ForgotUsernameUseCase {
+public class FindUsernameUseCaseImpl implements FindUsernameUseCase {
     private final SecureRandom RANDOM = new SecureRandom();
 
     private final AuthenticationPort authenticationPort;

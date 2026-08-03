@@ -12,6 +12,8 @@ public interface SDataUserRepository extends JpaRepository<UserJpaEntity, Long> 
 
     Optional<UserJpaEntity> findByEmail(String email);
 
+    Optional<UserJpaEntity> findByUsernameAndEmail(String username, String email);
+
     boolean existsByUsername(String username);
 
     boolean existsByEmail(String email);

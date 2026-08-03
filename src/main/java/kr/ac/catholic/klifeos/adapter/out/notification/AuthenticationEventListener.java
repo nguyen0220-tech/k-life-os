@@ -1,7 +1,8 @@
 package kr.ac.catholic.klifeos.adapter.out.notification;
 
-import kr.ac.catholic.klifeos.commom.FindUsernameEvent;
-import kr.ac.catholic.klifeos.commom.NewRegistryEvent;
+import kr.ac.catholic.klifeos.commom.event.FindPasswordEvent;
+import kr.ac.catholic.klifeos.commom.event.FindUsernameEvent;
+import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.event.EventListener;
@@ -123,6 +124,46 @@ public class AuthenticationEventListener {
                   </div>
                   <p style="font-size: 12px; color: #9ca3af; line-height: 1.6;">
                     본인이 요청하지 않았다면 이 메일을 무시하셔도 됩니다.
+                  </p>
+                </div>
+                """.formatted(otp, verifyUrl);
+
+        emailService.sendEmail(email, subject, body);
+    }
+
+
+    @EventListener
+    public void handleFindPasswordEvent(FindPasswordEvent event) {
+        String email = event.email();
+        String otp = event.otp();
+        String verifyUrl = REACT_PORT + "/find-account?email="
+                + URLEncoder.encode(email, StandardCharsets.UTF_8)
+                + "&type=password";
+
+        String subject = "[KLifeOS] 비밀번호 재설정하기 인증번호 안내";
+
+        String body = """
+                <div style="font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; color: #1f2937;">
+                  <h2 style="color: #2563eb; margin-bottom: 8px;">비밀번호 재설정</h2>
+                  <p style="font-size: 14px; color: #4b5563; line-height: 1.6;">
+                    안녕하세요. KLifeOS입니다.<br/>
+                    요청하신 비밀번호 재설정 인증번호를 안내드립니다.
+                  </p>
+                  <div style="background-color: #f3f4f6; border-radius: 12px; padding: 20px; text-align: center; margin: 24px 0;">
+                    <span style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #111827;">%s</span>
+                  </div>
+                  <p style="font-size: 13px; color: #6b7280; line-height: 1.6;">
+                    인증번호는 발급 시점으로부터 <strong>10분간</strong> 유효합니다.<br/>
+                    인증 완료 후에는 <strong>5분 이내</strong>에 새 비밀번호를 설정해주셔야 합니다.<br/>
+                    아래 버튼을 눌러 인증 페이지로 이동한 뒤 인증번호를 입력해주세요.
+                  </p>
+                  <div style="text-align: center; margin: 24px 0;">
+                    <a href="%s" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: 600; font-size: 14px;">
+                      인증 페이지로 이동
+                    </a>
+                  </div>
+                  <p style="font-size: 12px; color: #9ca3af; line-height: 1.6;">
+                    본인이 요청하지 않았다면 이 메일을 무시하셔도 됩니다. 비밀번호는 변경되지 않습니다.
                   </p>
                 </div>
                 """.formatted(otp, verifyUrl);

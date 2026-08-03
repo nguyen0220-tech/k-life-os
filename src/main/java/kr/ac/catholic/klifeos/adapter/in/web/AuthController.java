@@ -27,8 +27,11 @@ public class AuthController {
     private final RegistryUseCase registryUseCase;
     private final CheckExistingUserUseCase checkExistingUserUseCase;
     private final VerificationUseCase verificationUseCase;
-    private final ForgotUsernameUseCase forgotUsernameUseCase;
+    private final FindUsernameUseCase findUsernameUseCase;
     private final VerifyOtpUsernameUseCase verifyOtpUsernameUseCase;
+    private final FindPasswordUseCase findPasswordUseCase;
+    private final VerifyOtpPasswordUseCase verifyOtpPasswordUseCase;
+    private final ResetPasswordUseCase resetPasswordUseCase;
 
     @PostMapping("registry")
     @Transactional
@@ -144,7 +147,7 @@ public class AuthController {
 
     @PostMapping("find-username/request")
     public ApiResponse<String> forgotUsername(@RequestParam String email) {
-        String message = forgotUsernameUseCase.execute(email);
+        String message = findUsernameUseCase.execute(email);
         return ApiResponse.success(message);
     }
 
@@ -153,6 +156,30 @@ public class AuthController {
         String response = verifyOtpUsernameUseCase.execute(
                 request.getEmail(), request.getOtp()
         );
-        return ApiResponse.success("", response);
+        return ApiResponse.success("아이디를 찾았습니다", response);
     }
+
+    @PostMapping("find-password/request")
+    public ApiResponse<String> findPassword(@RequestBody @Valid FindPasswordRequest request) {
+        String response = findPasswordUseCase.execute(request.getUsername(), request.getEmail());
+
+        return ApiResponse.success(response);
+    }
+
+    @PostMapping("find-password/verify")
+    public ApiResponse<String> verifyOtpPassword(@RequestBody @Valid VerifyOtpRequest request) {
+        String response = verifyOtpPasswordUseCase.execute(request.getEmail(), request.getOtp());
+
+        return ApiResponse.success("비밀번호 설정기간: 5분입니다", response);
+    }
+
+    @PostMapping("find-password/reset")
+    public ApiResponse<String> resetPassword(@RequestBody @Valid ResetPasswordRequest request) {
+        String response = resetPasswordUseCase.execute(
+                request.getResetToken(), request.getNewPassword(), request.getNewPasswordConfirm());
+
+        return ApiResponse.success(response);
+    }
+
+
 }
