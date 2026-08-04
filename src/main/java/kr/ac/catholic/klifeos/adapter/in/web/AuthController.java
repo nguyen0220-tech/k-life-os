@@ -8,6 +8,7 @@ import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.command.CheckExistingCommand;
 import kr.ac.catholic.klifeos.core.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.command.RegistryCommand;
+import kr.ac.catholic.klifeos.core.command.ResetPasswordCommand;
 import kr.ac.catholic.klifeos.core.result.AuthResult;
 import kr.ac.catholic.klifeos.core.result.CheckExistingResult;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.*;
@@ -175,8 +176,10 @@ public class AuthController {
 
     @PostMapping("find-password/reset")
     public ApiResponse<String> resetPassword(@RequestBody @Valid ResetPasswordRequest request) {
-        String response = resetPasswordUseCase.execute(
-                request.getResetToken(), request.getNewPassword(), request.getNewPasswordConfirm());
+        ResetPasswordCommand command = new ResetPasswordCommand(
+                request.getResetToken(), request.getNewPassword(), request.getNewPasswordConfirm()
+        );
+        String response = resetPasswordUseCase.execute(command);
 
         return ApiResponse.success(response);
     }

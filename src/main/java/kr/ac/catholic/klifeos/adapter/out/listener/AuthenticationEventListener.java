@@ -1,5 +1,6 @@
-package kr.ac.catholic.klifeos.adapter.out.notification;
+package kr.ac.catholic.klifeos.adapter.out.listener;
 
+import kr.ac.catholic.klifeos.adapter.out.notification.ResendEmailService;
 import kr.ac.catholic.klifeos.commom.event.FindPasswordEvent;
 import kr.ac.catholic.klifeos.commom.event.FindUsernameEvent;
 import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
@@ -94,6 +95,7 @@ public class AuthenticationEventListener {
                 body);
     }
 
+    @Async
     @EventListener
     public void handleFindUsernameEvent(FindUsernameEvent event) {
         String email = event.email();
@@ -131,7 +133,7 @@ public class AuthenticationEventListener {
         emailService.sendEmail(email, subject, body);
     }
 
-
+    @Async
     @EventListener
     public void handleFindPasswordEvent(FindPasswordEvent event) {
         String email = event.email();

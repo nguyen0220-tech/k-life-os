@@ -19,6 +19,12 @@ public interface SDataRefreshTokenRepository extends JpaRepository<RefreshTokenJ
     void revokeByUserIdAndDeviceId(Long userId, String deviceId);
 
     @Modifying
+    @Query("UPDATE RefreshTokenJpaEntity r " +
+            "SET r.revoked = true " +
+            "WHERE r.user.id = :userId AND r.revoked = false")
+    void revokeByUserId(Long userId);
+
+    @Modifying
     @Query("DELETE FROM RefreshTokenJpaEntity r WHERE r.refreshToken = :token")
     int deleteByRefreshToken(@Param("token") String token);
 
