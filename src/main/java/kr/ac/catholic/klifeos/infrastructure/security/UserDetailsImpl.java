@@ -24,8 +24,8 @@ public class UserDetailsImpl implements UserDetails {
         this.id = user.getId();
         this.username = user.getUsername();
         this.password = user.getPassword();
-        this.enabled = user.isEnabled();
-        this.blocked = user.isBlocked();
+        this.enabled = user.getEnabled();
+        this.blocked = user.getIsBlocked();
         this.authorities = "ROLE_" + user.getRole().name();
     }
 

@@ -74,10 +74,10 @@ public class UserJpaEntity {
     private Float gpa;
 
     @Column(nullable = false)
-    private boolean isBlocked;
+    private Boolean isBlocked;
 
     @Column(nullable = false)
-    private boolean enabled;
+    private Boolean enabled;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;

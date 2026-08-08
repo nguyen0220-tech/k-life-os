@@ -36,11 +36,11 @@ public class LoginUserUseCaseImpl implements LoginUseCase {
             throw new InvalidCredentialsException("아이디나 비밀번호를 다시 확인하세요");
         }
 
-        if (user.isBlocked()) {
+        if (user.getIsBlocked()) {
             throw new AccountBlockedException("계정이 잠겼습니다.");
         }
 
-        if (!user.isEnabled()) {
+        if (!user.getEnabled()) {
             throw new AccountInactiveException("계정이 아직 활성화되지 않았습니다.");
         }
 

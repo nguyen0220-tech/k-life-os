@@ -20,8 +20,8 @@ public record UserResult(
         TopikLevel topikLevel,
         LocalDate topikExpire,
         Float gpa,
-        boolean isBlocked,
-        boolean enabled,
+        Boolean isBlocked,
+        Boolean enabled,
         LocalDateTime createdAt
 ) {
 }

@@ -23,8 +23,8 @@ public class UserJpaMapper {
         entity.setTopikLevel(domain.getTopikLevel());
         entity.setTopikExpire(domain.getTopikExpire());
         entity.setGpa(domain.getGpa());
-        entity.setBlocked(domain.isBlocked());
-        entity.setEnabled(domain.isEnabled());
+        entity.setIsBlocked(domain.getIsBlocked());
+        entity.setEnabled(domain.getEnabled());
         entity.setCreatedAt(domain.getCreatedAt());
 
         return entity;
@@ -46,8 +46,8 @@ public class UserJpaMapper {
         user.setTopikLevel(entity.getTopikLevel());
         user.setTopikExpire(entity.getTopikExpire());
         user.setGpa(entity.getGpa());
-        user.setBlocked(entity.isBlocked());
-        user.setEnabled(entity.isEnabled());
+        user.setIsBlocked(entity.getIsBlocked());
+        user.setEnabled(entity.getEnabled());
         user.setCreatedAt(entity.getCreatedAt());
 
         return user;

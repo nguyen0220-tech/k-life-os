@@ -20,8 +20,8 @@ public class UserDomainMapper {
                 domain.getTopikLevel(),
                 domain.getTopikExpire(),
                 domain.getGpa(),
-                domain.isBlocked(),
-                domain.isEnabled(),
+                domain.getIsBlocked(),
+                domain.getEnabled(),
                 domain.getCreatedAt()
         );
     }

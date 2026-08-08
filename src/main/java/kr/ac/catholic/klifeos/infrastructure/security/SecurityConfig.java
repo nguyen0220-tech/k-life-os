@@ -53,7 +53,7 @@ public class SecurityConfig {
             UserJpaEntity user = userRepository.findByUsername(username)
                     .orElseThrow(() -> new UsernameNotFoundException("user not found"));
 
-            if (!user.isEnabled()) {
+            if (!user.getEnabled()) {
                 throw new DisabledException("account is disabled");
             }
             return new UserDetailsImpl(user);

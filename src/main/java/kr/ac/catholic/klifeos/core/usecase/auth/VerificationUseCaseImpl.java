@@ -32,7 +32,7 @@ public class VerificationUseCaseImpl implements VerificationUseCase {
         }
 
         User user = verification.getUser();
-        if (user.isEnabled()) {
+        if (user.getEnabled()) {
             return "이미 확정된 계정입니다.";
         }
 

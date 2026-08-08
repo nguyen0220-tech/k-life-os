@@ -28,7 +28,7 @@ public class RegistryUseCaseImpl implements RegistryUseCase {
         Optional<User> userOpt = userPort.getByUsername(command.getUsername());
         if (userOpt.isPresent()) {
             User user = userOpt.get();
-            if (!user.isEnabled()) {
+            if (!user.getEnabled()) {
                 verifyUserProcess(user);
                 return "이미 등록된 이메일입니다. 최신 정보로 갱신되었으며 인증 이메일을 다시 발송했습니다.";
 

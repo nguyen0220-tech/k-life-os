@@ -6,6 +6,7 @@ import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserId
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetMyProfileUseCase;
 import kr.ac.catholic.klifeos.core.result.ProfileResult;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -22,6 +23,7 @@ public class ProfileResolver {
     private final GetAvatarUrlsByUserIdsUseCase getAvatarUrlsByUserIdsUseCase;
 
     @QueryMapping
+    @Cacheable(value = "userProfile", key = "#myId")
     public ProfileDashboard profile(@AuthenticationPrincipal Long myId) {
         ProfileResult myProfile = myProfileUseCase.execute(myId);
 

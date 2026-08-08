@@ -57,7 +57,7 @@ public class FindPasswordUseCaseImpl implements FindPasswordUseCase {
         FindPasswordResult result = createPasswordResult(user);
 
         findPasswordPort.issueOtp(emailNor, result);
-        publisherPort.publish(new FindPasswordEvent(emailNor, result.getOtp()));
+//        publisherPort.publish(new FindPasswordEvent(emailNor, result.getOtp()));
 
         return "아이디가 존재하면 이메일이 발송됩니다";
     }

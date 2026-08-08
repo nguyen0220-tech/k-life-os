@@ -34,8 +34,8 @@ public class User {
     private TopikLevel topikLevel;
     private LocalDate topikExpire;
     private Float gpa;
-    private boolean isBlocked;
-    private boolean enabled;
+    private Boolean isBlocked;
+    private Boolean enabled;
     private LocalDateTime createdAt;
 
     public void setNewUserInfo(RegistryCommand command) {
@@ -86,8 +86,10 @@ public class User {
             this.gpa = gpa;
         }
     }
-//
-//    public void setInfo(String firstName, String lastName) {
-//        if (false)
-//    }
+
+    public void validateUserStatus() {
+        if (!this.enabled || this.isBlocked) {
+            throw new IllegalStateException("block or unenabled");
+        }
+    }
 }

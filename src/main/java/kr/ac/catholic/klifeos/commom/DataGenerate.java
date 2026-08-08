@@ -35,7 +35,7 @@
 //        admin.setVisa(Visa.D_2_2);
 //        admin.setVisaExpire(LocalDate.of(9999, 1, 1));
 //        admin.setEnabled(true);
-//        admin.setBlocked(false);
+//        admin.setIsBlocked(false);
 //        admin.setCreatedAt(LocalDateTime.now());
 //
 //        userRepository.save(admin);
@@ -53,15 +53,15 @@
 //            user.setVisa(Visa.OTHER);
 //            user.setVisaExpire(LocalDate.of(9999, 1, 1));
 //            user.setEnabled(true);
-//            user.setBlocked(false);
+//            user.setIsBlocked(false);
 //            user.setCreatedAt(LocalDateTime.now());
 //
 //            if (i == 0) {
 //                user.setEnabled(true);
-//                user.setBlocked(true);
+//                user.setIsBlocked(true);
 //            } else if (i == 1) {
 //                user.setEnabled(false);
-//                user.setBlocked(true);
+//                user.setIsBlocked(true);
 //            }
 //
 //            userRepository.save(user);
