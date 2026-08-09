@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
+import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.command.CheckExistingCommand;
 import kr.ac.catholic.klifeos.core.command.LoginCommand;
@@ -34,6 +35,7 @@ public class AuthController {
     private final VerifyOtpPasswordUseCase verifyOtpPasswordUseCase;
     private final ResetPasswordUseCase resetPasswordUseCase;
 
+    @RateLimit
     @PostMapping("registry")
     @Transactional
     public ApiResponse<String> register(@Valid @RequestBody RegistryRequest request) {
@@ -56,6 +58,7 @@ public class AuthController {
         return ApiResponse.success(response);
     }
 
+    @RateLimit
     @PostMapping("exists")
     public ApiResponse<CheckExistingResponse> checkExistingUser(@Valid @RequestBody CheckExistingRequest request) {
         CheckExistingCommand command = new CheckExistingCommand(
@@ -74,6 +77,7 @@ public class AuthController {
         return ApiResponse.success(response);
     }
 
+    @RateLimit
     @PostMapping("login")
     public ApiResponse<TokenResponse> login(
             @Valid @RequestBody LoginRequest loginRequest,
@@ -112,6 +116,7 @@ public class AuthController {
         httpResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
 
+    @RateLimit(limit = 5)
     @PostMapping("/refresh")
     public ApiResponse<TokenResponse> refresh(
             @CookieValue(name = "refreshToken", required = false) String refreshTokenString,

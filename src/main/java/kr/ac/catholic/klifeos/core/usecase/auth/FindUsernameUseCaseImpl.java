@@ -40,7 +40,7 @@ public class FindUsernameUseCaseImpl implements FindUsernameUseCase {
         }
 
         User user = userOpt.get();
-//        user.validateUserStatus();
+        user.validateUserStatus();
 
         String username = user.getUsername();
         String userEmail = user.getEmail();

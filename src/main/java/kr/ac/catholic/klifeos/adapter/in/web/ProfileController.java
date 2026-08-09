@@ -4,6 +4,7 @@ import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
 import kr.ac.catholic.klifeos.adapter.in.dto.UpdateInfoRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.UpdateStudyRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.UpdateVisaRequest;
+import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
 import kr.ac.catholic.klifeos.core.command.UpdateInfoCommand;
 import kr.ac.catholic.klifeos.core.command.UpdateStudyCommand;
 import kr.ac.catholic.klifeos.core.command.UpdateVisaCommand;
@@ -12,6 +13,7 @@ import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateStudyUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateVisaUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UploadAvatarUseCase;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -41,6 +43,7 @@ public class ProfileController {
         return ApiResponse.success("성공", newAvatarUrl);
     }
 
+    @CacheEvict(value = "userProfile", allEntries = true)
     @PatchMapping("info")
     public ApiResponse<String> updateInfo(
             @AuthenticationPrincipal Long userId,
@@ -54,6 +57,8 @@ public class ProfileController {
         return ApiResponse.success(result);
     }
 
+    @RateLimit(limit = 2)
+    @CacheEvict(value = "userProfile", allEntries = true)
     @PatchMapping("visa")
     public ApiResponse<String> updateVisa(
             @AuthenticationPrincipal Long userId,
@@ -67,6 +72,7 @@ public class ProfileController {
         return ApiResponse.success(result);
     }
 
+    @CacheEvict(value = "userProfile", allEntries = true)
     @PatchMapping("study")
     public ApiResponse<String> updateStudy(
             @AuthenticationPrincipal Long userId,
