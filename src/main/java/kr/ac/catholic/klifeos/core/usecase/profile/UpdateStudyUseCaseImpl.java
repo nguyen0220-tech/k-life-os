@@ -22,7 +22,7 @@ public class UpdateStudyUseCaseImpl extends AbstractUpdateUserUseCase<UpdateStud
     protected void updateData(User user, UpdateStudyCommand command) {
         user.setTopikLevel(command.getTopikLeve());
         user.setTopikExpire(command.getTopikExpire());
-        user.setGpa(command.getGpa());
+        user.validateGpa(user.getVisa(), command.getGpa());
     }
 
     @Override

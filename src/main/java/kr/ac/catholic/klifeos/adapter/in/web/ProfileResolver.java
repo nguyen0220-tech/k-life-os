@@ -2,6 +2,8 @@ package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.ProfileDashboard;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.UserWebMapper;
+import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
+import kr.ac.catholic.klifeos.core.usecase.parttime.port.in.CalculateAllowedWorkingHoursUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserIdsUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetMyProfileUseCase;
 import kr.ac.catholic.klifeos.core.result.ProfileResult;
@@ -9,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 
@@ -21,6 +24,7 @@ import java.util.Map;
 public class ProfileResolver {
     private final GetMyProfileUseCase myProfileUseCase;
     private final GetAvatarUrlsByUserIdsUseCase getAvatarUrlsByUserIdsUseCase;
+    private final CalculateAllowedWorkingHoursUseCase calculateAllowedWorkingHoursUseCase;
 
     @QueryMapping
     @Cacheable(value = "userProfile", key = "#myId")
@@ -45,5 +49,14 @@ public class ProfileResolver {
         }
 
         return resultMap;
+    }
+
+    @SchemaMapping
+    public int allowedWorkingHours(ProfileDashboard dashboard) {
+        CalculateWorkingHoursCommand command = new CalculateWorkingHoursCommand(
+                dashboard.getVisa(), dashboard.getTopikLevel()
+        );
+
+        return calculateAllowedWorkingHoursUseCase.execute(command);
     }
 }

@@ -20,6 +20,9 @@ import java.util.EnumSet;
 @Setter
 public class User {
     private final EnumSet<Visa> languageVisas = EnumSet.of(Visa.D_4_1, Visa.D_4_2);
+    private final EnumSet<Visa> universityVisas = EnumSet.of(
+            Visa.D_2_1, Visa.D_2_2, Visa.D_2_3, Visa.D_2_4, Visa.D_2_5, Visa.D_2_6, Visa.D_2_7
+    );
 
     private Long id;
     private String username;
@@ -79,11 +82,17 @@ public class User {
         }
     }
 
-    private void validateGpa(Visa visa, Float gpa) {
-        if (languageVisas.contains(visa)) {
+    public void validateGpa(Visa visa, Float gpa) {
+        if (this.languageVisas.contains(visa)) {
             this.gpa = 0.0F;
         } else {
             this.gpa = gpa;
+        }
+    }
+
+    public void validateGpa(Visa visa) {
+        if (languageVisas.contains(visa)) {
+            this.gpa = 0.0F;
         }
     }
 

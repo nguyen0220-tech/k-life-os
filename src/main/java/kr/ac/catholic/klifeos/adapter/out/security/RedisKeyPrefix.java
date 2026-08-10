@@ -6,6 +6,7 @@ import lombok.Getter;
 public enum RedisKeyPrefix {
     AUTH_FIND_USERNAME("auth:find-username:"),
     AUTH_FIND_PASSWORD("auth:find-password:"),
+    BLACK_LIST("blacklist:user:"),
     ;
 
     private final String prefix;

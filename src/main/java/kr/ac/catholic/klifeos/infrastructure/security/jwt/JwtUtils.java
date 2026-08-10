@@ -38,15 +38,6 @@ public class JwtUtils {
                 .compact();
     }
 
-    public String extractUsername(String token) {
-        return Jwts.parserBuilder()
-                .setSigningKey(getKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody()
-                .getSubject();
-    }
-
     public String extractRole(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getKey())

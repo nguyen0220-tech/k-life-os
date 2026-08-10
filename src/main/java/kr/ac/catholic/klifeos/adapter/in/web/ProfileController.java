@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
+import jakarta.validation.Valid;
 import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
 import kr.ac.catholic.klifeos.adapter.in.dto.UpdateInfoRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.UpdateStudyRequest;
@@ -47,7 +48,7 @@ public class ProfileController {
     @PatchMapping("info")
     public ApiResponse<String> updateInfo(
             @AuthenticationPrincipal Long userId,
-            @RequestBody UpdateInfoRequest request) {
+            @RequestBody @Valid UpdateInfoRequest request) {
 
         UpdateInfoCommand command = new UpdateInfoCommand(
                 request.getFirstName(), request.getLastName());
@@ -76,7 +77,7 @@ public class ProfileController {
     @PatchMapping("study")
     public ApiResponse<String> updateStudy(
             @AuthenticationPrincipal Long userId,
-            @RequestBody UpdateStudyRequest request) {
+            @RequestBody @Valid UpdateStudyRequest request) {
 
         UpdateStudyCommand command = new UpdateStudyCommand(
                 request.getTopikLevel(), request.getTopikExpire(), request.getGpa());

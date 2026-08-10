@@ -11,4 +11,6 @@ type ProfileDashboard{
     gpa:Float
 
     avatarUrl:String
+
+    allowedWorkingHours:Int
 }

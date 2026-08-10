@@ -4,17 +4,26 @@ import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.usecase.auth.*;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.*;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.*;
+import kr.ac.catholic.klifeos.core.usecase.parttime.CalculateAllowedWorkingHoursUseCaseImpl;
+import kr.ac.catholic.klifeos.core.usecase.parttime.port.in.CalculateAllowedWorkingHoursUseCase;
+import kr.ac.catholic.klifeos.core.usecase.parttime.strategy.*;
 import kr.ac.catholic.klifeos.core.usecase.profile.*;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.*;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.FileStoragePort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserAvatarPort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
+import kr.ac.catholic.klifeos.core.usecase.usermanager.UserBlockUseCaseImpl;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.GetUserByIdUseCaseImpl;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.GetUsersUseCaseImpl;
+import kr.ac.catholic.klifeos.core.usecase.usermanager.UserUnblockUseCaseImpl;
+import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.UserBlockUseCase;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.GetUsersUseCase;
+import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.UserUnblockUserCase;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.List;
 
 @Configuration
 public class AppConfig {
@@ -143,5 +152,50 @@ public class AppConfig {
             PasswordEncoderPort passwordEncoderPort,
             EventPublisherPort publisherPort) {
         return new ResetPasswordUseCaseImpl(findPasswordPort, passwordEncoderPort, userPort, publisherPort);
+    }
+
+    @Bean
+    public UserBlockUseCase blockUserUseCase(
+            UserPort userPort,
+            EventPublisherPort publisherPort) {
+        return new UserBlockUseCaseImpl(userPort, publisherPort);
+    }
+
+    @Bean
+    public UserUnblockUserCase userUnblockUserCase(
+            UserPort userPort,
+            EventPublisherPort publisherPort) {
+        return new UserUnblockUseCaseImpl(userPort, publisherPort);
+    }
+
+    @Bean
+    public CalculateAllowedWorkingHoursHandler associateProgramVisaStrategy() {
+        return new AssociateProgramVisaStrategy();
+    }
+
+    @Bean
+    public CalculateAllowedWorkingHoursHandler bachelorProgramVisaStrategy() {
+        return new BachelorProgramVisaStrategy();
+    }
+
+    @Bean
+    public CalculateAllowedWorkingHoursHandler languageProgramVisaStrategy() {
+        return new LanguageProgramVisaStrategy();
+    }
+
+    @Bean
+    public CalculateAllowedWorkingHoursHandler masterProgramVisaStrategy() {
+        return new MasterProgramVisaStrategy();
+    }
+
+    @Bean
+    public CalculateAllowedWorkingHoursHandler unknownProgramVisaStrategy() {
+        return new UnknownProgramStrategy();
+    }
+
+    @Bean
+    public CalculateAllowedWorkingHoursUseCase calculateAllowedWorkingHoursUseCase(
+            List<CalculateAllowedWorkingHoursHandler> handlers) {
+        return new CalculateAllowedWorkingHoursUseCaseImpl(handlers);
     }
 }

@@ -4,6 +4,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import kr.ac.catholic.klifeos.adapter.out.security.RedisBlackListService;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -23,22 +24,28 @@ import java.util.List;
 public class JwtAuthFilter extends OncePerRequestFilter {
     private final JwtUtils jwtUtils;
 
+    private final RedisBlackListService redisBlackListService;
+
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
+    protected void doFilterInternal(@org.jspecify.annotations.NonNull HttpServletRequest request,
                                     @NonNull HttpServletResponse response,
                                     @NonNull FilterChain filterChain)
             throws ServletException, IOException {
 
-        String authHeader = request.getHeader("Authorization");
+        String token = getJwtFromRequest(request);
 
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
-
+        if (token != null) {
             try {
                 if (jwtUtils.validateToken(token)) {
                     Long userId = jwtUtils.extractUserId(token);
-                    String roleClaim = jwtUtils.extractRole(token);
 
+                    // Check black list in redis
+                    if (redisBlackListService.isBlacklisted(userId)) {
+                        buildTokenExpiredResponse(response);
+                        return; // Chặn lập tức
+                    }
+
+                    String roleClaim = jwtUtils.extractRole(token);
                     List<GrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(roleClaim));
 
                     UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
@@ -47,10 +54,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                     authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authenticationToken);
                 } else {
-                    // CÓ GỬI TOKEN NHƯNG TOKEN HẾT HẠN HOẶC SAI -> TRẢ VỀ 401 NGAY LẬP TỨC
-                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                    response.setContentType("application/json;charset=UTF-8");
-                    response.getWriter().write("{\"error\": \"Token expired or invalid\"}");
+                    // Token hết hạn hoặc sai
+                    buildTokenExpiredResponse(response);
                     return;
                 }
             } catch (Exception e) {
@@ -61,8 +66,22 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             }
         }
 
-        // Không gửi token -> Cho qua (dành cho query public)
+        // API Public (Login, Register...)
         filterChain.doFilter(request, response);
+    }
+
+    private void buildTokenExpiredResponse(HttpServletResponse response) throws IOException {
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json;charset=UTF-8");
+        response.getWriter().write("Token has been revoked/blocked.");
+    }
+
+    private String getJwtFromRequest(HttpServletRequest request) {
+        String bearerToken = request.getHeader("Authorization");
+        if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
+            return bearerToken.substring(7);
+        }
+        return null;
     }
 
     @Override
@@ -70,53 +89,3 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         return false;
     }
 }
-
-
-/* .
-@Component
-@RequiredArgsConstructor
-public class JwtAuthFilter extends OncePerRequestFilter {
-    private final JwtUtils jwtUtils;
-
-    @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    @NonNull HttpServletResponse response,
-                                    @NonNull FilterChain filterChain)
-            throws ServletException, IOException {
-
-        String authHeader = request.getHeader("Authorization");
-        String token = null;
-
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            token = authHeader.substring(7);
-        } else if (request.getParameter("token") != null) {
-            token = request.getParameter("token");
-        }
-
-        if (!jwtUtils.validateToken(token)) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-
-        Long userId = jwtUtils.extractUserId(token);
-        String roleClaim = jwtUtils.extractRole(token);
-
-        if (userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            List<GrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority(roleClaim));
-
-            UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
-                    userId,
-                    null,
-                    authorities
-            );
-
-            authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-
-        }
-
-        filterChain.doFilter(request, response);
-    }
-}
-
- */
