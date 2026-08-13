@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.command;
 
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,4 +15,6 @@ public class UpdateStudyCommand {
     private TopikLevel topikLeve;
     private LocalDate topikExpire;
     private Float gpa;
+    private AcademicYear academicYear;
+    private Boolean certifiedUniversity;
 }

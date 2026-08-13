@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.command;
 
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import lombok.AllArgsConstructor;
@@ -12,4 +13,6 @@ import lombok.Setter;
 public class CalculateWorkingHoursCommand {
     private Visa visa;
     private TopikLevel topikLevel;
+    private AcademicYear academicYear;
+    private Boolean certifiedUniversity;
 }

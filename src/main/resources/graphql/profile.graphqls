@@ -9,6 +9,8 @@ type ProfileDashboard{
     topikLevel:TopikLevel!
     topikExpire:String
     gpa:Float
+    academicYear:AcademicYear
+    certifiedUniversity:Boolean
 
     avatarUrl:String
 

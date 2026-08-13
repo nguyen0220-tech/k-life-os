@@ -22,13 +22,21 @@ public class UpdateStudyUseCaseImpl extends AbstractUpdateUserUseCase<UpdateStud
     protected void updateData(User user, UpdateStudyCommand command) {
         user.setTopikLevel(command.getTopikLeve());
         user.setTopikExpire(command.getTopikExpire());
-        user.validateGpa(user.getVisa(), command.getGpa());
+        user.setGpaByVisa(user.getVisa(), command.getGpa());
+        if (command.getAcademicYear() != null) {
+            user.setAcademicYear(command.getAcademicYear());
+        }
+        if (command.getCertifiedUniversity() != null) {
+            user.setCertifiedUniversity(command.getCertifiedUniversity());
+        }
     }
 
     @Override
     protected boolean hasChanges(User user, UpdateStudyCommand command) {
         return !Objects.equals(user.getTopikLevel(), command.getTopikLeve())
                 || !Objects.equals(user.getTopikExpire(), command.getTopikExpire())
-                || !Objects.equals(user.getGpa(), command.getGpa());
+                || !Objects.equals(user.getGpa(), command.getGpa())
+                || !Objects.equals(user.getAcademicYear(), command.getAcademicYear())
+                || !Objects.equals(user.getCertifiedUniversity(), command.getCertifiedUniversity());
     }
 }

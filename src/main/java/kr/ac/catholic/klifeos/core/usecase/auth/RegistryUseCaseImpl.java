@@ -39,7 +39,7 @@ public class RegistryUseCaseImpl implements RegistryUseCase {
 
         User newUser = new User();
         newUser.setPassword(passwordEncoderPort.encode(command.getPassword()));
-        newUser.setNewUserInfo(command);
+        newUser.register(command);
 
         User result = userPort.save(newUser);
         verifyUserProcess(result);

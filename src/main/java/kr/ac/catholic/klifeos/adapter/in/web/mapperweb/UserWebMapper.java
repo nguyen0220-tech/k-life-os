@@ -34,7 +34,9 @@ public class UserWebMapper {
                 result.visaExpire(),
                 result.topikLevel(),
                 result.topikExpire(),
-                result.gpa()
+                result.gpa(),
+                result.academicYear(),
+                result.certifiedUniversity()
         );
     }
 }

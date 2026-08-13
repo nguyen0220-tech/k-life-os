@@ -1,0 +1,23 @@
+package kr.ac.catholic.klifeos.core.usecase.parttime.strategy;
+
+import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
+import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
+
+public abstract class AbstractCalculateWorkingHours implements CalculateAllowedWorkingHoursHandler {
+
+    protected int calculate(CalculateWorkingHoursCommand command) {
+        if (command.getCertifiedUniversity()) {
+            return calculateWorkingHoursForCertifiedUniversity(
+                    command.getTopikLevel(), command.getAcademicYear());
+        } else
+            return calculateWorkingHoursForNonCertifiedUniversity(
+                    command.getTopikLevel(), command.getAcademicYear()
+            );
+
+    }
+
+    public abstract int calculateWorkingHoursForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear);
+
+    public abstract int calculateWorkingHoursForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear);
+}

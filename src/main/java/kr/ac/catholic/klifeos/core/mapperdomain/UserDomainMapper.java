@@ -35,7 +35,9 @@ public class UserDomainMapper {
                 domain.getVisaExpire(),
                 domain.getTopikLevel(),
                 domain.getTopikExpire(),
-                domain.getGpa()
+                domain.getGpa(),
+                domain.getAcademicYear(),
+                domain.getCertifiedUniversity()
         );
     }
 }

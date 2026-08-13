@@ -1,6 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.in.dto;
 
 import jakarta.validation.constraints.*;
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import lombok.Getter;
@@ -50,4 +51,9 @@ public class RegistryRequest {
     @DecimalMin(value = "0.0", message = "다시 확인하세요")
     @DecimalMax(value = "4.5", message = "다시 확인하세요")
     private Float gpa;
+
+    private AcademicYear academicYear;
+
+    @NotNull(message = "필수 항목")
+    private Boolean certifiedUniversity;
 }

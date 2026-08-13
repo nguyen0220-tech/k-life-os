@@ -3,6 +3,7 @@ package kr.ac.catholic.klifeos.adapter.out.persistence.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
@@ -72,6 +73,13 @@ public class UserJpaEntity {
     @DecimalMin(value = "0.0")
     @DecimalMax(value = "4.5")
     private Float gpa;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private AcademicYear academicYear;
+
+    @Column(nullable = false)
+    private Boolean certifiedUniversity;
 
     @Column(nullable = false)
     private Boolean isBlocked;

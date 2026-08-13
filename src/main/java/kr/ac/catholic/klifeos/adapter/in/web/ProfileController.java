@@ -6,6 +6,7 @@ import kr.ac.catholic.klifeos.adapter.in.dto.UpdateInfoRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.UpdateStudyRequest;
 import kr.ac.catholic.klifeos.adapter.in.dto.UpdateVisaRequest;
 import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
+import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.RequestToCommandMapper;
 import kr.ac.catholic.klifeos.core.command.UpdateInfoCommand;
 import kr.ac.catholic.klifeos.core.command.UpdateStudyCommand;
 import kr.ac.catholic.klifeos.core.command.UpdateVisaCommand;
@@ -79,8 +80,7 @@ public class ProfileController {
             @AuthenticationPrincipal Long userId,
             @RequestBody @Valid UpdateStudyRequest request) {
 
-        UpdateStudyCommand command = new UpdateStudyCommand(
-                request.getTopikLevel(), request.getTopikExpire(), request.getGpa());
+        UpdateStudyCommand command = RequestToCommandMapper.toUpdateStudyCommand(request);
 
         String result = updateStudyUseCase.execute(userId, command);
 

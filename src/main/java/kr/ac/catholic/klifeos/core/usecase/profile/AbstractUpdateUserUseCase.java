@@ -14,6 +14,7 @@ public abstract class AbstractUpdateUserUseCase<C> {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         if (!hasChanges(user, command)) {
+            System.out.println("Nothing to update");
             return "success";
         }
 

@@ -22,7 +22,7 @@ public class UpdateVisaUseCaseImpl extends AbstractUpdateUserUseCase<UpdateVisaC
     protected void updateData(User user, UpdateVisaCommand command) {
         user.setVisa(command.getVisa());
         user.setVisaExpire(command.getVisaExpire());
-        user.validateGpa(command.getVisa());
+        user.applyLanguageVisaDefaults(command.getVisa());
     }
 
     @Override

@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
+import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.RequestToCommandMapper;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.command.CheckExistingCommand;
 import kr.ac.catholic.klifeos.core.command.LoginCommand;
@@ -39,19 +40,7 @@ public class AuthController {
     @PostMapping("registry")
     @Transactional
     public ApiResponse<String> register(@Valid @RequestBody RegistryRequest request) {
-        RegistryCommand command = new RegistryCommand(
-                HelperUtils.normalizeString(request.getUsername()),
-                HelperUtils.normalizeString(request.getPassword()),
-                request.getEmail(),
-                request.getPhone(),
-                HelperUtils.toUpperCase(request.getFirstName()),
-                HelperUtils.toUpperCase(request.getLastName()),
-                request.getVisa(),
-                request.getVisaExpire(),
-                request.getTopikLevel(),
-                request.getTopikExpire(),
-                request.getGpa()
-        );
+        RegistryCommand command = RequestToCommandMapper.toRegistryCommand(request);
 
         String response = registryUseCase.execute(command);
 

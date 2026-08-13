@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.result;
 
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 
@@ -13,6 +14,8 @@ public record ProfileResult(
         LocalDate visaExpire,
         TopikLevel topikLevel,
         LocalDate topikExpire,
-        Float gpa
+        Float gpa,
+        AcademicYear academicYear,
+        Boolean certifiedUniversity
 ) {
 }

@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.command;
 
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import lombok.AllArgsConstructor;
@@ -25,4 +26,6 @@ public class RegistryCommand {
     private TopikLevel topikLevel;
     private LocalDate topikExpire;
     private Float gpa;
+    private AcademicYear academicYear;
+    private boolean certifiedUniversity;
 }

@@ -23,6 +23,8 @@ public class UserJpaMapper {
         entity.setTopikLevel(domain.getTopikLevel());
         entity.setTopikExpire(domain.getTopikExpire());
         entity.setGpa(domain.getGpa());
+        entity.setAcademicYear(domain.getAcademicYear());
+        entity.setCertifiedUniversity(domain.getCertifiedUniversity());
         entity.setIsBlocked(domain.getIsBlocked());
         entity.setEnabled(domain.getEnabled());
         entity.setCreatedAt(domain.getCreatedAt());
@@ -31,26 +33,28 @@ public class UserJpaMapper {
     }
 
     public static User toDomain(UserJpaEntity entity) {
-        User user = new User();
+        User domain = new User();
 
-        user.setId(entity.getId());
-        user.setUsername(entity.getUsername());
-        user.setPassword(entity.getPassword());
-        user.setEmail(entity.getEmail());
-        user.setPhone(entity.getPhone());
-        user.setFirstName(entity.getFirstName());
-        user.setLastName(entity.getLastName());
-        user.setRole(entity.getRole());
-        user.setVisa(entity.getVisa());
-        user.setVisaExpire(entity.getVisaExpire());
-        user.setTopikLevel(entity.getTopikLevel());
-        user.setTopikExpire(entity.getTopikExpire());
-        user.setGpa(entity.getGpa());
-        user.setIsBlocked(entity.getIsBlocked());
-        user.setEnabled(entity.getEnabled());
-        user.setCreatedAt(entity.getCreatedAt());
+        domain.setId(entity.getId());
+        domain.setUsername(entity.getUsername());
+        domain.setPassword(entity.getPassword());
+        domain.setEmail(entity.getEmail());
+        domain.setPhone(entity.getPhone());
+        domain.setFirstName(entity.getFirstName());
+        domain.setLastName(entity.getLastName());
+        domain.setRole(entity.getRole());
+        domain.setVisa(entity.getVisa());
+        domain.setVisaExpire(entity.getVisaExpire());
+        domain.setTopikLevel(entity.getTopikLevel());
+        domain.setTopikExpire(entity.getTopikExpire());
+        domain.setGpa(entity.getGpa());
+        domain.setAcademicYear(entity.getAcademicYear());
+        domain.setCertifiedUniversity(entity.getCertifiedUniversity());
+        domain.setIsBlocked(entity.getIsBlocked());
+        domain.setEnabled(entity.getEnabled());
+        domain.setCreatedAt(entity.getCreatedAt());
 
-        return user;
+        return domain;
     }
 
     public static User toDomainProxy(UserJpaEntity entity) {

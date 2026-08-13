@@ -54,7 +54,7 @@ public class ProfileResolver {
     @SchemaMapping
     public int allowedWorkingHours(ProfileDashboard dashboard) {
         CalculateWorkingHoursCommand command = new CalculateWorkingHoursCommand(
-                dashboard.getVisa(), dashboard.getTopikLevel()
+                dashboard.getVisa(), dashboard.getTopikLevel(), dashboard.getAcademicYear(), dashboard.getCertifiedUniversity()
         );
 
         return calculateAllowedWorkingHoursUseCase.execute(command);

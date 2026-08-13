@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.infrastructure.config;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
@@ -40,6 +41,8 @@ public class ApplicationInitConfig {
                 admin.setTopikExpire(LocalDate.of(9999, 1, 1));
                 admin.setVisa(Visa.D_2_2);
                 admin.setVisaExpire(LocalDate.of(9999, 1, 1));
+                admin.setAcademicYear(AcademicYear.FIRST_YEAR);
+                admin.setCertifiedUniversity(Boolean.TRUE);
                 admin.setEnabled(true);
                 admin.setIsBlocked(false);
                 admin.setCreatedAt(LocalDateTime.now());
@@ -59,6 +62,8 @@ public class ApplicationInitConfig {
                 user.setTopikLevel(TopikLevel.UNKNOW);
                 user.setVisa(Visa.OTHER);
                 user.setVisaExpire(LocalDate.of(9999, 1, 1));
+                user.setAcademicYear(AcademicYear.UNKNOWN);
+                user.setCertifiedUniversity(Boolean.TRUE);
                 user.setEnabled(true);
                 user.setIsBlocked(false);
                 user.setCreatedAt(LocalDateTime.now());

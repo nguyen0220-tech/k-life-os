@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.domain;
 
+import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
@@ -19,7 +20,7 @@ import java.util.EnumSet;
 @Getter
 @Setter
 public class User {
-    private final EnumSet<Visa> languageVisas = EnumSet.of(Visa.D_4_1);
+    private static final EnumSet<Visa> languageVisas = EnumSet.of(Visa.D_4_1);
 
     private Long id;
     private String username;
@@ -34,11 +35,13 @@ public class User {
     private TopikLevel topikLevel;
     private LocalDate topikExpire;
     private Float gpa;
+    private AcademicYear academicYear;
+    private Boolean certifiedUniversity;
     private Boolean isBlocked;
     private Boolean enabled;
     private LocalDateTime createdAt;
 
-    public void setNewUserInfo(RegistryCommand command) {
+    public void register(RegistryCommand command) {
         this.username = command.getUsername();
         this.email = command.getEmail();
         this.phone = command.getPhone();
@@ -47,9 +50,12 @@ public class User {
         this.role = UserRole.USER;
         this.visa = command.getVisa();
         validateVisaExpire(command.getVisaExpire());
+        this.visaExpire = command.getVisaExpire();
         this.topikLevel = command.getTopikLevel();
-        validateTopikExpire(command.getTopikLevel(), command.getTopikExpire());
-        validateGpa(command.getVisa(), command.getGpa());
+        updateTopikExpiration(command.getTopikLevel(), command.getTopikExpire());
+        setGpaByVisa(command.getVisa(), command.getGpa());
+        setAcademicYearByVisa(command.getVisa(), command.getAcademicYear());
+        this.certifiedUniversity = command.isCertifiedUniversity();
         this.isBlocked = false;
         this.enabled = false;
         this.createdAt = LocalDateTime.now();
@@ -60,10 +66,9 @@ public class User {
         if (visaExpire.isBefore(now)) {
             throw new BadRequestException("비자 만료일은 과거일 수 없습니다.");
         }
-        this.visaExpire = visaExpire;
     }
 
-    private void validateTopikExpire(TopikLevel topikLevel, LocalDate topikExpire) {
+    private void updateTopikExpiration(TopikLevel topikLevel, LocalDate topikExpire) {
         if (topikLevel == TopikLevel.UNKNOW) {
             this.topikExpire = null;
         } else {
@@ -79,17 +84,26 @@ public class User {
         }
     }
 
-    public void validateGpa(Visa visa, Float gpa) {
-        if (this.languageVisas.contains(visa)) {
+    public void setGpaByVisa(Visa visa, Float gpa) {
+        if (languageVisas.contains(visa)) {
             this.gpa = 0.0F;
         } else {
             this.gpa = gpa;
         }
     }
 
-    public void validateGpa(Visa visa) {
+    public void applyLanguageVisaDefaults(Visa visa) {
         if (languageVisas.contains(visa)) {
             this.gpa = 0.0F;
+            this.academicYear = AcademicYear.UNKNOWN;
+        }
+    }
+
+    private void setAcademicYearByVisa(Visa visa, AcademicYear academicYear) {
+        if (languageVisas.contains(visa)) {
+            this.academicYear = AcademicYear.UNKNOWN;
+        } else {
+            this.academicYear = academicYear;
         }
     }
 
