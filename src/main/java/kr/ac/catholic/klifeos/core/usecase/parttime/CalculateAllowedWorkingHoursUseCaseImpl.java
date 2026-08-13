@@ -17,17 +17,10 @@ public class CalculateAllowedWorkingHoursUseCaseImpl implements CalculateAllowed
 
     private static final Map<Visa, ProgramType> programTypeMap = Map.of(
             Visa.D_4_1, ProgramType.LANGUAGE,
-            Visa.D_4_2, ProgramType.LANGUAGE,
-
             Visa.D_2_1, ProgramType.ASSOCIATE,
-
             Visa.D_2_2, ProgramType.BACHELOR,
-            Visa.D_2_6, ProgramType.BACHELOR,
-            Visa.D_2_7, ProgramType.BACHELOR,
-
             Visa.D_2_3, ProgramType.MASTER,
-            Visa.D_2_4, ProgramType.MASTER,
-            Visa.D_2_5, ProgramType.MASTER
+            Visa.D_2_4, ProgramType.MASTER
     );
 
     public CalculateAllowedWorkingHoursUseCaseImpl(List<CalculateAllowedWorkingHoursHandler> handlers) {

@@ -10,14 +10,10 @@ enum TopikLevel{
 
 enum Visa{
     D_4_1,
-    D_4_2,
     D_2_1,
     D_2_2,
     D_2_3,
     D_2_4,
-    D_2_5,
-    D_2_6,
-    D_2_7,
     OTHER
 }
 

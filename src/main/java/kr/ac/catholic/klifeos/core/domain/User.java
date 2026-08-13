@@ -19,10 +19,7 @@ import java.util.EnumSet;
 @Getter
 @Setter
 public class User {
-    private final EnumSet<Visa> languageVisas = EnumSet.of(Visa.D_4_1, Visa.D_4_2);
-    private final EnumSet<Visa> universityVisas = EnumSet.of(
-            Visa.D_2_1, Visa.D_2_2, Visa.D_2_3, Visa.D_2_4, Visa.D_2_5, Visa.D_2_6, Visa.D_2_7
-    );
+    private final EnumSet<Visa> languageVisas = EnumSet.of(Visa.D_4_1);
 
     private Long id;
     private String username;
