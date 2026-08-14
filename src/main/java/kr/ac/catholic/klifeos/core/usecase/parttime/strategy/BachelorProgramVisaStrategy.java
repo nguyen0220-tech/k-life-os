@@ -1,6 +1,5 @@
 package kr.ac.catholic.klifeos.core.usecase.parttime.strategy;
 
-import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.enums.ProgramType;
@@ -21,12 +20,6 @@ public class BachelorProgramVisaStrategy extends AbstractCalculateWorkingHours
     }
 
     @Override
-    public int calculateAllowedHours(CalculateWorkingHoursCommand command) {
-
-        return super.calculate(command);
-    }
-
-    @Override
     public int calculateWorkingHoursForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
         return calculateByAcademicYear(topikLevel, academicYear, CER_UNI_MAX_HOURS);
     }
@@ -36,11 +29,11 @@ public class BachelorProgramVisaStrategy extends AbstractCalculateWorkingHours
         return calculateByAcademicYear(topikLevel, academicYear, NON_CER_UNI_MAX_HOURS);
     }
 
-    private int calculateByAcademicYear(TopikLevel topikLevel, AcademicYear academicYear, int nonCerUniMaxHours) {
+    private int calculateByAcademicYear(TopikLevel topikLevel, AcademicYear academicYear, int maxHours) {
         if (academicYear == AcademicYear.FIRST_YEAR || academicYear == AcademicYear.SECOND_YEAR) {
-            return topikLevel.getValue() >= TOPIK_CONDITION_3 ? nonCerUniMaxHours : PENALTY_HOURS;
+            return topikLevel.getValue() >= TOPIK_CONDITION_3 ? maxHours : PENALTY_HOURS;
         } else if (academicYear == AcademicYear.THIRD_YEAR || academicYear == AcademicYear.FOURTH_YEAR) {
-            return topikLevel.getValue() >= TOPIK_CONDITION_4 ? nonCerUniMaxHours : PENALTY_HOURS;
+            return topikLevel.getValue() >= TOPIK_CONDITION_4 ? maxHours : PENALTY_HOURS;
         }
         return 0;
     }

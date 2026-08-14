@@ -6,15 +6,16 @@ import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 
 public abstract class AbstractCalculateWorkingHours implements CalculateAllowedWorkingHoursHandler {
 
-    protected int calculate(CalculateWorkingHoursCommand command) {
+    @Override
+    public final int calculateAllowedHours(CalculateWorkingHoursCommand command) {
         if (command.getCertifiedUniversity()) {
             return calculateWorkingHoursForCertifiedUniversity(
                     command.getTopikLevel(), command.getAcademicYear());
-        } else
+        } else {
             return calculateWorkingHoursForNonCertifiedUniversity(
                     command.getTopikLevel(), command.getAcademicYear()
             );
-
+        }
     }
 
     public abstract int calculateWorkingHoursForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear);

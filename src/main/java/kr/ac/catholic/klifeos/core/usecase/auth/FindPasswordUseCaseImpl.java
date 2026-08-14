@@ -18,8 +18,7 @@ import java.util.Optional;
 
 @RequiredArgsConstructor
 public class FindPasswordUseCaseImpl implements FindPasswordUseCase {
-    private final SecureRandom RANDOM = new SecureRandom();
-
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private final FindPasswordPort findPasswordPort;
     private final AuthenticationPort authenticationPort;
     private final EventPublisherPort publisherPort;
@@ -64,7 +63,7 @@ public class FindPasswordUseCaseImpl implements FindPasswordUseCase {
     }
 
     private String generateOtp() {
-        return String.format("%06d", RANDOM.nextInt(1000000));
+        return String.format("%06d", SECURE_RANDOM.nextInt(1000000));
     }
 
     private FindPasswordResult createPasswordResult(User user) {

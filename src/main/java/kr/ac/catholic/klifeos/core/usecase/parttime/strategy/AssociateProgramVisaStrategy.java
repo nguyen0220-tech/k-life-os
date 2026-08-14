@@ -1,6 +1,5 @@
 package kr.ac.catholic.klifeos.core.usecase.parttime.strategy;
 
-import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.enums.ProgramType;
@@ -17,12 +16,6 @@ public class AssociateProgramVisaStrategy extends AbstractCalculateWorkingHours
     @Override
     public ProgramType getProgramType() {
         return ProgramType.ASSOCIATE;
-    }
-
-    @Override
-    public int calculateAllowedHours(CalculateWorkingHoursCommand command) {
-
-        return super.calculate(command);
     }
 
     @Override

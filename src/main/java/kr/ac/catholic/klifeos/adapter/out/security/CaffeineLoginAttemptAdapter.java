@@ -11,21 +11,29 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class CaffeineLoginAttemptAdapter implements LoginAttemptPort {
 
+    private static final int CACHE_EXPIRATION_MINUTES = 10;
+    private static final int MAX_LOGIN_ATTEMPTS = 5;
+
     private final Cache<String, Integer> attemptCache = Caffeine.newBuilder()
-            .expireAfterWrite(10, TimeUnit.MINUTES)
+            .expireAfterWrite(CACHE_EXPIRATION_MINUTES, TimeUnit.MINUTES)
             .build();
 
+    @Override
     public void loginFailed(String key) {
         attemptCache.asMap().compute(
                 key,
-                (username, count) -> (count == null ? 1 : count + 1));
+                (username, count) -> count == null ? 1 : count + 1
+        );
     }
 
+    @Override
     public boolean isBlocked(String key) {
-        final int MAX_ATTEMPT = 5;
-        return Objects.requireNonNull(attemptCache.get(key, k -> 0)) >= MAX_ATTEMPT;
+        return Objects.requireNonNull(
+                attemptCache.get(key, k -> 0)
+        ) >= MAX_LOGIN_ATTEMPTS;
     }
 
+    @Override
     public void loginSuccess(String key) {
         attemptCache.invalidate(key);
     }
