@@ -1,8 +1,8 @@
 extend type Query{
-    profile:ProfileDashboard
+    profile:UserDashboard
 }
 
-type ProfileDashboard{
+type UserDashboard{
     fullName:String!
     visa:Visa!
     visaExpire:String!

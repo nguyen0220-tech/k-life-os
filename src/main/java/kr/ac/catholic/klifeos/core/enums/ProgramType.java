@@ -5,5 +5,5 @@ public enum ProgramType {
     ASSOCIATE,
     BACHELOR,
     MASTER,
-    UNKNOWN;
+    UNKNOWN
 }

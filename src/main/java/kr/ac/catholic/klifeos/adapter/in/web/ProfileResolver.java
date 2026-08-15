@@ -1,7 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
-import kr.ac.catholic.klifeos.adapter.in.dto.ProfileDashboard;
-import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.UserWebMapper;
+import kr.ac.catholic.klifeos.adapter.in.dto.UserDashboard;
 import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
 import kr.ac.catholic.klifeos.core.usecase.parttime.port.in.CalculateAllowedWorkingHoursUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserIdsUseCase;
@@ -28,23 +27,23 @@ public class ProfileResolver {
 
     @QueryMapping
     @Cacheable(value = "userProfile", key = "#myId")
-    public ProfileDashboard profile(@AuthenticationPrincipal Long myId) {
+    public UserDashboard profile(@AuthenticationPrincipal Long myId) {
         ProfileResult myProfile = myProfileUseCase.execute(myId);
 
-        return UserWebMapper.toProfileDashboard(myProfile);
+        return new UserDashboard(myProfile);
     }
 
     @BatchMapping
-    public Map<ProfileDashboard, String> avatarUrl(List<ProfileDashboard> dashboards) {
+    public Map<UserDashboard, String> avatarUrl(List<UserDashboard> dashboards) {
         List<Long> userIds = dashboards.stream()
-                .map(ProfileDashboard::getId)
+                .map(UserDashboard::getId)
                 .toList();
 
         Map<Long, String> map = getAvatarUrlsByUserIdsUseCase.execute(userIds);
 
         //null OK
-        Map<ProfileDashboard, String> resultMap = new HashMap<>();
-        for (ProfileDashboard p : dashboards) {
+        Map<UserDashboard, String> resultMap = new HashMap<>();
+        for (UserDashboard p : dashboards) {
             resultMap.put(p, map.get(p.getId()));
         }
 
@@ -52,7 +51,7 @@ public class ProfileResolver {
     }
 
     @SchemaMapping
-    public int allowedWorkingHours(ProfileDashboard dashboard) {
+    public int allowedWorkingHours(UserDashboard dashboard) {
         CalculateWorkingHoursCommand command = new CalculateWorkingHoursCommand(
                 dashboard.getVisa(), dashboard.getTopikLevel(), dashboard.getAcademicYear(), dashboard.getCertifiedUniversity()
         );
