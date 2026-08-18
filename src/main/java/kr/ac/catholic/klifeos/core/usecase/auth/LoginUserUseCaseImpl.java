@@ -1,6 +1,7 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.RefreshToken;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AccountBlockedException;
@@ -12,6 +13,7 @@ import kr.ac.catholic.klifeos.core.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.LoginUseCase;
 import lombok.RequiredArgsConstructor;
 
+@UseCase
 @RequiredArgsConstructor
 public class LoginUserUseCaseImpl implements LoginUseCase {
     private final AuthenticationPort authenticationPort;

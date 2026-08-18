@@ -1,6 +1,7 @@
 package kr.ac.catholic.klifeos.core.usecase.profile;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.command.UpdateInfoCommand;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateInfoUseCase;
@@ -8,6 +9,7 @@ import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
 
 import java.util.Objects;
 
+@UseCase
 public class UpdateInfoUseCaseImpl extends AbstractUpdateUserUseCase<UpdateInfoCommand>
         implements UpdateInfoUseCase {
 

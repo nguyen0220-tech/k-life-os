@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.usecase.profile;
 
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserIdsUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserAvatarPort;
@@ -9,6 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@UseCase
 @RequiredArgsConstructor
 public class GetAvatarUrlsByUserIdsUseCaseImpl implements GetAvatarUrlsByUserIdsUseCase {
     private final UserAvatarPort userAvatarPort;

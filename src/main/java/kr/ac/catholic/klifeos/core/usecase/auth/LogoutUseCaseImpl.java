@@ -1,9 +1,11 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.LogoutUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.RefreshTokenPort;
 import lombok.RequiredArgsConstructor;
 
+@UseCase
 @RequiredArgsConstructor
 public class LogoutUseCaseImpl implements LogoutUseCase {
     private final RefreshTokenPort refreshTokenPort;

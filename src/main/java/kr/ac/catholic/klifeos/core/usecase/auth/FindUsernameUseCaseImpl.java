@@ -1,9 +1,10 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.result.FindUsernameResult;
 import kr.ac.catholic.klifeos.commom.event.FindUsernameEvent;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
+import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.exception.TooManyRequestsException;
@@ -16,6 +17,7 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+@UseCase
 @RequiredArgsConstructor
 public class FindUsernameUseCaseImpl implements FindUsernameUseCase {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();

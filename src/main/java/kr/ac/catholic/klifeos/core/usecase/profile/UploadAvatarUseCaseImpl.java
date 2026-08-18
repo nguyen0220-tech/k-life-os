@@ -1,18 +1,20 @@
 package kr.ac.catholic.klifeos.core.usecase.profile;
 
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
 import kr.ac.catholic.klifeos.core.result.FileStorageResult;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UploadAvatarUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.FileStoragePort;
-import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserAvatarPort;
+import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
 import lombok.RequiredArgsConstructor;
 
+@UseCase
 @RequiredArgsConstructor
 public class UploadAvatarUseCaseImpl implements UploadAvatarUseCase {
     private final UserAvatarPort userAvatarPort;
-    private final UserProfilePort profilePort;
     private final FileStoragePort fileStoragePort;
+    private final UserPort userPort;
 
     @Override
     public String execute(Long userId, byte[] fileData, String fileName) {
@@ -23,7 +25,7 @@ public class UploadAvatarUseCaseImpl implements UploadAvatarUseCase {
         UserAvatar userAvatar = userAvatarPort.findByUserId(userId)
                 .orElseGet(() -> {
                     UserAvatar newUserAvatar = new UserAvatar();
-                    newUserAvatar.setUser(profilePort.getReferenceById(userId));
+                    newUserAvatar.setUser(userPort.getReferenceById(userId));
                     return newUserAvatar;
                 });
 

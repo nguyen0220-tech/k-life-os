@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.core.usecase.auth;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.command.CheckExistingCommand;
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.enums.CheckExistingType;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.result.CheckExistingResult;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import java.util.Map;
 import java.util.function.Function;
 
+@UseCase
 @RequiredArgsConstructor
 public class CheckExistingUserUseCaseImpl implements CheckExistingUserUseCase {
     private final Map<CheckExistingType, Function<String, CheckExistingResult>> handlers = Map.of(

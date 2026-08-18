@@ -2,18 +2,20 @@ package kr.ac.catholic.klifeos.core.usecase.auth;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.VerificationUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AccountVerificationPort;
-import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
+import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AuthenticationPort;
 import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@UseCase
 @RequiredArgsConstructor
 public class VerificationUseCaseImpl implements VerificationUseCase {
     private final AccountVerificationPort accountVerificationPort;

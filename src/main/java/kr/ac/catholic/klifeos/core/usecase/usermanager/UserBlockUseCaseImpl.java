@@ -1,13 +1,15 @@
 package kr.ac.catholic.klifeos.core.usecase.usermanager;
 
 import kr.ac.catholic.klifeos.commom.event.UserBlockedEvent;
-import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.UserBlockUseCase;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
 import lombok.RequiredArgsConstructor;
 
+@UseCase
 @RequiredArgsConstructor
 public class UserBlockUseCaseImpl implements UserBlockUseCase {
     private final UserPort userPort;

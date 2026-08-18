@@ -1,11 +1,13 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.result.FindUsernameResult;
 import kr.ac.catholic.klifeos.core.exception.VerifyOtpFailureException;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.VerifyOtpUsernameUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.FindUsernamePort;
 import lombok.RequiredArgsConstructor;
 
+@UseCase
 @RequiredArgsConstructor
 public class VerifyOtpUsernameUseCaseImpl implements VerifyOtpUsernameUseCase {
     private final FindUsernamePort findUsernamePort;

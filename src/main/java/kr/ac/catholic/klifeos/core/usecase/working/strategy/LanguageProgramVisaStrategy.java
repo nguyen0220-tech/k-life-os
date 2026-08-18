@@ -1,21 +1,21 @@
-package kr.ac.catholic.klifeos.core.usecase.parttime.strategy;
+package kr.ac.catholic.klifeos.core.usecase.working.strategy;
 
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.enums.ProgramType;
 
-//전문대
-public class AssociateProgramVisaStrategy extends AbstractCalculateWorkingHours
+//어학당
+public class LanguageProgramVisaStrategy extends AbstractCalculateWorkingHours
         implements CalculateAllowedWorkingHoursHandler {
 
-    private static final int TOPIK_CONDITION = 3;
-    private static final int CER_UNI_MAX_HOURS = 30;
-    private static final int NON_CER_UNI_MAX_HOURS = 25;
+    private static final int TOPIK_CONDITION = 2;
+    private static final int CER_UNI_MAX_HOURS = 25;
+    private static final int NON_CER_UNI_MAX_HOURS = 20;
     private static final int PENALTY_HOURS = 10;
 
     @Override
     public ProgramType getProgramType() {
-        return ProgramType.ASSOCIATE;
+        return ProgramType.LANGUAGE;
     }
 
     @Override
@@ -27,4 +27,5 @@ public class AssociateProgramVisaStrategy extends AbstractCalculateWorkingHours
     public int calculateWorkingHoursForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
         return topikLevel.getValue() >= TOPIK_CONDITION ? NON_CER_UNI_MAX_HOURS : PENALTY_HOURS;
     }
+
 }

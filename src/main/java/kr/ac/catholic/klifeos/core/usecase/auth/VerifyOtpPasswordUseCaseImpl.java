@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.result.FindPasswordResult;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.domain.User;
@@ -10,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.UUID;
 
+@UseCase
 @RequiredArgsConstructor
 public class VerifyOtpPasswordUseCaseImpl implements VerifyOtpPasswordUseCase {
     private final FindPasswordPort findPasswordPort;

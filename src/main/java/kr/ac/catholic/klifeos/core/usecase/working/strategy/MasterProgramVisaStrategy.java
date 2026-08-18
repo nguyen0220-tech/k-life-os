@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.usecase.parttime.strategy;
+package kr.ac.catholic.klifeos.core.usecase.working.strategy;
 
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;

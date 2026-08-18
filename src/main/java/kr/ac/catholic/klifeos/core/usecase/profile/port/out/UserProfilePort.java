@@ -7,8 +7,6 @@ import java.util.Optional;
 public interface UserProfilePort {
     Optional<User> loadUserProfileById(Long userId);
 
-    User getReferenceById(Long userId);
-
     void saveProfile(User user);
 
 }

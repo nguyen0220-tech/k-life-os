@@ -13,4 +13,6 @@ public interface UserPort {
     Optional<User> getByUsername(String username);
 
     User save(User user);
+
+    User getReferenceById(Long userId);
 }

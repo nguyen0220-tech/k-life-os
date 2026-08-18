@@ -2,7 +2,8 @@ package kr.ac.catholic.klifeos.core.usecase.auth;
 
 import kr.ac.catholic.klifeos.commom.event.ResetPasswordSuccessEvent;
 import kr.ac.catholic.klifeos.core.command.ResetPasswordCommand;
-import kr.ac.catholic.klifeos.core.common.EventPublisherPort;
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.ResetPasswordUseCase;
@@ -11,6 +12,7 @@ import kr.ac.catholic.klifeos.core.usecase.auth.port.out.PasswordEncoderPort;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
 import lombok.RequiredArgsConstructor;
 
+@UseCase
 @RequiredArgsConstructor
 public class ResetPasswordUseCaseImpl implements ResetPasswordUseCase {
     private final FindPasswordPort findPasswordPort;

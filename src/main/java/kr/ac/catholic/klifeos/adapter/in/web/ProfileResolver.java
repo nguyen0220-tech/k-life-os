@@ -2,7 +2,7 @@ package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.UserDashboard;
 import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
-import kr.ac.catholic.klifeos.core.usecase.parttime.port.in.CalculateAllowedWorkingHoursUseCase;
+import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserIdsUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetMyProfileUseCase;
 import kr.ac.catholic.klifeos.core.result.ProfileResult;

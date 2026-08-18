@@ -1,11 +1,11 @@
-package kr.ac.catholic.klifeos.core.usecase.parttime;
+package kr.ac.catholic.klifeos.core.usecase.working;
 
 import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import kr.ac.catholic.klifeos.core.enums.ProgramType;
 import kr.ac.catholic.klifeos.core.exception.UnsupportedStrategyException;
-import kr.ac.catholic.klifeos.core.usecase.parttime.port.in.CalculateAllowedWorkingHoursUseCase;
-import kr.ac.catholic.klifeos.core.usecase.parttime.strategy.CalculateAllowedWorkingHoursHandler;
+import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
+import kr.ac.catholic.klifeos.core.usecase.working.strategy.CalculateAllowedWorkingHoursHandler;
 
 import java.util.List;
 import java.util.Map;

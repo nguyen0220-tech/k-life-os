@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.usecase.parttime.port.in;
+package kr.ac.catholic.klifeos.core.usecase.working.port.in;
 
 import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
 
