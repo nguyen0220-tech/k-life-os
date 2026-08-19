@@ -1,12 +1,8 @@
 package kr.ac.catholic.klifeos.adapter.in.web.mapperweb;
 
-import kr.ac.catholic.klifeos.adapter.in.dto.RegistryRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.UpdateStudyRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.WorkingContractRequest;
+import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.core.command.RegistryCommand;
-import kr.ac.catholic.klifeos.core.command.UpdateStudyCommand;
-import kr.ac.catholic.klifeos.core.command.WorkingContractCommand;
+import kr.ac.catholic.klifeos.core.command.*;
 
 public class RequestToCommandMapper {
     public static RegistryCommand toRegistryCommand(RegistryRequest request) {
@@ -39,30 +35,59 @@ public class RequestToCommandMapper {
     }
 
     public static WorkingContractCommand toWorkingContractCommand(WorkingContractRequest request) {
+        // 1. Kiểm tra từng loại Request con bằng instanceof
+        if (request instanceof DailyWorkingContractRequest dailyReq) {
+            DailyWorkingContractCommand command = new DailyWorkingContractCommand();
+            mapCommonFields(dailyReq, command);
+            // Map thêm các trường riêng của Daily (nếu có)
+            return command;
 
-        return new WorkingContractCommand(
-                request.getWorkingPlace(),
-                request.getNote(),
-                request.getBaseWage(),
-                request.getPayType(),
-                request.getPayCycle(),
-                request.getPayDayOfMonth(),
-                request.getIsEndOfMonthPay(),
-                request.getPayDayOfWeek(),
-                request.getWeekendRate(),
-                request.getHolidayRate(),
-                request.getNightShiftRate(),
-                request.getOvertimeRate(),
-                request.isPaidBreak(),
-                request.isEligibleForWeeklyHolidayAllowance(),
-                request.isNationalPension(),
-                request.isHealthInsurance(),
-                request.isEmploymentInsurance(),
-                request.isAccidentInsurance(),
-                request.isHasIncomeTax(),
-                request.isHasLocalIncomeTax(),
-                request.getManualEntry(),
-                request.getManualEntryDesc()
-        );
+        } else if (request instanceof WeeklyWorkingContractRequest weeklyReq) {
+            WeeklyWorkingContractCommand command = new WeeklyWorkingContractCommand();
+            mapCommonFields(weeklyReq, command);
+            // Map các trường riêng của Weekly
+            command.setPayDayOfWeek(weeklyReq.getPayDayOfWeek());
+            command.setEligibleForWeeklyHolidayAllowance(weeklyReq.isEligibleForWeeklyHolidayAllowance());
+            command.setWeekendRate(weeklyReq.getWeekendRate());
+            command.setHolidayRate(weeklyReq.getHolidayRate());
+            command.setNightShiftRate(weeklyReq.getNightShiftRate());
+            command.setOvertimeRate(weeklyReq.getOvertimeRate());
+            return command;
+
+        } else if (request instanceof MonthlyWorkingContractRequest monthlyReq) {
+            MonthlyWorkingContractCommand command = new MonthlyWorkingContractCommand();
+            mapCommonFields(monthlyReq, command);
+            // Map các trường riêng của Monthly
+            command.setPayType(monthlyReq.getPayType());
+            command.setIsEndOfMonthPay(monthlyReq.getIsEndOfMonthPay());
+            command.setEligibleForWeeklyHolidayAllowance(monthlyReq.isEligibleForWeeklyHolidayAllowance());
+            command.setPayDayOfMonth(monthlyReq.getPayDayOfMonth());
+            command.setWeekendRate(monthlyReq.getWeekendRate());
+            command.setHolidayRate(monthlyReq.getHolidayRate());
+            command.setNightShiftRate(monthlyReq.getNightShiftRate());
+            command.setOvertimeRate(monthlyReq.getOvertimeRate());
+            return command;
+        }
+
+        throw new IllegalArgumentException("Không hỗ trợ loại hợp đồng này: " + request.getClass());
+    }
+
+    // 2. map các trường chung từ class cha
+    private static void mapCommonFields(WorkingContractRequest request, WorkingContractCommand command) {
+        command.setWorkingPlace(request.getWorkingPlace());
+        command.setNote(request.getNote());
+        command.setBaseWage(request.getBaseWage());
+        command.setPayCycle(request.getPayCycle());
+        command.setPaidBreak(request.isPaidBreak());
+
+        // Bảo hiểm & Thuế
+        command.setNationalPension(request.isNationalPension());
+        command.setHealthInsurance(request.isHealthInsurance());
+        command.setEmploymentInsurance(request.isEmploymentInsurance());
+        command.setAccidentInsurance(request.isAccidentInsurance());
+        command.setHasIncomeTax(request.isHasIncomeTax());
+        command.setHasLocalIncomeTax(request.isHasLocalIncomeTax());
+        command.setManualEntry(request.getManualEntry());
+        command.setManualEntryDesc(request.getManualEntryDesc());
     }
 }

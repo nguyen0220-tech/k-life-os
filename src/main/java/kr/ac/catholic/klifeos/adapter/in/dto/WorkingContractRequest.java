@@ -1,19 +1,29 @@
 package kr.ac.catholic.klifeos.adapter.in.dto;
 
-import jakarta.validation.constraints.DecimalMin;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
-import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.DayOfWeek;
 
 @Getter
 @Setter
-public class WorkingContractRequest {
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "payCycle", // Trường dùng để phân loại JSON
+        visible = true
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = DailyWorkingContractRequest.class, name = "DAILY"),
+        @JsonSubTypes.Type(value = WeeklyWorkingContractRequest.class, name = "WEEKLY"),
+        @JsonSubTypes.Type(value = MonthlyWorkingContractRequest.class, name = "MONTHLY")
+})
+public abstract class WorkingContractRequest {
     @NotBlank(message = "필수 항목")
     private String workingPlace;
 
@@ -23,36 +33,10 @@ public class WorkingContractRequest {
     private BigDecimal baseWage;
 
     @NotNull(message = "필수 항목")
-    private PayType payType;
-
-    @NotNull(message = "필수 항목")
     private PayCycle payCycle;
-
-    private Integer payDayOfMonth;
-    private Boolean isEndOfMonthPay;
-    private DayOfWeek payDayOfWeek;
-
-    @NotNull(message = "필수 항목")
-    @DecimalMin(value = "100", message = "100% 이상 입력해야 합니다")
-    private BigDecimal weekendRate;
-
-    @NotNull(message = "필수 항목")
-    @DecimalMin(value = "100", message = "100% 이상 입력해야 합니다")
-    private BigDecimal holidayRate;
-
-    @NotNull(message = "필수 항목")
-    @DecimalMin(value = "100", message = "100% 이상 입력해야 합니다")
-    private BigDecimal nightShiftRate;
-
-    @NotNull(message = "필수 항목")
-    @DecimalMin(value = "100", message = "100% 이상 입력해야 합니다")
-    private BigDecimal overtimeRate;
 
     @NotNull(message = "필수 항목")
     private boolean paidBreak;
-
-    @NotNull(message = "필수 항목")
-    private boolean eligibleForWeeklyHolidayAllowance;
 
     @NotNull(message = "필수 항목")
     private boolean nationalPension;
@@ -66,6 +50,7 @@ public class WorkingContractRequest {
     @NotNull(message = "필수 항목")
     private boolean accidentInsurance;
 
+    @NotNull(message = "필수 항목")
     private boolean hasIncomeTax;
 
     @NotNull(message = "필수 항목")

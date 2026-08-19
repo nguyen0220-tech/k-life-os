@@ -1,5 +1,8 @@
 package kr.ac.catholic.klifeos.core.domain;
 
+import kr.ac.catholic.klifeos.core.command.DailyWorkingContractCommand;
+import kr.ac.catholic.klifeos.core.command.MonthlyWorkingContractCommand;
+import kr.ac.catholic.klifeos.core.command.WeeklyWorkingContractCommand;
 import kr.ac.catholic.klifeos.core.command.WorkingContractCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
@@ -17,6 +20,8 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class WorkingContract {
+    private static final BigDecimal coefficientBasicPer = BigDecimal.valueOf(100);
+
     private Long id;
     private User user;
     private String workingPlace;
@@ -46,28 +51,20 @@ public class WorkingContract {
     public void createNewWorkingContract(WorkingContractCommand command) {
         this.workingPlace = command.getWorkingPlace();
         this.note = command.getNote();
-
-        PayCycle payCycle = command.getPayCycle();
-        switch (payCycle) {
-            case DAILY -> setPayInfoOfDaily();
-            case WEEKLY -> setPayInfoOfWeekly(command);
-            case MONTHLY -> setPayInfoOfMonthly(command);
-            default -> throw new UnsupportedStrategyException("지원하지 않는 급여 주기입니다");
-        }
-
         this.baseWage = command.getBaseWage();
-        this.weekendRate = command.getWeekendRate();
-        this.holidayRate = command.getHolidayRate();
-        this.nightShiftRate = command.getNightShiftRate();
-        this.overtimeRate = command.getOvertimeRate();
+        this.payCycle = command.getPayCycle();
         this.paidBreak = command.isPaidBreak();
-        if (payCycle == PayCycle.DAILY) {
-            this.eligibleForWeeklyHolidayAllowance = false;
-        } else
-            this.eligibleForWeeklyHolidayAllowance = command.isEligibleForWeeklyHolidayAllowance();
+        this.taxPolicy = getTaxPolicy(command);
         this.createdAt = LocalDateTime.now();
 
-        this.taxPolicy = getTaxPolicy(command);
+        switch (command) {
+            case DailyWorkingContractCommand ignored -> setPayInfoOfDaily();
+            case WeeklyWorkingContractCommand weeklyWorkingContractCommand ->
+                    setPayInfoOfWeekly(weeklyWorkingContractCommand);
+            case MonthlyWorkingContractCommand monthlyWorkingContractCommand ->
+                    setPayInfoOfMonthly(monthlyWorkingContractCommand);
+            default -> throw new UnsupportedStrategyException("지원하지 않는 급여 주기입니다");
+        }
     }
 
     private TaxPolicy getTaxPolicy(WorkingContractCommand command) {
@@ -103,9 +100,14 @@ public class WorkingContract {
         this.isEndOfMonthPay = null;
         this.payDayOfMonth = null;
         this.payDayOfWeek = null;
+        this.weekendRate = coefficientBasicPer;
+        this.holidayRate = coefficientBasicPer;
+        this.nightShiftRate = coefficientBasicPer;
+        this.overtimeRate = coefficientBasicPer;
+        this.eligibleForWeeklyHolidayAllowance = false;
     }
 
-    private void setPayInfoOfWeekly(WorkingContractCommand command) {
+    private void setPayInfoOfWeekly(WeeklyWorkingContractCommand command) {
         this.payCycle = PayCycle.WEEKLY;
         this.payType = PayType.HOURLY;
         this.isEndOfMonthPay = null;
@@ -114,14 +116,22 @@ public class WorkingContract {
             throw new BadRequestException("주급 경우에는 급여 요일 입력 필수입니다");
         }
         this.payDayOfWeek = command.getPayDayOfWeek();
+        this.eligibleForWeeklyHolidayAllowance = command.isEligibleForWeeklyHolidayAllowance();
+        setAdditionalPayRates(
+                command.getWeekendRate(), command.getHolidayRate(),
+                command.getNightShiftRate(), command.getOvertimeRate());
     }
 
-    private void setPayInfoOfMonthly(WorkingContractCommand command) {
+    private void setPayInfoOfMonthly(MonthlyWorkingContractCommand command) {
         this.payCycle = PayCycle.MONTHLY;
         this.payType = command.getPayType();
         this.isEndOfMonthPay = command.getIsEndOfMonthPay();
         setPayDayOfMonthByIsEndOfMonthPay(command.getIsEndOfMonthPay(), command.getPayDayOfMonth());
         this.payDayOfWeek = null;
+        this.eligibleForWeeklyHolidayAllowance = command.isEligibleForWeeklyHolidayAllowance();
+        setAdditionalPayRates(
+                command.getWeekendRate(), command.getHolidayRate(),
+                command.getNightShiftRate(), command.getOvertimeRate());
     }
 
     private void setPayDayOfMonthByIsEndOfMonthPay(Boolean isEndOfMonthPay, Integer payDayOfMonth) {
@@ -133,5 +143,13 @@ public class WorkingContract {
             }
             this.payDayOfMonth = payDayOfMonth;
         }
+    }
+
+    private void setAdditionalPayRates(BigDecimal weekendRate, BigDecimal holidayRate,
+                                       BigDecimal nightShiftRate, BigDecimal overtimeRate) {
+        this.weekendRate = weekendRate;
+        this.holidayRate = holidayRate;
+        this.nightShiftRate = nightShiftRate;
+        this.overtimeRate = overtimeRate;
     }
 }
