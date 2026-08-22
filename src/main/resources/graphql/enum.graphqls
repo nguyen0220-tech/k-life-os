@@ -28,3 +28,25 @@ enum AcademicYear{
     FOURTH_YEAR,
     UNKNOWN
 }
+
+enum PayCycle{
+    DAILY,
+    WEEKLY,
+    MONTHLY
+}
+
+enum PayType{
+    HOURLY,
+    DAILY,
+    MONTHLY
+}
+
+enum DayOfWeek {
+    MONDAY
+    TUESDAY
+    WEDNESDAY
+    THURSDAY
+    FRIDAY
+    SATURDAY
+    SUNDAY
+}

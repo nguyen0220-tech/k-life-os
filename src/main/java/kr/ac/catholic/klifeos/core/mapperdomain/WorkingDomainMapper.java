@@ -1,16 +1,35 @@
-//package kr.ac.catholic.klifeos.core.mapperdomain;
-//
-//import kr.ac.catholic.klifeos.core.domain.WorkingContract;
-//import kr.ac.catholic.klifeos.core.result.WorkingOverviewResult;
-//
-//public class WorkingDomainMapper {
-//    public static WorkingOverviewResult toWorkingOverviewResult(WorkingContract workingContract) {
-//        return new WorkingOverviewResult(
-//                workingContract.getId(),
-//                workingContract.getWorkingPlace(),
-//                workingContract.getNote(),
-//                workingContract.getPayDayOfMonth(),
-//                workingContract.getPayDayOfWeek()
-//        );
-//    }
-//}
+package kr.ac.catholic.klifeos.core.mapperdomain;
+
+import kr.ac.catholic.klifeos.core.domain.WorkingContract;
+import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
+
+public class WorkingDomainMapper {
+    public static WorkingContractResult toWorkingOverviewResult(WorkingContract workingContract) {
+        return new WorkingContractResult(
+                workingContract.getId(),
+                workingContract.getUser().getId(),
+                workingContract.getWorkingPlace(),
+                workingContract.getNote(),
+                workingContract.getPayType(),
+                workingContract.getPayCycle(),
+                workingContract.getIsEndOfMonthPay(),
+                workingContract.getPayDayOfMonth(),
+                workingContract.getPayDayOfWeek(),
+                workingContract.getBaseWage(),
+                workingContract.getWeekendRate(),
+                workingContract.getHolidayRate(),
+                workingContract.getNightShiftRate(),
+                workingContract.getOvertimeRate(),
+                workingContract.isPaidBreak(),
+                workingContract.isEligibleForWeeklyHolidayAllowance(),
+                workingContract.getTaxPolicy().isNationalPension(),
+                workingContract.getTaxPolicy().isHealthInsurance(),
+                workingContract.getTaxPolicy().isEmploymentInsurance(),
+                workingContract.getTaxPolicy().isAccidentInsurance(),
+                workingContract.getTaxPolicy().isHasIncomeTax(),
+                workingContract.getTaxPolicy().isHasLocalIncomeTax(),
+                workingContract.getTaxPolicy().getManualEntry(),
+                workingContract.getTaxPolicy().getManualEntryDesc(),
+                workingContract.getCreatedAt());
+    }
+}

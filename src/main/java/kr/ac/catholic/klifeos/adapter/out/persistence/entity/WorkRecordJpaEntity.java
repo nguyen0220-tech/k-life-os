@@ -8,7 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Table(
         name = "work_record",
@@ -29,10 +30,13 @@ public class WorkRecordJpaEntity {
     private WorkingContractJpaEntity contract;
 
     @Column(nullable = false)
-    private LocalDateTime startTime;
+    private LocalTime startTime;
 
     @Column(nullable = false)
-    private LocalDateTime endTime;
+    private LocalTime endTime;
+
+    @Column(nullable = false)
+    private LocalDate workingDay;
 
     @Column(nullable = false)
     @Min(0)

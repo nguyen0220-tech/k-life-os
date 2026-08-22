@@ -5,8 +5,9 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkingContractJpaE
 import kr.ac.catholic.klifeos.core.domain.TaxPolicy;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 
+@SuppressWarnings("DuplicatedCode")
 public class WorkingJpaMapper {
-    public static WorkingContractJpaEntity toWorkingContractJpaEntity(WorkingContract domain) {
+    public static WorkingContractJpaEntity toEntity(WorkingContract domain) {
         WorkingContractJpaEntity entity = new WorkingContractJpaEntity();
         entity.setId(domain.getId());
         entity.setUser(UserJpaMapper.toEntity(domain.getUser()));
@@ -46,6 +47,48 @@ public class WorkingJpaMapper {
                 domain.isHasLocalIncomeTax(),
                 domain.getManualEntry(),
                 domain.getManualEntryDesc()
+        );
+    }
+
+    public static WorkingContract toDomain(WorkingContractJpaEntity entity) {
+        WorkingContract domain = new WorkingContract();
+
+        domain.setId(entity.getId());
+        domain.setUser(UserJpaMapper.toDomain(entity.getUser()));
+        domain.setWorkingPlace(entity.getWorkingPlace());
+        domain.setNote(entity.getNote());
+        domain.setPayType(entity.getPayType());
+        domain.setPayCycle(entity.getPayCycle());
+        domain.setIsEndOfMonthPay(entity.getIsEndOfMonthPay());
+        domain.setPayDayOfMonth(entity.getPayDayOfMonth());
+        domain.setPayDayOfWeek(entity.getPayDayOfWeek());
+        domain.setBaseWage(entity.getBaseWage());
+        domain.setWeekendRate(entity.getWeekendRate());
+        domain.setHolidayRate(entity.getHolidayRate());
+        domain.setNightShiftRate(entity.getNightShiftRate());
+        domain.setOvertimeRate(entity.getOvertimeRate());
+        domain.setPaidBreak(domain.isPaidBreak());
+        domain.setEligibleForWeeklyHolidayAllowance(domain.isEligibleForWeeklyHolidayAllowance());
+        domain.setCreatedAt(entity.getCreatedAt());
+
+        TaxPolicyEmbeddable taxPolicy = entity.getTaxPolicy();
+        if (taxPolicy != null) {
+            domain.setTaxPolicy(toTaxPolicyDomain(taxPolicy));
+        }
+
+        return domain;
+    }
+
+    private static TaxPolicy toTaxPolicyDomain(TaxPolicyEmbeddable entity) {
+        return new TaxPolicy(
+                entity.isNationalPension(),
+                entity.isHealthInsurance(),
+                entity.isEmploymentInsurance(),
+                entity.isAccidentInsurance(),
+                entity.isHasIncomeTax(),
+                entity.isHasLocalIncomeTax(),
+                entity.getManualEntry(),
+                entity.getManualEntryDesc()
         );
     }
 }

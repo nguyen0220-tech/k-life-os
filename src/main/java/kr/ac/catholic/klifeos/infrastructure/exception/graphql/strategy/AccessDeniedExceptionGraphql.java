@@ -3,8 +3,8 @@ package kr.ac.catholic.klifeos.infrastructure.exception.graphql.strategy;
 import graphql.GraphQLError;
 import graphql.GraphqlErrorBuilder;
 import graphql.schema.DataFetchingEnvironment;
+import kr.ac.catholic.klifeos.core.exception.AccessDeniedException;
 import org.springframework.graphql.execution.ErrorType;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 @Component

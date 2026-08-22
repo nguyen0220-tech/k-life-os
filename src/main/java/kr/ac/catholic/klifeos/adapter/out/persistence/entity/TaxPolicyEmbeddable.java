@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Embeddable
 @Getter
 @Setter
@@ -26,11 +28,11 @@ public class TaxPolicyEmbeddable {
     private boolean accidentInsurance;
 
     @Column(nullable = false)
-    private boolean hasIncomeTax; //3%
+    private boolean hasIncomeTax;
 
     @Column(nullable = false)
-    private boolean hasLocalIncomeTax; //0.3%
+    private boolean hasLocalIncomeTax;
 
-    private Double manualEntry;
+    private BigDecimal manualEntry;
     private String manualEntryDesc;
 }

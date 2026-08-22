@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -18,6 +20,6 @@ public class TaxPolicy {
 
     private boolean hasIncomeTax; //근로소득 간이세액표에 의한 원천징수 / 근로소득세
     private boolean hasLocalIncomeTax; //지방소득세
-    private Double manualEntry;
+    private BigDecimal manualEntry;
     private String manualEntryDesc;
 }

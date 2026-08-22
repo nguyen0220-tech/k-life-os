@@ -22,6 +22,6 @@ public abstract class WorkingContractCommand {
 
     private boolean hasIncomeTax;
     private boolean hasLocalIncomeTax;
-    private Double manualEntry;
+    private BigDecimal manualEntry;
     private String manualEntryDesc;
 }

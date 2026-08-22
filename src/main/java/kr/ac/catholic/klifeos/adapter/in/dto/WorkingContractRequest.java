@@ -2,8 +2,7 @@ package kr.ac.catholic.klifeos.adapter.in.dto;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,6 +29,7 @@ public abstract class WorkingContractRequest {
     private String note;
 
     @NotNull(message = "필수 항목")
+    @Digits(integer = 10, fraction = 2, message = "금액이 올바르지 않습니다")
     private BigDecimal baseWage;
 
     @NotNull(message = "필수 항목")
@@ -52,10 +52,12 @@ public abstract class WorkingContractRequest {
 
     @NotNull(message = "필수 항목")
     private boolean hasIncomeTax;
-
+    
     @NotNull(message = "필수 항목")
     private boolean hasLocalIncomeTax;
 
-    private Double manualEntry;
+    @DecimalMin(value = "0", inclusive = false)
+    @DecimalMax(value = "100")
+    private BigDecimal manualEntry;
     private String manualEntryDesc;
 }

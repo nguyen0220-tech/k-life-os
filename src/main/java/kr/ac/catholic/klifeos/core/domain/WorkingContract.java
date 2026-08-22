@@ -80,7 +80,7 @@ public class WorkingContract {
         return taxPolicy;
     }
 
-    private void setManualEntryDetails(TaxPolicy taxPolicy, Double manualEntry, String description) {
+    private void setManualEntryDetails(TaxPolicy taxPolicy, BigDecimal manualEntry, String description) {
         if (manualEntry != null) {
             if (description == null) {
                 throw new BadRequestException("세금 직접 입력 시 세금 내용을 기재해야 합니다");

@@ -7,13 +7,21 @@ import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkingContractPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 @Component
 @RequiredArgsConstructor
 public class WorkingPersistenceAdapter implements WorkingContractPort {
     private final SDataWorkingContractRepository workingContractRepository;
 
     @Override
+    public Optional<WorkingContract> getById(Long id) {
+        return workingContractRepository
+                .findById(id).map(WorkingJpaMapper::toDomain);
+    }
+
+    @Override
     public void save(WorkingContract workingContract) {
-        workingContractRepository.save(WorkingJpaMapper.toWorkingContractJpaEntity(workingContract));
+        workingContractRepository.save(WorkingJpaMapper.toEntity(workingContract));
     }
 }

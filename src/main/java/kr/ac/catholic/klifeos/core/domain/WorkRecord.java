@@ -1,8 +1,12 @@
 package kr.ac.catholic.klifeos.core.domain;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -12,8 +16,9 @@ public class WorkRecord {
     private Long id;
     private WorkingContract contract;
 
-    private LocalDateTime startTime;
-    private LocalDateTime endTime;
+    private LocalTime startTime;
+    private LocalTime endTime;
+    private LocalDate workingDay;
 
     private Integer breakTimeMinutes;
     private Integer overtimeMinutes;

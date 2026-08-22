@@ -1,0 +1,55 @@
+scalar BigDecimal
+
+extend type Query {
+    workingContract(id:ID!):WorkingContract
+}
+
+type WorkingContract {
+    id: ID!
+    userId: ID!
+    workingPlace: String!
+    note: String
+    payCycle: PayCycle!
+    baseWage: BigDecimal!
+    paidBreak: Boolean!
+    nationalPension: Boolean!
+    healthInsurance: Boolean!
+    employmentInsurance: Boolean!
+    accidentInsurance: Boolean!
+    hasIncomeTax: Boolean!
+    hasLocalIncomeTax: Boolean!
+    manualEntry: BigDecimal
+    manualEntryDesc: String
+    target:WorkingTarget
+
+}
+
+union WorkingTarget = DailyWorking | WeeklyWorking | MonthlyWorking
+
+type DailyWorking{
+    payType: PayType!
+
+}
+
+type WeeklyWorking{
+    payType: PayType!
+    payDayOfWeek: DayOfWeek!
+    weekendRate: BigDecimal!
+    holidayRate: BigDecimal!
+    nightShiftRate: BigDecimal!
+    overtimeRate: BigDecimal!
+    eligibleForWeeklyHolidayAllowance: Boolean!
+
+}
+
+type MonthlyWorking{
+    payType: PayType!
+    isEndOfMonthPay: Boolean!
+    payDayOfMonth: Int
+    weekendRate: BigDecimal!
+    holidayRate: BigDecimal!
+    nightShiftRate: BigDecimal!
+    overtimeRate: BigDecimal!
+    eligibleForWeeklyHolidayAllowance: Boolean!
+
+}
