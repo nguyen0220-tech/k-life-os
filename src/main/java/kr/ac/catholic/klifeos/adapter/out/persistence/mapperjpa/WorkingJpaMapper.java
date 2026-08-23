@@ -54,7 +54,7 @@ public class WorkingJpaMapper {
         WorkingContract domain = new WorkingContract();
 
         domain.setId(entity.getId());
-        domain.setUser(UserJpaMapper.toDomain(entity.getUser()));
+        domain.setUser(UserJpaMapper.toDomainProxy(entity.getUser()));
         domain.setWorkingPlace(entity.getWorkingPlace());
         domain.setNote(entity.getNote());
         domain.setPayType(entity.getPayType());
