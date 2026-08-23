@@ -44,7 +44,7 @@ public class WorkingWebMapper {
                     result.isEligibleForWeeklyHolidayAllowance());
             case MONTHLY -> new MonthlyWorkingDTO(
                     result.getPayType(),
-                    result.getIsEndOfMonthPay(),
+                    result.isEndOfMonthPay(),
                     result.getPayDayOfMonth(),
                     result.getWeekendRate(),
                     result.getHolidayRate(),

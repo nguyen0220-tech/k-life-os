@@ -5,20 +5,24 @@ import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import kr.ac.catholic.klifeos.core.result.ProfileResult;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
+@NoArgsConstructor
 @Getter
+@Setter
 public class UserDashboard {
-    private final Long id;
-    private final String fullName;
-    private final Visa visa;
-    private final LocalDate visaExpire;
-    private final TopikLevel topikLevel;
-    private final LocalDate topikExpire;
-    private final Float gpa;
-    private final AcademicYear academicYear;
-    private final Boolean certifiedUniversity;
+    private Long id;
+    private String fullName;
+    private Visa visa;
+    private LocalDate visaExpire;
+    private TopikLevel topikLevel;
+    private LocalDate topikExpire;
+    private Float gpa;
+    private AcademicYear academicYear;
+    private Boolean certifiedUniversity;
 
     public UserDashboard(ProfileResult result) {
         this.id = result.id();

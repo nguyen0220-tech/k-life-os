@@ -17,7 +17,7 @@ public class WeeklyWorkingDTO implements WorkingTargetDTO {
     private BigDecimal weekendRate;
     private BigDecimal holidayRate;
     private BigDecimal nightShiftRate;
-    private BigDecimal overtimeRat;
+    private BigDecimal overtimeRate;
     private boolean eligibleForWeeklyHolidayAllowance;
 
 }

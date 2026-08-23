@@ -15,7 +15,7 @@ public class WorkingJpaMapper {
         entity.setNote(domain.getNote());
         entity.setPayType(domain.getPayType());
         entity.setPayCycle(domain.getPayCycle());
-        entity.setIsEndOfMonthPay(domain.getIsEndOfMonthPay());
+        entity.setEndOfMonthPay(domain.isEndOfMonthPay());
         entity.setPayDayOfMonth(domain.getPayDayOfMonth());
         entity.setPayDayOfWeek(domain.getPayDayOfWeek());
         entity.setBaseWage(domain.getBaseWage());
@@ -59,7 +59,7 @@ public class WorkingJpaMapper {
         domain.setNote(entity.getNote());
         domain.setPayType(entity.getPayType());
         domain.setPayCycle(entity.getPayCycle());
-        domain.setIsEndOfMonthPay(entity.getIsEndOfMonthPay());
+        domain.setEndOfMonthPay(entity.isEndOfMonthPay());
         domain.setPayDayOfMonth(entity.getPayDayOfMonth());
         domain.setPayDayOfWeek(entity.getPayDayOfWeek());
         domain.setBaseWage(entity.getBaseWage());

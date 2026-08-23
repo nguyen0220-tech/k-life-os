@@ -19,7 +19,7 @@ public class WorkingContractResolver {
 
     @QueryMapping
     public WorkingContractDTO workingContract(
-            @Argument Long userId,
+            @AuthenticationPrincipal Long userId,
             @Argument Long id) {
         WorkingContractResult result = getWorkingContractByIdUseCase.execute(userId, id);
         return WorkingWebMapper.workingContractDTO(result);

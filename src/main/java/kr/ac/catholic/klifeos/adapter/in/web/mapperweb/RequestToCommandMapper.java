@@ -59,7 +59,7 @@ public class RequestToCommandMapper {
             mapCommonFields(monthlyReq, command);
             // Map các trường riêng của Monthly
             command.setPayType(monthlyReq.getPayType());
-            command.setIsEndOfMonthPay(monthlyReq.getIsEndOfMonthPay());
+            command.setEndOfMonthPay(monthlyReq.isEndOfMonthPay());
             command.setEligibleForWeeklyHolidayAllowance(monthlyReq.isEligibleForWeeklyHolidayAllowance());
             command.setPayDayOfMonth(monthlyReq.getPayDayOfMonth());
             command.setWeekendRate(monthlyReq.getWeekendRate());

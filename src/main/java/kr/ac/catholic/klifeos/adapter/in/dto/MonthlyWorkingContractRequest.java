@@ -15,7 +15,7 @@ public class MonthlyWorkingContractRequest extends WorkingContractRequest {
     private PayType payType;
 
     @NotNull(message = "필수 항목")
-    private Boolean isEndOfMonthPay;
+    private boolean isEndOfMonthPay;
 
     private Integer payDayOfMonth;
 

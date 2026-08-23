@@ -29,7 +29,7 @@ public class WorkingContract {
 
     private PayType payType;         // 계산방법
     private PayCycle payCycle;       // 급여 유형
-    private Boolean isEndOfMonthPay; // 월말 급여 여부
+    private boolean isEndOfMonthPay; // 월말 급여 여부
     private Integer payDayOfMonth;   // MONTHLY 급여일 1 -> 31
     private DayOfWeek payDayOfWeek;  // WEEKLY
 
@@ -97,7 +97,7 @@ public class WorkingContract {
     private void setPayInfoOfDaily() {
         this.payCycle = PayCycle.DAILY;
         this.payType = PayType.DAILY;
-        this.isEndOfMonthPay = null;
+        this.isEndOfMonthPay = false;
         this.payDayOfMonth = null;
         this.payDayOfWeek = null;
         this.weekendRate = coefficientBasicPer;
@@ -110,7 +110,7 @@ public class WorkingContract {
     private void setPayInfoOfWeekly(WeeklyWorkingContractCommand command) {
         this.payCycle = PayCycle.WEEKLY;
         this.payType = PayType.HOURLY;
-        this.isEndOfMonthPay = null;
+        this.isEndOfMonthPay = false;
         this.payDayOfMonth = null;
         if (command.getPayDayOfWeek() == null) {
             throw new BadRequestException("주급 경우에는 급여 요일 입력 필수입니다");
@@ -125,8 +125,8 @@ public class WorkingContract {
     private void setPayInfoOfMonthly(MonthlyWorkingContractCommand command) {
         this.payCycle = PayCycle.MONTHLY;
         this.payType = command.getPayType();
-        this.isEndOfMonthPay = command.getIsEndOfMonthPay();
-        setPayDayOfMonthByIsEndOfMonthPay(command.getIsEndOfMonthPay(), command.getPayDayOfMonth());
+        this.isEndOfMonthPay = command.isEndOfMonthPay();
+        setPayDayOfMonthByIsEndOfMonthPay(command.isEndOfMonthPay(), command.getPayDayOfMonth());
         this.payDayOfWeek = null;
         this.eligibleForWeeklyHolidayAllowance = command.isEligibleForWeeklyHolidayAllowance();
         setAdditionalPayRates(

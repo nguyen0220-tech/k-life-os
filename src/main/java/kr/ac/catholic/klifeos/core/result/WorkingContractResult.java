@@ -22,7 +22,7 @@ public class WorkingContractResult {
     private String note;
     private PayType payType;
     private PayCycle payCycle;
-    private Boolean isEndOfMonthPay;
+    private boolean isEndOfMonthPay;
     private Integer payDayOfMonth;
     private DayOfWeek payDayOfWeek;
     private BigDecimal baseWage;

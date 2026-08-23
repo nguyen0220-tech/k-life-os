@@ -44,7 +44,8 @@ public class WorkingContractJpaEntity {
     @Column(nullable = false)
     private PayCycle payCycle;
 
-    private Boolean isEndOfMonthPay;
+    @Column(nullable = false)
+    private boolean isEndOfMonthPay;
     private Integer payDayOfMonth;
     private DayOfWeek payDayOfWeek;
 

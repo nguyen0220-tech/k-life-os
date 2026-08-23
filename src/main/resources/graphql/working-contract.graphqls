@@ -1,7 +1,7 @@
 scalar BigDecimal
 
 extend type Query {
-    workingContract(userId:ID,id:ID!):WorkingContract
+    workingContract(id:ID!):WorkingContract
 }
 
 type WorkingContract {

@@ -1,6 +1,7 @@
 package kr.ac.catholic.klifeos.core.mapperdomain;
 
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
+import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
 
 import java.time.YearMonth;
@@ -8,8 +9,13 @@ import java.time.YearMonth;
 public class WorkingDomainMapper {
     public static WorkingContractResult toWorkingOverviewResult(WorkingContract workingContract) {
         int lastDay = YearMonth.now().lengthOfMonth();
-        boolean isEndDayOfMonth = workingContract.getIsEndOfMonthPay();
-        Integer payDayOfMonth = isEndDayOfMonth ? lastDay : workingContract.getPayDayOfMonth();
+        boolean isEndDayOfMonth = workingContract.isEndOfMonthPay();
+        Integer payDayOfMonth;
+
+        if (workingContract.getPayCycle() == PayCycle.MONTHLY) {
+            payDayOfMonth = isEndDayOfMonth ? lastDay : workingContract.getPayDayOfMonth();
+        } else payDayOfMonth = null;
+        
         return new WorkingContractResult(
                 workingContract.getId(),
                 workingContract.getUser().getId(),
