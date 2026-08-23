@@ -4,6 +4,7 @@ import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
 import kr.ac.catholic.klifeos.core.result.FileStorageResult;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UploadAvatarUseCase;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.out.AvatarUrlCachePort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.FileStoragePort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserAvatarPort;
 import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
@@ -15,6 +16,7 @@ public class UploadAvatarUseCaseImpl implements UploadAvatarUseCase {
     private final UserAvatarPort userAvatarPort;
     private final FileStoragePort fileStoragePort;
     private final UserPort userPort;
+    private final AvatarUrlCachePort avatarUrlCachePort;
 
     @Override
     public String execute(Long userId, byte[] fileData, String fileName) {
@@ -30,9 +32,10 @@ public class UploadAvatarUseCaseImpl implements UploadAvatarUseCase {
                 });
 
         String oldPublicId = userAvatar.getPublicId();
+        String newAvatarUrl = storageResult.url();
 
         // 3. Cập nhật thông tin và lưu DB
-        userAvatar.setAvatar(storageResult.url(), storageResult.publicId());
+        userAvatar.setAvatar(newAvatarUrl, storageResult.publicId());
         userAvatarPort.save(userAvatar);
 
         // 4. Xóa ảnh cũ (nếu có)
@@ -40,6 +43,7 @@ public class UploadAvatarUseCaseImpl implements UploadAvatarUseCase {
             fileStoragePort.deleteFile(oldPublicId);
         }
 
+        avatarUrlCachePort.updateSingleAvatarCache(userId, newAvatarUrl);
         return storageResult.url();
     }
 }

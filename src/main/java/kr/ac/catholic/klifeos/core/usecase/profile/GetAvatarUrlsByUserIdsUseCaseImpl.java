@@ -3,6 +3,7 @@ package kr.ac.catholic.klifeos.core.usecase.profile;
 import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserIdsUseCase;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.out.AvatarUrlCachePort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserAvatarPort;
 import lombok.RequiredArgsConstructor;
 
@@ -14,16 +15,48 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class GetAvatarUrlsByUserIdsUseCaseImpl implements GetAvatarUrlsByUserIdsUseCase {
     private final UserAvatarPort userAvatarPort;
+    private final AvatarUrlCachePort avatarUrlCachePort;
 
     @Override
     public Map<Long, String> execute(List<Long> userIds) {
-        List<UserAvatar> avatar = userAvatarPort.findAllByUserIds(userIds);
-
-        Map<Long, String> map = new HashMap<>();
-        for (UserAvatar a : avatar) {
-            Long userId = a.getUser().getId();
-            map.put(userId, a.getAvatarUrl());
+        if (userIds == null || userIds.isEmpty()) {
+            return new HashMap<>();
         }
-        return map;
+
+        // 1. Lấy dữ liệu đã có trong Cache
+        Map<Long, String> resultMap = avatarUrlCachePort.getCachedAvatars(userIds);
+
+        // 2. Tìm ra những ID chưa có trong Cache (Miss)
+        List<Long> missIds = userIds.stream()
+                .filter(id -> !resultMap.containsKey(id))
+                .toList();
+
+        // 3. Nếu có ID bị miss, gọi DB và cập nhật lại Cache
+        if (!missIds.isEmpty()) {
+            processCacheMissIds(missIds, resultMap);
+        }
+
+        return resultMap;
+    }
+
+    private void processCacheMissIds(List<Long> missIds, Map<Long, String> resultMap) {
+        List<UserAvatar> avatarsFromDb = userAvatarPort.findAllByUserIds(missIds);
+        Map<Long, String> newAvatarsToCache = new HashMap<>();
+
+
+        for (UserAvatar a : avatarsFromDb) {
+            Long userId = a.getUser().getId();
+            String avatarUrl = a.getAvatarUrl();
+
+            resultMap.put(userId, avatarUrl);
+
+            if (avatarUrl != null) {
+                newAvatarsToCache.put(userId, avatarUrl);
+            }
+        }
+
+        if (!newAvatarsToCache.isEmpty()) {
+            avatarUrlCachePort.cacheAvatars(newAvatarsToCache);
+        }
     }
 }
