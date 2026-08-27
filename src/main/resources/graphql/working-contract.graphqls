@@ -1,7 +1,14 @@
 scalar BigDecimal
 
 extend type Query {
+    workingContracts(userId:ID):WorkingOverview
     workingContract(id:ID!):WorkingContract
+}
+
+type WorkingOverview{
+    data:[WorkingContract]
+    jobs:Int!
+    thisMonth:String
 }
 
 type WorkingContract {
@@ -21,7 +28,6 @@ type WorkingContract {
     manualEntry: BigDecimal
     manualEntryDesc: String
     target:WorkingTarget
-
 }
 
 union WorkingTarget = DailyWorking | WeeklyWorking | MonthlyWorking

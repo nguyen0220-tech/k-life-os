@@ -90,4 +90,16 @@ public class RequestToCommandMapper {
         command.setManualEntry(request.getManualEntry());
         command.setManualEntryDesc(request.getManualEntryDesc());
     }
+
+    public static WorkRecordCommand toWorkRecordCommand(WorkRecordRequest request) {
+        return new WorkRecordCommand(
+                request.getWorkingContractId(),
+                request.getStartTime(),
+                request.getEndTime(),
+                request.getWorkingDay(),
+                request.getBreakTimeMinutes(),
+                request.getOvertimeMinutes(),
+                request.getNote()
+        );
+    }
 }

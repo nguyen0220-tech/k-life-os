@@ -7,13 +7,16 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Table(
         name = "work_record",
-        indexes = @Index(columnList = "working_contract_id")
+        indexes = @Index(columnList = "working_contract_id"),
+        uniqueConstraints = @UniqueConstraint(columnNames = {"working_contract_id", "working_day"})
 )
 @Entity
 @AllArgsConstructor
@@ -27,6 +30,7 @@ public class WorkRecordJpaEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "working_contract_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private WorkingContractJpaEntity contract;
 
     @Column(nullable = false)

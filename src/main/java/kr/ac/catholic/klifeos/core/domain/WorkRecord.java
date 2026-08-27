@@ -24,4 +24,15 @@ public class WorkRecord {
     private Integer overtimeMinutes;
 
     private String note;
+
+    public void createNewRecord(LocalTime startTime, LocalTime endTime, LocalDate workingDay,
+                                Integer breakTimeMinutes, Integer overtimeMinutes, String note) {
+
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.workingDay = workingDay;
+        this.breakTimeMinutes = breakTimeMinutes;
+        this.overtimeMinutes = overtimeMinutes;
+        this.note = note;
+    }
 }

@@ -23,6 +23,6 @@ public class GetWorkingContractByIdUseCaseImpl implements GetWorkingContractById
         if (!workingContract.getUser().getId().equals(userId)) {
             throw new AccessDeniedException("다른 사용자의 근무 계약을 조회할 권한이 없습니다.");
         }
-        return WorkingDomainMapper.toWorkingOverviewResult(workingContract);
+        return WorkingDomainMapper.toWorkingContractResult(workingContract);
     }
 }

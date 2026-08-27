@@ -1,0 +1,19 @@
+package kr.ac.catholic.klifeos.core.result;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.YearMonth;
+import java.util.List;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+public class WorkingOverviewResult {
+    private List<WorkingContractResult> workingContractResults;
+    private int totalJobs;
+    private YearMonth thisMonth;
+}

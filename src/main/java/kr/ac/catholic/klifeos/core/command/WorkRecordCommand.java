@@ -1,0 +1,16 @@
+package kr.ac.catholic.klifeos.core.command;
+
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+public record WorkRecordCommand(
+        Long workingContractId,
+        LocalTime startTime,
+        LocalTime endTime,
+        LocalDate workingDay,
+        Integer breakTimeMinutes,
+        Integer overtimeMinutes,
+        String note) {
+
+}

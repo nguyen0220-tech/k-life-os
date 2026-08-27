@@ -1,18 +1,25 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa.WorkingJpaMapper;
+import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataWorkRecordRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataWorkingContractRepository;
+import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
+import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkRecordPort;
 import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkingContractPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
-public class WorkingPersistenceAdapter implements WorkingContractPort {
+public class WorkingPersistenceAdapter
+        implements WorkingContractPort, WorkRecordPort {
     private final SDataWorkingContractRepository workingContractRepository;
+    private final SDataWorkRecordRepository workRecordRepository;
 
     @Override
     public Optional<WorkingContract> getById(Long id) {
@@ -21,7 +28,24 @@ public class WorkingPersistenceAdapter implements WorkingContractPort {
     }
 
     @Override
+    public List<WorkingContract> getAllByUserId(Long userId) {
+        return workingContractRepository.findAllByUserId(userId).stream()
+                .map(WorkingJpaMapper::toDomain)
+                .toList();
+    }
+
+    @Override
     public void save(WorkingContract workingContract) {
         workingContractRepository.save(WorkingJpaMapper.toEntity(workingContract));
+    }
+
+    @Override
+    public boolean existingTodayRecord(Long contractId, LocalDate workingDay) {
+        return workRecordRepository.existsByContractIdAndWorkingDay(contractId, workingDay);
+    }
+
+    @Override
+    public void save(WorkRecord newWorkRecord) {
+        workRecordRepository.save(WorkingJpaMapper.toEntity(newWorkRecord));
     }
 }

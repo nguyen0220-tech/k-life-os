@@ -1,8 +1,10 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.TaxPolicyEmbeddable;
+import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkRecordJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkingContractJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.TaxPolicy;
+import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 
 @SuppressWarnings("DuplicatedCode")
@@ -90,5 +92,19 @@ public class WorkingJpaMapper {
                 entity.getManualEntry(),
                 entity.getManualEntryDesc()
         );
+    }
+
+    public static WorkRecordJpaEntity toEntity(WorkRecord domain) {
+        WorkRecordJpaEntity entity = new WorkRecordJpaEntity();
+
+        entity.setContract(WorkingJpaMapper.toEntity(domain.getContract()));
+        entity.setStartTime(domain.getStartTime());
+        entity.setEndTime(domain.getEndTime());
+        entity.setWorkingDay(domain.getWorkingDay());
+        entity.setBreakTimeMinutes(domain.getBreakTimeMinutes());
+        entity.setOvertimeMinutes(domain.getOvertimeMinutes());
+        entity.setNote(domain.getNote());
+
+        return entity;
     }
 }
