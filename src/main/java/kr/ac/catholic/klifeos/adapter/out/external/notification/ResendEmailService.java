@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.adapter.out.notification;
+package kr.ac.catholic.klifeos.adapter.out.external.notification;
 
 import com.resend.Resend;
 import com.resend.services.emails.model.CreateEmailOptions;

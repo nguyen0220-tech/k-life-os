@@ -87,7 +87,8 @@ public class SecurityConfig {
                         session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(
                         auth -> auth
-                                .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR, DispatcherType.FORWARD).permitAll().requestMatchers("/auth/**").permitAll()
+                                .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
+                                .requestMatchers("/auth/**", "/open-api/holiday").permitAll()
                                 .requestMatchers("/graphiql", "/graphiql/**").permitAll()
                                 .requestMatchers("/graphql").permitAll()
                                 .anyRequest()

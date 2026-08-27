@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.out.listener;
 
-import kr.ac.catholic.klifeos.adapter.out.notification.ResendEmailService;
+import kr.ac.catholic.klifeos.adapter.out.external.notification.ResendEmailService;
 import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataRefreshTokenRepository;
 import kr.ac.catholic.klifeos.adapter.out.security.RedisBlackListService;
 import kr.ac.catholic.klifeos.commom.event.UserBlockedEvent;
