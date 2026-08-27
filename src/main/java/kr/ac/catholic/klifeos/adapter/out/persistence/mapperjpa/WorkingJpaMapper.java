@@ -1,11 +1,13 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa;
 
+import kr.ac.catholic.klifeos.adapter.in.dto.WorkRecordDTO;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.TaxPolicyEmbeddable;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkRecordJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkingContractJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.TaxPolicy;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
+import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
 
 @SuppressWarnings("DuplicatedCode")
 public class WorkingJpaMapper {
@@ -94,6 +96,13 @@ public class WorkingJpaMapper {
         );
     }
 
+    public static WorkingContract toDomainProxy(WorkingContractJpaEntity entity) {
+        WorkingContract domain = new WorkingContract();
+        domain.setId(entity.getId());
+
+        return domain;
+    }
+
     public static WorkRecordJpaEntity toEntity(WorkRecord domain) {
         WorkRecordJpaEntity entity = new WorkRecordJpaEntity();
 
@@ -106,5 +115,19 @@ public class WorkingJpaMapper {
         entity.setNote(domain.getNote());
 
         return entity;
+    }
+
+    public static WorkRecord toDomain(WorkRecordJpaEntity entity) {
+        WorkRecord domain = new WorkRecord();
+
+        domain.setContract(WorkingJpaMapper.toDomainProxy(entity.getContract()));
+        domain.setStartTime(entity.getStartTime());
+        domain.setEndTime(entity.getEndTime());
+        domain.setWorkingDay(entity.getWorkingDay());
+        domain.setBreakTimeMinutes(entity.getBreakTimeMinutes());
+        domain.setOvertimeMinutes(entity.getOvertimeMinutes());
+        domain.setNote(entity.getNote());
+
+        return domain;
     }
 }

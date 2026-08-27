@@ -1,11 +1,11 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
-import kr.ac.catholic.klifeos.adapter.in.dto.WorkingContractDTO;
-import kr.ac.catholic.klifeos.adapter.in.dto.WorkingOverview;
-import kr.ac.catholic.klifeos.adapter.in.dto.WorkingTargetDTO;
+import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.WorkingWebMapper;
+import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
 import kr.ac.catholic.klifeos.core.result.WorkingOverviewResult;
+import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetWorkRecordsByContractIdUseCase;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetWorkingContractByIdUseCase;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetWorkingOverviewByUserIdUseCase;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +15,8 @@ import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
+import java.time.YearMonth;
 import java.util.List;
 
 @RestController
@@ -22,9 +24,10 @@ import java.util.List;
 public class WorkingResolver {
     private final GetWorkingContractByIdUseCase getWorkingContractByIdUseCase;
     private final GetWorkingOverviewByUserIdUseCase getWorkingOverviewByUserIdUseCase;
+    private final GetWorkRecordsByContractIdUseCase getWorkRecordsByContractIdUseCase;
 
     @QueryMapping
-    public WorkingOverview workingContracts(@Argument Long userId) {
+    public WorkingOverview workingContracts(@AuthenticationPrincipal Long userId) {
         WorkingOverviewResult result = getWorkingOverviewByUserIdUseCase.execute(userId);
         List<WorkingContractDTO> workingContractDTOS = result.getWorkingContractResults().stream()
                 .map(WorkingWebMapper::workingContractDTO)
@@ -47,5 +50,23 @@ public class WorkingResolver {
     @SchemaMapping(typeName = "WorkingContract")
     public WorkingTargetDTO target(WorkingContractDTO workingContract) {
         return workingContract.getTarget();
+    }
+
+    @SchemaMapping(typeName = "WorkingContract")
+    public WorkRecordListDTO thisMonthWorkRecords(
+            WorkingContractDTO workingContract,
+            @Argument YearMonth yearMonth) {
+        Long workingContractId = workingContract.getId();
+
+        List<WorkRecordResult> results = getWorkRecordsByContractIdUseCase
+                .execute(workingContractId, yearMonth);
+
+        List<WorkRecordDTO> recordDTOS = results.stream()
+                .map(WorkingWebMapper::toWorkRecordDTO)
+                .toList();
+
+        BigDecimal totalSalary = BigDecimal.ZERO;
+        return new WorkRecordListDTO(recordDTOS, totalSalary);
+
     }
 }

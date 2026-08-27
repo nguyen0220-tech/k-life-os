@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,6 +19,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class WorkingPersistenceAdapter
         implements WorkingContractPort, WorkRecordPort {
+    private static final int FIRST_DAY = 1;
     private final SDataWorkingContractRepository workingContractRepository;
     private final SDataWorkRecordRepository workRecordRepository;
 
@@ -47,5 +49,15 @@ public class WorkingPersistenceAdapter
     @Override
     public void save(WorkRecord newWorkRecord) {
         workRecordRepository.save(WorkingJpaMapper.toEntity(newWorkRecord));
+    }
+
+    @Override
+    public List<WorkRecord> getThisMonthWorkRecords(Long contractId, YearMonth yearMonth) {
+        LocalDate firstDay = yearMonth.atDay(FIRST_DAY);
+        LocalDate lastDay = yearMonth.atEndOfMonth();
+
+        return workRecordRepository.findThisMonthRecords(contractId, firstDay, lastDay).stream()
+                .map(WorkingJpaMapper::toDomain)
+                .toList();
     }
 }

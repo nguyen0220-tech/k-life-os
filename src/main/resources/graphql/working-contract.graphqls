@@ -1,7 +1,9 @@
 scalar BigDecimal
+scalar LocalTime
+scalar Date
 
 extend type Query {
-    workingContracts(userId:ID):WorkingOverview
+    workingContracts:WorkingOverview
     workingContract(id:ID!):WorkingContract
 }
 
@@ -28,6 +30,8 @@ type WorkingContract {
     manualEntry: BigDecimal
     manualEntryDesc: String
     target:WorkingTarget
+
+    thisMonthWorkRecords(yearMonth:String!):WorkRecordList
 }
 
 union WorkingTarget = DailyWorking | WeeklyWorking | MonthlyWorking
@@ -58,4 +62,18 @@ type MonthlyWorking{
     overtimeRate: BigDecimal!
     eligibleForWeeklyHolidayAllowance: Boolean!
 
+}
+
+type WorkRecordList{
+    data:[WorkRecord]
+
+    totalSalary:BigDecimal #mapping sau
+}
+type WorkRecord{
+    startTime:LocalTime!
+    endTime:LocalTime!
+    workDay:Date!
+    breakTimeMinutes:Int!
+    overtimeMinutes:Int!
+    note:String
 }

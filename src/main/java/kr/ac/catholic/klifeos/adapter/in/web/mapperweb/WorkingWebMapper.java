@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.adapter.in.web.mapperweb;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
+import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
 
 public class WorkingWebMapper {
@@ -52,5 +53,16 @@ public class WorkingWebMapper {
                     result.getOvertimeRate(),
                     result.isEligibleForWeeklyHolidayAllowance());
         };
+    }
+
+    public static WorkRecordDTO toWorkRecordDTO(WorkRecordResult result) {
+        return new WorkRecordDTO(
+                result.getStartTime(),
+                result.getEndTime(),
+                result.getWorkingDay(),
+                result.getBreakTimeMinutes(),
+                result.getOvertimeMinutes(),
+                result.getNote()
+        );
     }
 }

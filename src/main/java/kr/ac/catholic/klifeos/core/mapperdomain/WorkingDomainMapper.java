@@ -1,7 +1,9 @@
 package kr.ac.catholic.klifeos.core.mapperdomain;
 
+import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
+import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
 
 import java.time.YearMonth;
@@ -42,5 +44,16 @@ public class WorkingDomainMapper {
                 workingContract.getTaxPolicy().getManualEntry(),
                 workingContract.getTaxPolicy().getManualEntryDesc(),
                 workingContract.getCreatedAt());
+    }
+
+    public static WorkRecordResult toWorkRecordResult(WorkRecord workRecord) {
+        return new WorkRecordResult(
+                workRecord.getStartTime(),
+                workRecord.getEndTime(),
+                workRecord.getWorkingDay(),
+                workRecord.getBreakTimeMinutes(),
+                workRecord.getOvertimeMinutes(),
+                workRecord.getNote()
+        );
     }
 }

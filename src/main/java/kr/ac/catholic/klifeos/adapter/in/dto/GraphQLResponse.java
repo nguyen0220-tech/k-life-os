@@ -15,4 +15,8 @@ public class GraphQLResponse<T> {
         this.data = data;
         this.page = page;
     }
+
+    public GraphQLResponse(List<T> data) {
+        this.data = data;
+    }
 }
