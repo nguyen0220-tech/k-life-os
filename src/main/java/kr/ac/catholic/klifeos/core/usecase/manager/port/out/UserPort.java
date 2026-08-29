@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.usecase.usermanager.port.out;
+package kr.ac.catholic.klifeos.core.usecase.manager.port.out;
 
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.result.PageResult;

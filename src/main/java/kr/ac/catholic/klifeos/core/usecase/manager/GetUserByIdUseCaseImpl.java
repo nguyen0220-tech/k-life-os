@@ -1,11 +1,11 @@
-package kr.ac.catholic.klifeos.core.usecase.usermanager;
+package kr.ac.catholic.klifeos.core.usecase.manager;
 
 import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
 import kr.ac.catholic.klifeos.core.mapperdomain.UserDomainMapper;
-import kr.ac.catholic.klifeos.core.usecase.usermanager.port.in.GetUserByIdUseCase;
-import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.in.GetUserByIdUseCase;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.result.UserResult;
 
 @UseCase

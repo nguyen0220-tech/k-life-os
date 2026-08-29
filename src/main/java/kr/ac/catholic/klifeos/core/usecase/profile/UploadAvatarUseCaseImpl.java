@@ -7,7 +7,7 @@ import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UploadAvatarUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.AvatarUrlCachePort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.FileStoragePort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserAvatarPort;
-import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import lombok.RequiredArgsConstructor;
 
 @UseCase

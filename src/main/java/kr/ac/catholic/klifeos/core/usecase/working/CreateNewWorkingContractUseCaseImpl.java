@@ -4,7 +4,7 @@ import kr.ac.catholic.klifeos.core.command.WorkingContractCommand;
 import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
-import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.CreateNewWorkingContractUseCase;
 import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkingContractPort;
 import lombok.RequiredArgsConstructor;

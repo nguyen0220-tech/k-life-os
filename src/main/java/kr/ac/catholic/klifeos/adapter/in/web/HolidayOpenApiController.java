@@ -1,25 +1,32 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
-import kr.ac.catholic.klifeos.adapter.out.external.holiday.Holiday;
-import kr.ac.catholic.klifeos.adapter.out.external.holiday.HolidayOpenApiService;
+import kr.ac.catholic.klifeos.core.domain.Holiday;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.in.GetYearlyHolidayUseCase;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.in.UpdateYearlyHolidayToDatabaseUseCase;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.time.Year;
 import java.util.List;
 
 @RestController
 @RequestMapping("open-api/holiday")
 @RequiredArgsConstructor
 public class HolidayOpenApiController {
-
-    private final HolidayOpenApiService holidayOpenApiService;
+    private final GetYearlyHolidayUseCase getYearlyHolidayUseCase;
+    private final UpdateYearlyHolidayToDatabaseUseCase updateYearlyHolidayToDatabaseUseCase;
 
     @GetMapping
-    public ApiResponse<List<Holiday>> getHolidayItems(@RequestParam String year) {
-        return holidayOpenApiService.getHolidaysByYear(year);
+    public ApiResponse<List<Holiday>> getHolidayItems(@RequestParam Year year) {
+        List<Holiday> holidays = getYearlyHolidayUseCase.execute(year);
+
+        return ApiResponse.success("데이터", holidays);
+    }
+
+    @PostMapping
+    public ApiResponse<String> updateYearlyHolidays(@RequestParam Year year) {
+        String response = updateYearlyHolidayToDatabaseUseCase.execute(year);
+        return ApiResponse.success(response);
     }
 }

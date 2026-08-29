@@ -6,7 +6,7 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserReposi
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AuthenticationPort;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.out.UserProfilePort;
-import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.result.PageResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

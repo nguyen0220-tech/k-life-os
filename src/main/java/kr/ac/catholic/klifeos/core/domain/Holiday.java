@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.adapter.out.external.holiday;
+package kr.ac.catholic.klifeos.core.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,8 +12,16 @@ import java.time.LocalDate;
 @Getter
 @Setter
 public class Holiday {
+    private Long id;
     private String dateName;
     private boolean isHoliday;
     private LocalDate date;
     private int seq;
+
+    public Holiday(String dateName, boolean isHoliday, LocalDate date, int seq) {
+        this.dateName = dateName;
+        this.isHoliday = isHoliday;
+        this.date = date;
+        this.seq = seq;
+    }
 }

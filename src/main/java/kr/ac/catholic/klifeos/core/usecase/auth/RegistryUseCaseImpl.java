@@ -10,7 +10,7 @@ import kr.ac.catholic.klifeos.core.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.RegistryUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AccountVerificationPort;
 import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
-import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.PasswordEncoderPort;
 import lombok.RequiredArgsConstructor;
 

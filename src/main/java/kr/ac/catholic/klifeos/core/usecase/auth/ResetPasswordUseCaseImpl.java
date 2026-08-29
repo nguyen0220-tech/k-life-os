@@ -9,7 +9,7 @@ import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.ResetPasswordUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.FindPasswordPort;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.PasswordEncoderPort;
-import kr.ac.catholic.klifeos.core.usecase.usermanager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import lombok.RequiredArgsConstructor;
 
 @UseCase
