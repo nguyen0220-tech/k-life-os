@@ -38,7 +38,8 @@ public class CreateNewWorkRecordUseCaseImpl implements CreateNewWorkRecordUseCas
         newWorkRecord.setContract(workingContract);
         newWorkRecord.createNewRecord(
                 command.startTime(), command.endTime(), command.workingDay(),
-                command.breakTimeMinutes(), command.overtimeMinutes(), command.note());
+                command.breakStartTime(), command.breakEndTime(),
+                command.overtimeMinutes(), command.note());
 
         workRecordPort.save(newWorkRecord);
 

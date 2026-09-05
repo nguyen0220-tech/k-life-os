@@ -1,13 +1,11 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.mapperjpa;
 
-import kr.ac.catholic.klifeos.adapter.in.dto.WorkRecordDTO;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.TaxPolicyEmbeddable;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkRecordJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkingContractJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.TaxPolicy;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
-import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
 
 @SuppressWarnings("DuplicatedCode")
 public class WorkingJpaMapper {
@@ -110,7 +108,8 @@ public class WorkingJpaMapper {
         entity.setStartTime(domain.getStartTime());
         entity.setEndTime(domain.getEndTime());
         entity.setWorkingDay(domain.getWorkingDay());
-        entity.setBreakTimeMinutes(domain.getBreakTimeMinutes());
+        entity.setBreakStartTime(domain.getBreakStartTime());
+        entity.setBreakEndTime(domain.getBreakEndTime());
         entity.setOvertimeMinutes(domain.getOvertimeMinutes());
         entity.setNote(domain.getNote());
 
@@ -124,7 +123,8 @@ public class WorkingJpaMapper {
         domain.setStartTime(entity.getStartTime());
         domain.setEndTime(entity.getEndTime());
         domain.setWorkingDay(entity.getWorkingDay());
-        domain.setBreakTimeMinutes(entity.getBreakTimeMinutes());
+        domain.setBreakStartTime(entity.getBreakStartTime());
+        domain.setBreakEndTime(entity.getBreakEndTime());
         domain.setOvertimeMinutes(entity.getOvertimeMinutes());
         domain.setNote(entity.getNote());
 

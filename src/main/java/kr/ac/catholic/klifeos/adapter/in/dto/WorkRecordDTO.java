@@ -16,11 +16,14 @@ public class WorkRecordDTO {
     private LocalTime startTime;
     private LocalTime endTime;
     private LocalDate workDay;
-    private Integer breakTimeMinutes;
+    private LocalTime breakStartTime;
+    private LocalTime breakEndTime;
     private Integer overtimeMinutes;
     private String note;
 
     private long totalMinutes;
     private long normalMinutes;
     private long nightMinutes;
+    private long breakNormalMinutes;
+    private long breakNightMinutes;
 }

@@ -98,7 +98,8 @@ public class RequestToCommandMapper {
                 request.getStartTime(),
                 request.getEndTime(),
                 request.getWorkingDay(),
-                request.getBreakTimeMinutes(),
+                request.getBreakStartTime(),
+                request.getBreakEndTime(),
                 request.getOvertimeMinutes(),
                 request.getNote()
         );

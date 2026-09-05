@@ -52,12 +52,15 @@ public class WorkingDomainMapper {
                 workRecord.getStartTime(),
                 workRecord.getEndTime(),
                 workRecord.getWorkingDay(),
-                workRecord.getBreakTimeMinutes(),
+                workRecord.getBreakStartTime(),
+                workRecord.getBreakEndTime(),
                 workRecord.getOvertimeMinutes(),
                 workRecord.getNote(),
                 workRecord.getTotalMinutes(),
                 workRecord.getNormalMinutes(),
-                workRecord.getNightMinutes()
+                workRecord.getNightMinutes(),
+                workRecord.getBreakNormalMinutes(),
+                workRecord.getBreakNightMinutes()
         );
     }
 }

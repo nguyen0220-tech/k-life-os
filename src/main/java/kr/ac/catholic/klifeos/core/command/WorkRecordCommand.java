@@ -9,8 +9,8 @@ public record WorkRecordCommand(
         LocalTime startTime,
         LocalTime endTime,
         LocalDate workingDay,
-        Integer breakTimeMinutes,
-        Integer overtimeMinutes,
+        LocalTime breakStartTime,
+        LocalTime breakEndTime, Integer overtimeMinutes,
         String note) {
 
 }

@@ -73,11 +73,15 @@ type WorkRecord{
     startTime:LocalTime!
     endTime:LocalTime!
     workDay:Date!
-    breakTimeMinutes:Int!
+    breakStartTime:LocalTime
+    breakEndTime:LocalTime
     overtimeMinutes:Int!
     note:String
 
     totalMinutes:Int!
     normalMinutes:Int!,
     nightMinutes:Int!,
+    breakNormalMinutes:Int!
+    breakNightMinutes:Int!
+
 }

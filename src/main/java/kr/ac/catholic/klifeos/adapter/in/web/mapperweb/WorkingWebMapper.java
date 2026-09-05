@@ -40,12 +40,15 @@ public class WorkingWebMapper {
         workRecordDTO.setStartTime(result.getStartTime());
         workRecordDTO.setEndTime(result.getEndTime());
         workRecordDTO.setWorkDay(result.getWorkingDay());
-        workRecordDTO.setBreakTimeMinutes(result.getBreakTimeMinutes());
+        workRecordDTO.setBreakStartTime(result.getBreakStartTime());
+        workRecordDTO.setBreakEndTime(result.getBreakEndTime());
         workRecordDTO.setOvertimeMinutes(result.getOvertimeMinutes());
         workRecordDTO.setNote(result.getNote());
         workRecordDTO.setTotalMinutes(result.getTotalMinutes());
         workRecordDTO.setNormalMinutes(result.getNormalMinutes());
         workRecordDTO.setNightMinutes(result.getNightMinutes());
+        workRecordDTO.setBreakNormalMinutes(result.getBreakNormalMinutes());
+        workRecordDTO.setBreakNightMinutes(result.getBreakNightMinutes());
 
         return workRecordDTO;
     }

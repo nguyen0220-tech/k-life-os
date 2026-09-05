@@ -42,10 +42,8 @@ public class WorkRecordJpaEntity {
     @Column(nullable = false)
     private LocalDate workingDay;
 
-    @Column(nullable = false)
-    @Min(0)
-    @Max(1000)
-    private Integer breakTimeMinutes;
+    private LocalTime breakStartTime;
+    private LocalTime breakEndTime;
 
     @Min(0)
     @Max(1000)
