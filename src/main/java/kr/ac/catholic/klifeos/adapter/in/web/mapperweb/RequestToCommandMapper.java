@@ -46,6 +46,7 @@ public class RequestToCommandMapper {
             WeeklyWorkingContractCommand command = new WeeklyWorkingContractCommand();
             mapCommonFields(weeklyReq, command);
             // Map các trường riêng của Weekly
+            command.setPaidBreak(weeklyReq.isPaidBreak());
             command.setPayDayOfWeek(weeklyReq.getPayDayOfWeek());
             command.setEligibleForWeeklyHolidayAllowance(weeklyReq.isEligibleForWeeklyHolidayAllowance());
             command.setWeekendRate(weeklyReq.getWeekendRate());
@@ -58,6 +59,7 @@ public class RequestToCommandMapper {
             MonthlyWorkingContractCommand command = new MonthlyWorkingContractCommand();
             mapCommonFields(monthlyReq, command);
             // Map các trường riêng của Monthly
+            command.setPaidBreak(monthlyReq.isPaidBreak());
             command.setPayType(monthlyReq.getPayType());
             command.setEndOfMonthPay(monthlyReq.isEndOfMonthPay());
             command.setEligibleForWeeklyHolidayAllowance(monthlyReq.isEligibleForWeeklyHolidayAllowance());
@@ -78,7 +80,6 @@ public class RequestToCommandMapper {
         command.setNote(request.getNote());
         command.setBaseWage(request.getBaseWage());
         command.setPayCycle(request.getPayCycle());
-        command.setPaidBreak(request.isPaidBreak());
 
         // Bảo hiểm & Thuế
         command.setNationalPension(request.isNationalPension());

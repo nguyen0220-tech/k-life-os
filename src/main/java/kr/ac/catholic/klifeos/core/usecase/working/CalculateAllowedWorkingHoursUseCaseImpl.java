@@ -5,7 +5,7 @@ import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import kr.ac.catholic.klifeos.core.enums.ProgramType;
 import kr.ac.catholic.klifeos.core.exception.UnsupportedStrategyException;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.strategy.CalculateAllowedWorkingHoursHandler;
+import kr.ac.catholic.klifeos.core.usecase.working.strategy.workinghours.CalculateAllowedWorkingHoursHandler;
 
 import java.util.List;
 import java.util.Map;

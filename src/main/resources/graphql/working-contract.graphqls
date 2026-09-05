@@ -76,4 +76,8 @@ type WorkRecord{
     breakTimeMinutes:Int!
     overtimeMinutes:Int!
     note:String
+
+    totalMinutes:Int!
+    normalMinutes:Int!,
+    nightMinutes:Int!,
 }

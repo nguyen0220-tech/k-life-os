@@ -53,7 +53,6 @@ public class WorkingContract {
         this.note = command.getNote();
         this.baseWage = command.getBaseWage();
         this.payCycle = command.getPayCycle();
-        this.paidBreak = command.isPaidBreak();
         this.taxPolicy = getTaxPolicy(command);
         this.createdAt = LocalDateTime.now();
 
@@ -97,6 +96,7 @@ public class WorkingContract {
     private void setPayInfoOfDaily() {
         this.payCycle = PayCycle.DAILY;
         this.payType = PayType.DAILY;
+        this.paidBreak = true;
         this.isEndOfMonthPay = false;
         this.payDayOfMonth = null;
         this.payDayOfWeek = null;
@@ -108,6 +108,7 @@ public class WorkingContract {
     }
 
     private void setPayInfoOfWeekly(WeeklyWorkingContractCommand command) {
+        this.paidBreak = command.isPaidBreak();
         this.payCycle = PayCycle.WEEKLY;
         this.payType = PayType.HOURLY;
         this.isEndOfMonthPay = false;
@@ -123,6 +124,7 @@ public class WorkingContract {
     }
 
     private void setPayInfoOfMonthly(MonthlyWorkingContractCommand command) {
+        this.paidBreak = command.isPaidBreak();
         this.payCycle = PayCycle.MONTHLY;
         this.payType = command.getPayType();
         this.isEndOfMonthPay = command.isEndOfMonthPay();

@@ -47,13 +47,17 @@ public class WorkingDomainMapper {
     }
 
     public static WorkRecordResult toWorkRecordResult(WorkRecord workRecord) {
+        workRecord.setWorkTimeDetails();
         return new WorkRecordResult(
                 workRecord.getStartTime(),
                 workRecord.getEndTime(),
                 workRecord.getWorkingDay(),
                 workRecord.getBreakTimeMinutes(),
                 workRecord.getOvertimeMinutes(),
-                workRecord.getNote()
+                workRecord.getNote(),
+                workRecord.getTotalMinutes(),
+                workRecord.getNormalMinutes(),
+                workRecord.getNightMinutes()
         );
     }
 }

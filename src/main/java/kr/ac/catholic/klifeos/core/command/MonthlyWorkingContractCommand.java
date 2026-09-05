@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 public class MonthlyWorkingContractCommand extends WorkingContractCommand {
+    private boolean paidBreak;
     private PayType payType;
     private boolean isEndOfMonthPay;
     private Integer payDayOfMonth;

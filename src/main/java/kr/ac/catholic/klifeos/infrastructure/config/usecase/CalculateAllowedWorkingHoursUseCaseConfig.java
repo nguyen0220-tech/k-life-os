@@ -2,7 +2,7 @@ package kr.ac.catholic.klifeos.infrastructure.config.usecase;
 
 import kr.ac.catholic.klifeos.core.usecase.working.CalculateAllowedWorkingHoursUseCaseImpl;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.strategy.*;
+import kr.ac.catholic.klifeos.core.usecase.working.strategy.workinghours.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

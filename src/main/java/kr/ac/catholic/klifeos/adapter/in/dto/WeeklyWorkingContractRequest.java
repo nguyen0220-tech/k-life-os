@@ -15,6 +15,9 @@ public class WeeklyWorkingContractRequest extends WorkingContractRequest {
     private DayOfWeek payDayOfWeek;
 
     @NotNull(message = "필수 항목")
+    private boolean paidBreak;
+
+    @NotNull(message = "필수 항목")
     private boolean eligibleForWeeklyHolidayAllowance;
 
     @NotNull(message = "필수 항목")

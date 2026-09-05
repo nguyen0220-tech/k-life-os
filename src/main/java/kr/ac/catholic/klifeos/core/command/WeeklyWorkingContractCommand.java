@@ -9,6 +9,7 @@ import java.time.DayOfWeek;
 @Getter
 @Setter
 public class WeeklyWorkingContractCommand extends WorkingContractCommand {
+    private boolean paidBreak;
     private DayOfWeek payDayOfWeek;
     private boolean eligibleForWeeklyHolidayAllowance;
     private BigDecimal weekendRate;

@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.in.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
 import kr.ac.catholic.klifeos.core.domain.constant.PayType;
@@ -12,8 +13,12 @@ import java.math.BigDecimal;
 @Setter
 public class MonthlyWorkingContractRequest extends WorkingContractRequest {
     @NotNull(message = "필수 항목")
+    private boolean paidBreak;
+
+    @NotNull(message = "필수 항목")
     private PayType payType;
 
+    @JsonProperty("isEndOfMonthPay")
     @NotNull(message = "필수 항목")
     private boolean isEndOfMonthPay;
 

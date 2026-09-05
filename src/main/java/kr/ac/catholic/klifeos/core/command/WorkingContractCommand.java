@@ -13,7 +13,6 @@ public abstract class WorkingContractCommand {
     private String note;
     private BigDecimal baseWage;
     private PayCycle payCycle;
-    private boolean paidBreak;
 
     private boolean nationalPension;
     private boolean healthInsurance;

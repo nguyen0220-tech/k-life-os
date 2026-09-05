@@ -69,4 +69,35 @@ public class WorkingResolver {
         return new WorkRecordListDTO(recordDTOS, totalSalary);
 
     }
+
+//    private BigDecimal calcularyThisDay(WorkingContractDTO contract, WorkRecordDTO workRecord) {
+//        BigDecimal totalSalary = null;
+//
+//        switch (contract.getPayCycle()) {
+//            case DAILY -> totalSalary = contract.getBaseWage();
+//            case WEEKLY -> totalSalary = contract.getBaseWage();
+//        }
+//
+//        return totalSalary;
+//    }
+//
+//    private BigDecimal getWageByHours(
+//            WorkingContractDTO contract,
+//            long workMinutes, int breakMinutes) {
+//
+//        //tạm thời bỏ qua chưa áp dụng cuối tuần
+//        boolean isHoliday = false;
+//
+//        if (contract.isPaidBreak()) {
+//            if (contract.getTarget() instanceof WeeklyWorkingDTO weeklyWorking) {
+//                //tinh theo kieu nghi
+//            }
+//            return null;
+//        } else {
+//            return null;
+//        }
+//    }
+//
+//    private long calculateWorrkTime()
+
 }

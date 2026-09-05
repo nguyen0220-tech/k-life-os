@@ -36,9 +36,6 @@ public abstract class WorkingContractRequest {
     private PayCycle payCycle;
 
     @NotNull(message = "필수 항목")
-    private boolean paidBreak;
-
-    @NotNull(message = "필수 항목")
     private boolean nationalPension;
 
     @NotNull(message = "필수 항목")
@@ -52,7 +49,7 @@ public abstract class WorkingContractRequest {
 
     @NotNull(message = "필수 항목")
     private boolean hasIncomeTax;
-    
+
     @NotNull(message = "필수 항목")
     private boolean hasLocalIncomeTax;
 

@@ -19,4 +19,8 @@ public class WorkRecordDTO {
     private Integer breakTimeMinutes;
     private Integer overtimeMinutes;
     private String note;
+
+    private long totalMinutes;
+    private long normalMinutes;
+    private long nightMinutes;
 }
