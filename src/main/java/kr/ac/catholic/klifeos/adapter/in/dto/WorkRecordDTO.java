@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -26,4 +27,6 @@ public class WorkRecordDTO {
     private long nightMinutes;
     private long breakNormalMinutes;
     private long breakNightMinutes;
+
+    private BigDecimal wage;
 }

@@ -84,4 +84,6 @@ type WorkRecord{
     breakNormalMinutes:Int!
     breakNightMinutes:Int!
 
+    wage:BigDecimal!
+
 }
