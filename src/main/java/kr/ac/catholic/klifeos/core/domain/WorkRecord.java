@@ -1,10 +1,14 @@
 package kr.ac.catholic.klifeos.core.domain;
 
+import kr.ac.catholic.klifeos.core.command.CalculateDailyWageCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -24,6 +28,9 @@ public class WorkRecord {
     private static final int NIGHT_SHIFT_2_START = 22 * MINUTES_PER_HOUR;
     private static final int NIGHT_SHIFT_2_END = 30 * MINUTES_PER_HOUR;
 
+    private static final BigDecimal BASE_RATE_PERCENTAGE = new BigDecimal("100");
+    private static final BigDecimal WAGE_CALCULATION_DIVISOR = BASE_RATE_PERCENTAGE.multiply(BigDecimal.valueOf(60));
+
     private Long id;
     private WorkingContract contract;
 
@@ -42,6 +49,7 @@ public class WorkRecord {
     private long nightMinutes;
     private long breakNormalMinutes;
     private long breakNightMinutes;
+    private BigDecimal wage;
 
     public void createNewRecord(LocalTime startTime, LocalTime endTime, LocalDate workingDay,
                                 LocalTime breakStartTime, LocalTime breakEndTime,
@@ -144,5 +152,77 @@ public class WorkRecord {
         long overlapStart = Math.max(start1, start2);
         long overlapEnd = Math.min(end1, end2);
         return Math.max(0, overlapEnd - overlapStart);
+    }
+
+    public void setDailyWage(CalculateDailyWageCommand command, boolean isHoliday) {
+        this.wage = switch (command.payType()) {
+            case DAILY -> command.baseWage();
+            case HOURLY -> calculateGrossWageByWorkHours(
+                    command.isPaidBreak(), isHoliday, command.baseWage(),
+                    command.weekendRate(), command.holidayRate(), command.nightShiftRate(), command.overtimeRate()
+            );
+            case MONTHLY -> BigDecimal.ZERO;
+        };
+    }
+
+    private BigDecimal calculateGrossWageByWorkHours(
+            boolean isPaidBreak,
+            boolean isHoliday,
+            BigDecimal hourlyWage,
+            BigDecimal weekendRate,
+            BigDecimal holidayRate,
+            BigDecimal nightShiftRate,
+            BigDecimal overtimeRate) {
+
+
+        boolean isWeekend = isWeekend();
+
+        long normalMinutes = this.normalMinutes;
+        long nightMinutes = this.nightMinutes;
+        long overtimeMinutes = this.overtimeMinutes != null ? this.overtimeMinutes : 0L;
+
+        // 1. Xử lý thời gian nghỉ có lương
+        if (isPaidBreak) {
+            normalMinutes += this.breakNormalMinutes;
+            nightMinutes += this.breakNightMinutes;
+        }
+
+        // 2. Xác định hệ số áp dụng cho từng khoảng thời gian
+        BigDecimal baseDayRate = determineBaseDayRate(isWeekend, isHoliday, weekendRate, holidayRate);
+        BigDecimal nightRate = baseDayRate.add(nightShiftRate).subtract(BASE_RATE_PERCENTAGE);
+        BigDecimal otRate = baseDayRate.add(overtimeRate).subtract(BASE_RATE_PERCENTAGE);
+
+        // 3. Tính toán tiền lương thô cho từng phần
+        BigDecimal normalWage = calculateSegmentWage(hourlyWage, baseDayRate, normalMinutes);
+        BigDecimal nightWage = calculateSegmentWage(hourlyWage, nightRate, nightMinutes);
+        BigDecimal overtimeWage = calculateSegmentWage(hourlyWage, otRate, overtimeMinutes);
+
+        // 4. Tổng hợp và làm tròn kết quả
+        BigDecimal totalRawWage = normalWage.add(nightWage).add(overtimeWage);
+        return totalRawWage.divide(WAGE_CALCULATION_DIVISOR, 0, RoundingMode.HALF_UP);
+    }
+
+    private boolean isWeekend() {
+        DayOfWeek day = this.workingDay.getDayOfWeek();
+        return day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY;
+    }
+
+    private BigDecimal determineBaseDayRate(boolean isWeekend, boolean isHoliday,
+                                            BigDecimal weekendRate, BigDecimal holidayRate) {
+        if (isHoliday && isWeekend) {
+            return holidayRate.max(weekendRate);
+        } else if (isHoliday) {
+            return holidayRate;
+        } else if (isWeekend) {
+            return weekendRate;
+        }
+        return BASE_RATE_PERCENTAGE;
+    }
+
+    private BigDecimal calculateSegmentWage(BigDecimal hourlyWage, BigDecimal rate, long minutes) {
+        if (minutes <= 0) {
+            return BigDecimal.ZERO;
+        }
+        return hourlyWage.multiply(rate).multiply(BigDecimal.valueOf(minutes));
     }
 }

@@ -6,6 +6,7 @@ import kr.ac.catholic.klifeos.core.domain.Holiday;
 import kr.ac.catholic.klifeos.core.usecase.manager.port.out.HolidayPort;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
@@ -16,6 +17,7 @@ import java.time.LocalDate;
 import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Set;
 
 @Slf4j
 @Component
@@ -78,6 +80,12 @@ public class HolidayOpenApiAdapter implements HolidayPort {
                 .toList();
 
         holidayRepository.saveAll(entities);
+    }
+
+    //    @Cacheable(value = "holidays", key = "#firstYear.toString() + '_' + #lastYear.toString()")
+    @Override
+    public Set<LocalDate> getHolidaysFromDB(LocalDate firstYear, LocalDate lastYear) {
+        return holidayRepository.findAllDates(firstYear, lastYear);
     }
 
     private Holiday toDomain(HolidayOpenApiResponse.HolidayItem item) {

@@ -47,7 +47,6 @@ public class WorkingDomainMapper {
     }
 
     public static WorkRecordResult toWorkRecordResult(WorkRecord workRecord) {
-        workRecord.setWorkTimeDetails();
         return new WorkRecordResult(
                 workRecord.getStartTime(),
                 workRecord.getEndTime(),
@@ -60,7 +59,8 @@ public class WorkingDomainMapper {
                 workRecord.getNormalMinutes(),
                 workRecord.getNightMinutes(),
                 workRecord.getBreakNormalMinutes(),
-                workRecord.getBreakNightMinutes()
+                workRecord.getBreakNightMinutes(),
+                workRecord.getWage()
         );
     }
 }

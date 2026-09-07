@@ -5,6 +5,7 @@ import kr.ac.catholic.klifeos.core.domain.Holiday;
 import java.time.LocalDate;
 import java.time.Year;
 import java.util.List;
+import java.util.Set;
 
 public interface HolidayPort {
     List<Holiday> getHolidays(Year year);
@@ -12,4 +13,6 @@ public interface HolidayPort {
     void removeOldData(LocalDate firstYear, LocalDate lastYear);
 
     void saveAll(List<Holiday> newData);
+
+    Set<LocalDate> getHolidaysFromDB(LocalDate firstYear, LocalDate lastYear);
 }

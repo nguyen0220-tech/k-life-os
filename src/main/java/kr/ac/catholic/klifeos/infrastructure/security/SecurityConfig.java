@@ -88,7 +88,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(
                         auth -> auth
                                 .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
-                                .requestMatchers("/auth/**", "/open-api/holiday").permitAll()
+                                .requestMatchers("/auth/**").permitAll()
                                 .requestMatchers("/graphiql", "/graphiql/**").permitAll()
                                 .requestMatchers("/graphql").permitAll()
                                 .anyRequest()

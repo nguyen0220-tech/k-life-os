@@ -49,6 +49,7 @@ public class WorkingWebMapper {
         workRecordDTO.setNightMinutes(result.getNightMinutes());
         workRecordDTO.setBreakNormalMinutes(result.getBreakNormalMinutes());
         workRecordDTO.setBreakNightMinutes(result.getBreakNightMinutes());
+        workRecordDTO.setWage(result.getWage());
 
         return workRecordDTO;
     }

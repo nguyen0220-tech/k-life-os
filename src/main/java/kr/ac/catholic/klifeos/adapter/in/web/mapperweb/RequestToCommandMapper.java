@@ -3,6 +3,9 @@ package kr.ac.catholic.klifeos.adapter.in.web.mapperweb;
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.command.*;
+import kr.ac.catholic.klifeos.core.domain.constant.PayType;
+
+import java.math.BigDecimal;
 
 public class RequestToCommandMapper {
     public static RegistryCommand toRegistryCommand(RegistryRequest request) {
@@ -103,5 +106,41 @@ public class RequestToCommandMapper {
                 request.getOvertimeMinutes(),
                 request.getNote()
         );
+    }
+
+
+    public static CalculateDailyWageCommand convertToCalculateDailyWageCommand(
+            WorkingTargetDTO target,
+            boolean isPaidBreak,
+            BigDecimal baseWage) {
+        if (target instanceof DailyWorkingDTO) {
+            return new CalculateDailyWageCommand(
+                    PayType.DAILY,
+                    baseWage,
+                    isPaidBreak,
+                    null, null, null, null
+            );
+        } else if (target instanceof WeeklyWorkingDTO weekly) {
+            return new CalculateDailyWageCommand(
+                    weekly.getPayType(),
+                    baseWage,
+                    isPaidBreak,
+                    weekly.getWeekendRate(),
+                    weekly.getHolidayRate(),
+                    weekly.getNightShiftRate(),
+                    weekly.getOvertimeRate()
+            );
+        } else {
+            MonthlyWorkingDTO monthly = (MonthlyWorkingDTO) target;
+            return new CalculateDailyWageCommand(
+                    monthly.getPayType(),
+                    baseWage,
+                    isPaidBreak,
+                    monthly.getWeekendRate(),
+                    monthly.getHolidayRate(),
+                    monthly.getNightShiftRate(),
+                    monthly.getOvertimeRate()
+            );
+        }
     }
 }
