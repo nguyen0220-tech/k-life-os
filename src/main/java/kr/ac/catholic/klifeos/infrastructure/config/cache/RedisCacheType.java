@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.infrastructure.config.redis;
+package kr.ac.catholic.klifeos.infrastructure.config.cache;
 
 import lombok.Getter;
 

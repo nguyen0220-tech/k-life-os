@@ -5,6 +5,7 @@ import kr.ac.catholic.klifeos.core.domain.Holiday;
 import kr.ac.catholic.klifeos.core.usecase.manager.port.in.GetYearlyHolidayUseCase;
 import kr.ac.catholic.klifeos.core.usecase.manager.port.in.UpdateYearlyHolidayToDatabaseUseCase;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Year;
@@ -17,6 +18,7 @@ public class HolidayOpenApiController {
     private final GetYearlyHolidayUseCase getYearlyHolidayUseCase;
     private final UpdateYearlyHolidayToDatabaseUseCase updateYearlyHolidayToDatabaseUseCase;
 
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     @GetMapping
     public ApiResponse<List<Holiday>> getHolidayItems(@RequestParam Year year) {
         List<Holiday> holidays = getYearlyHolidayUseCase.execute(year);
@@ -24,6 +26,7 @@ public class HolidayOpenApiController {
         return ApiResponse.success("데이터", holidays);
     }
 
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     @PostMapping
     public ApiResponse<String> updateYearlyHolidays(@RequestParam Year year) {
         String response = updateYearlyHolidayToDatabaseUseCase.execute(year);
