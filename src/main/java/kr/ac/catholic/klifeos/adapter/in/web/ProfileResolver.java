@@ -26,7 +26,7 @@ public class ProfileResolver {
     private final CalculateAllowedWorkingHoursUseCase calculateAllowedWorkingHoursUseCase;
 
     @QueryMapping
-    @Cacheable(value = "userProfile", key = "#myId")
+    @Cacheable(value = "userProfile", key = "#myId", cacheManager = "redisCacheManager")
     public UserDashboard profile(@AuthenticationPrincipal Long myId) {
         ProfileResult myProfile = myProfileUseCase.execute(myId);
 

@@ -45,7 +45,7 @@ public class ProfileController {
         return ApiResponse.success("성공", newAvatarUrl);
     }
 
-    @CacheEvict(value = "userProfile", allEntries = true)
+    @CacheEvict(value = "userProfile", allEntries = true, cacheManager = "redisCacheManager")
     @PatchMapping("info")
     public ApiResponse<String> updateInfo(
             @AuthenticationPrincipal Long userId,
@@ -60,7 +60,7 @@ public class ProfileController {
     }
 
     @RateLimit(limit = 2)
-    @CacheEvict(value = "userProfile", allEntries = true)
+    @CacheEvict(value = "userProfile", allEntries = true, cacheManager = "redisCacheManager")
     @PatchMapping("visa")
     public ApiResponse<String> updateVisa(
             @AuthenticationPrincipal Long userId,
@@ -74,7 +74,7 @@ public class ProfileController {
         return ApiResponse.success(result);
     }
 
-    @CacheEvict(value = "userProfile", allEntries = true)
+    @CacheEvict(value = "userProfile", allEntries = true, cacheManager = "redisCacheManager")
     @PatchMapping("study")
     public ApiResponse<String> updateStudy(
             @AuthenticationPrincipal Long userId,

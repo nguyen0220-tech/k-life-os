@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.infrastructure.config.redis;
+package kr.ac.catholic.klifeos.infrastructure.config.cache;
 
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
