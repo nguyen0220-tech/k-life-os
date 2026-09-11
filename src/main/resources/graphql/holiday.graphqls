@@ -1,0 +1,8 @@
+extend type Query {
+    holidays(yearMonth:String!):[Holiday]
+}
+
+type Holiday{
+    dateName:String!
+    date:String!
+}

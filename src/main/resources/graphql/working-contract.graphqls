@@ -67,7 +67,8 @@ type MonthlyWorking{
 type WorkRecordList{
     data:[WorkRecord]
 
-    totalSalary:BigDecimal #mapping sau
+    totalSalary:BigDecimal!
+    totalWorkTimeMinutes:Int!
 }
 type WorkRecord{
     startTime:LocalTime!

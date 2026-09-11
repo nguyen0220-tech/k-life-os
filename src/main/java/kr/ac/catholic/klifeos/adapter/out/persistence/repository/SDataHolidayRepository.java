@@ -1,6 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.repository;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.HolidayJpaEntity;
+import kr.ac.catholic.klifeos.core.domain.Holiday;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -19,9 +20,9 @@ public interface SDataHolidayRepository extends JpaRepository<HolidayJpaEntity, 
     void customDelete(LocalDate firstYear, LocalDate lastYear);
 
     @Query("""
-            SELECT DISTINCT h.date
+            SELECT DISTINCT h
             FROM HolidayJpaEntity h
-            WHERE h.date BETWEEN :startDate AND :endDate
+            WHERE h.date BETWEEN :firstMonth AND :lastMonth
             """)
-    Set<LocalDate> findAllDates(LocalDate startDate, LocalDate endDate);
+    Set<HolidayJpaEntity> findAllDates(LocalDate firstMonth, LocalDate lastMonth);
 }

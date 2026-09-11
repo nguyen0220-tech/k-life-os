@@ -49,6 +49,8 @@ public class WorkRecord {
     private long nightMinutes;
     private long breakNormalMinutes;
     private long breakNightMinutes;
+    private long overtimeNormalMinutes;
+    private long overtimeNightMinutes;
     private BigDecimal wage;
 
     public void createNewRecord(LocalTime startTime, LocalTime endTime, LocalDate workingDay,
@@ -131,6 +133,20 @@ public class WorkRecord {
         // Giờ làm thường thực tế = (Tổng thời gian - Tổng nghỉ) - Giờ làm đêm thực tế
         long actualWorkMinutes = Math.max(0, shiftTotal - breakTotal);
         this.normalMinutes = actualWorkMinutes - this.nightMinutes;
+
+        long otMinutes = this.overtimeMinutes != null ? this.overtimeMinutes : 0L;
+        if (otMinutes > 0) {
+            // OT bắt đầu ngay sau khi endTime
+            long otEndMin = endMin + otMinutes;
+
+            // Tính xem trong khoảng OT có bao nhiêu phút rơi vào giờ đêm
+            this.overtimeNightMinutes = getOverlap(endMin, otEndMin, NIGHT_SHIFT_1_START, NIGHT_SHIFT_1_END)
+                    + getOverlap(endMin, otEndMin, NIGHT_SHIFT_2_START, NIGHT_SHIFT_2_END);
+            this.overtimeNormalMinutes = otMinutes - this.overtimeNightMinutes;
+        } else {
+            this.overtimeNightMinutes = 0;
+            this.overtimeNormalMinutes = 0;
+        }
     }
 
     // Chuyển LocalTime thành phút tuyệt đối trong ngày
@@ -174,32 +190,56 @@ public class WorkRecord {
             BigDecimal nightShiftRate,
             BigDecimal overtimeRate) {
 
-
+        System.out.println("\n========== [WAGE DEBUG START] ==========");
         boolean isWeekend = isWeekend();
+        System.out.printf("[WAGE DEBUG] Context - isWeekend: %b | isHoliday: %b | isPaidBreak: %b%n", isWeekend, isHoliday, isPaidBreak);
+        System.out.printf("[WAGE DEBUG] Input Rates - Hourly: %s | Weekend: %s | Holiday: %s | Night: %s | OT: %s%n",
+                hourlyWage, weekendRate, holidayRate, nightShiftRate, overtimeRate);
 
         long normalMinutes = this.normalMinutes;
         long nightMinutes = this.nightMinutes;
-        long overtimeMinutes = this.overtimeMinutes != null ? this.overtimeMinutes : 0L;
 
-        // 1. Xử lý thời gian nghỉ có lương
+        System.out.printf("[WAGE DEBUG] Base Minutes - Normal: %d | Night: %d | OT Normal: %d | OT Night: %d%n",
+                normalMinutes, nightMinutes, this.overtimeNormalMinutes, this.overtimeNightMinutes);
+
         if (isPaidBreak) {
             normalMinutes += this.breakNormalMinutes;
             nightMinutes += this.breakNightMinutes;
+            System.out.printf("[WAGE DEBUG] After Paid Break Adjust - Normal: %d (+%d) | Night: %d (+%d)%n",
+                    normalMinutes, this.breakNormalMinutes, nightMinutes, this.breakNightMinutes);
         }
 
-        // 2. Xác định hệ số áp dụng cho từng khoảng thời gian
+        // 1. Hệ số cơ sở của ngày hôm đó (100% hoặc weekend/holiday rate)
         BigDecimal baseDayRate = determineBaseDayRate(isWeekend, isHoliday, weekendRate, holidayRate);
-        BigDecimal nightRate = baseDayRate.add(nightShiftRate).subtract(BASE_RATE_PERCENTAGE);
-        BigDecimal otRate = baseDayRate.add(overtimeRate).subtract(BASE_RATE_PERCENTAGE);
 
-        // 3. Tính toán tiền lương thô cho từng phần
+        // 2. Các hệ số phụ cấp
+        BigDecimal nightRate = baseDayRate.add(nightShiftRate).subtract(BASE_RATE_PERCENTAGE);
+        BigDecimal otNormalRate = baseDayRate.add(overtimeRate).subtract(BASE_RATE_PERCENTAGE);
+
+        // Hệ số cho OT rơi vào ban đêm = Base + Phụ cấp OT + Phụ cấp Night
+        BigDecimal otNightRate = otNormalRate.add(nightShiftRate).subtract(BASE_RATE_PERCENTAGE);
+
+        System.out.printf("[WAGE DEBUG] Computed Rates (%%) - Base: %s | Night: %s | OT Normal: %s | OT Night: %s%n",
+                baseDayRate, nightRate, otNormalRate, otNightRate);
+
+        // 3. Tính tiền từng phần
         BigDecimal normalWage = calculateSegmentWage(hourlyWage, baseDayRate, normalMinutes);
         BigDecimal nightWage = calculateSegmentWage(hourlyWage, nightRate, nightMinutes);
-        BigDecimal overtimeWage = calculateSegmentWage(hourlyWage, otRate, overtimeMinutes);
+        BigDecimal otNormalWage = calculateSegmentWage(hourlyWage, otNormalRate, this.overtimeNormalMinutes);
+        BigDecimal otNightWage = calculateSegmentWage(hourlyWage, otNightRate, this.overtimeNightMinutes);
 
-        // 4. Tổng hợp và làm tròn kết quả
-        BigDecimal totalRawWage = normalWage.add(nightWage).add(overtimeWage);
-        return totalRawWage.divide(WAGE_CALCULATION_DIVISOR, 0, RoundingMode.HALF_UP);
+        System.out.printf("[WAGE DEBUG] Segment Raw Wages - Normal: %s | Night: %s | OT Normal: %s | OT Night: %s%n",
+                normalWage, nightWage, otNormalWage, otNightWage);
+
+        // 4. Tổng hợp
+        BigDecimal totalRawWage = normalWage.add(nightWage).add(otNormalWage).add(otNightWage);
+        BigDecimal finalRoundedWage = totalRawWage.divide(WAGE_CALCULATION_DIVISOR, 0, RoundingMode.HALF_UP);
+
+        System.out.printf("[WAGE DEBUG] Total Raw Wage (Before Divisor): %s%n", totalRawWage);
+        System.out.printf("[WAGE DEBUG] Final Rounded Wage: %s%n", finalRoundedWage);
+        System.out.println("========== [WAGE DEBUG END] ==========\n");
+
+        return finalRoundedWage;
     }
 
     private boolean isWeekend() {

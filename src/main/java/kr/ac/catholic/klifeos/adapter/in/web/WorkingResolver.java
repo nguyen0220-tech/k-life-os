@@ -4,7 +4,7 @@ import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.RequestToCommandMapper;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.WorkingWebMapper;
 import kr.ac.catholic.klifeos.core.command.CalculateDailyWageCommand;
-import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
+import kr.ac.catholic.klifeos.core.result.MonthlyWorkRecordSummaryResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
 import kr.ac.catholic.klifeos.core.result.WorkingOverviewResult;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetWorkRecordsByContractIdUseCase;
@@ -17,7 +17,6 @@ import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.math.BigDecimal;
 import java.time.YearMonth;
 import java.util.List;
 
@@ -64,16 +63,15 @@ public class WorkingResolver {
         CalculateDailyWageCommand command = RequestToCommandMapper.convertToCalculateDailyWageCommand(
                 target, workingContract.isPaidBreak(), workingContract.getBaseWage()
         );
-        List<WorkRecordResult> results = getWorkRecordsByContractIdUseCase
+        MonthlyWorkRecordSummaryResult results = getWorkRecordsByContractIdUseCase
                 .execute(workingContractId, yearMonth, command);
 
-        List<WorkRecordDTO> recordDTOS = results.stream()
+        List<WorkRecordDTO> recordDTOS = results.getRecords().stream()
                 .map(WorkingWebMapper::toWorkRecordDTO)
                 .toList();
 
-        BigDecimal totalSalary = BigDecimal.ZERO;
-        return new WorkRecordListDTO(recordDTOS, totalSalary);
+
+        return new WorkRecordListDTO(recordDTOS, results.getTotalSalary(), results.getTotalWorkTimeMinutes());
 
     }
-
 }

@@ -18,6 +18,7 @@ import java.time.Year;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -82,10 +83,12 @@ public class HolidayOpenApiAdapter implements HolidayPort {
         holidayRepository.saveAll(entities);
     }
 
-    @Cacheable(value = "holidays", key = "#firstYear.toString() + '_' + #lastYear.toString()")
+    @Cacheable(value = "holidays", key = "#firstMonth.toString() + '_' + #lastMonth.toString()")
     @Override
-    public Set<LocalDate> getHolidaysFromDB(LocalDate firstYear, LocalDate lastYear) {
-        return holidayRepository.findAllDates(firstYear, lastYear);
+    public Set<Holiday> getHolidaysFromDB(LocalDate firstMonth, LocalDate lastMonth) {
+        return holidayRepository.findAllDates(firstMonth, lastMonth)
+                .stream().map(this::toDomain)
+                .collect(Collectors.toSet());
     }
 
     private Holiday toDomain(HolidayOpenApiResponse.HolidayItem item) {
@@ -94,6 +97,16 @@ public class HolidayOpenApiAdapter implements HolidayPort {
                 item.getIsHoliday().equals("Y"),
                 convertToLocalDate(item.getLocdate()),
                 item.getSeq());
+    }
+
+    private Holiday toDomain(HolidayJpaEntity entity) {
+        Holiday domain = new Holiday();
+        domain.setId(entity.getId());
+        domain.setDateName(entity.getDateName());
+        domain.setDate(entity.getDate());
+        domain.setSeq(entity.getSeq());
+        domain.setHoliday(entity.isHoliday());
+        return domain;
     }
 
     private LocalDate convertToLocalDate(int locDate) {

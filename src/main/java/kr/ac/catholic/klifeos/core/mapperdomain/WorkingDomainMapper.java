@@ -58,6 +58,7 @@ public class WorkingDomainMapper {
                 workRecord.getTotalMinutes(),
                 workRecord.getNormalMinutes(),
                 workRecord.getNightMinutes(),
+//                workRecord.getShiftOvertimeMinutes(),
                 workRecord.getBreakNormalMinutes(),
                 workRecord.getBreakNightMinutes(),
                 workRecord.getWage()

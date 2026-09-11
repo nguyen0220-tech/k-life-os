@@ -6,7 +6,7 @@ import lombok.Getter;
 public enum CaffeineCacheType {
 
     // Tên cache, TTL (min), Max size (số lượng bản ghi tối đa)
-    HOLIDAYS("hot_products", 60, 1000);
+    HOLIDAYS("holidays", 60, 1000);
 
     private final String cacheName;
     private final long expireAfterMinutes;
