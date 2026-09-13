@@ -66,8 +66,8 @@ type MonthlyWorking{
 
 type WorkRecordList{
     data:[WorkRecord]
-
-    totalSalary:BigDecimal!
+    grossSalary:BigDecimal!
+    netSalary:BigDecimal!
     totalWorkTimeMinutes:Int!
 }
 type WorkRecord{

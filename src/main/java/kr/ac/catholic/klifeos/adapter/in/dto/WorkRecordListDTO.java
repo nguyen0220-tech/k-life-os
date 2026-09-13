@@ -12,6 +12,7 @@ import java.util.List;
 @Setter
 public class WorkRecordListDTO {
     private List<WorkRecordDTO> data;
-    private BigDecimal totalSalary;
+    private BigDecimal grossSalary;
+    private BigDecimal netSalary;
     private long totalWorkTimeMinutes;
 }

@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.core.domain;
 
-import kr.ac.catholic.klifeos.core.command.CalculateDailyWageCommand;
+import kr.ac.catholic.klifeos.core.command.CalculateWageCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -170,7 +170,7 @@ public class WorkRecord {
         return Math.max(0, overlapEnd - overlapStart);
     }
 
-    public void setDailyWage(CalculateDailyWageCommand command, boolean isHoliday) {
+    public void setDailyWage(CalculateWageCommand command, boolean isHoliday) {
         this.wage = switch (command.payType()) {
             case DAILY -> command.baseWage();
             case HOURLY -> calculateGrossWageByWorkHours(

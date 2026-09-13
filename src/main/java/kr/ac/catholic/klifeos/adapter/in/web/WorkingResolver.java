@@ -3,7 +3,7 @@ package kr.ac.catholic.klifeos.adapter.in.web;
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.RequestToCommandMapper;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.WorkingWebMapper;
-import kr.ac.catholic.klifeos.core.command.CalculateDailyWageCommand;
+import kr.ac.catholic.klifeos.core.command.CalculateWageCommand;
 import kr.ac.catholic.klifeos.core.result.MonthlyWorkRecordSummaryResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
 import kr.ac.catholic.klifeos.core.result.WorkingOverviewResult;
@@ -59,10 +59,9 @@ public class WorkingResolver {
             @Argument YearMonth yearMonth) {
         Long workingContractId = workingContract.getId();
 
-        WorkingTargetDTO target = workingContract.getTarget();
-        CalculateDailyWageCommand command = RequestToCommandMapper.convertToCalculateDailyWageCommand(
-                target, workingContract.isPaidBreak(), workingContract.getBaseWage()
-        );
+        CalculateWageCommand command = RequestToCommandMapper.convertToCalculateDailyWageCommand(
+                workingContract);
+
         MonthlyWorkRecordSummaryResult results = getWorkRecordsByContractIdUseCase
                 .execute(workingContractId, yearMonth, command);
 
@@ -71,7 +70,8 @@ public class WorkingResolver {
                 .toList();
 
 
-        return new WorkRecordListDTO(recordDTOS, results.getTotalSalary(), results.getTotalWorkTimeMinutes());
+        return new WorkRecordListDTO(
+                recordDTOS, results.getGrossSalary(), results.getNetSalary(), results.getTotalWorkTimeMinutes());
 
     }
 }

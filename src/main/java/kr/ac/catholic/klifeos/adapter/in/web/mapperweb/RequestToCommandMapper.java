@@ -109,37 +109,46 @@ public class RequestToCommandMapper {
     }
 
 
-    public static CalculateDailyWageCommand convertToCalculateDailyWageCommand(
-            WorkingTargetDTO target,
-            boolean isPaidBreak,
-            BigDecimal baseWage) {
+    public static CalculateWageCommand convertToCalculateDailyWageCommand(WorkingContractDTO workingContract) {
+        TaxSummary taxSummary = new TaxSummary(
+                workingContract.isNationalPension(), workingContract.isHealthInsurance(),
+                workingContract.isEmploymentInsurance(), workingContract.isHasIncomeTax(),
+                workingContract.isHasLocalIncomeTax(), workingContract.getManualEntry());
+
+        WorkingTargetDTO target = workingContract.getTarget();
+        BigDecimal baseWage = workingContract.getBaseWage();
+        boolean isPaidBreak = workingContract.isPaidBreak();
+
         if (target instanceof DailyWorkingDTO) {
-            return new CalculateDailyWageCommand(
+            return new CalculateWageCommand(
                     PayType.DAILY,
                     baseWage,
                     isPaidBreak,
-                    null, null, null, null
+                    null, null, null, null,
+                    taxSummary
             );
         } else if (target instanceof WeeklyWorkingDTO weekly) {
-            return new CalculateDailyWageCommand(
+            return new CalculateWageCommand(
                     weekly.getPayType(),
                     baseWage,
                     isPaidBreak,
                     weekly.getWeekendRate(),
                     weekly.getHolidayRate(),
                     weekly.getNightShiftRate(),
-                    weekly.getOvertimeRate()
+                    weekly.getOvertimeRate(),
+                    taxSummary
             );
         } else {
             MonthlyWorkingDTO monthly = (MonthlyWorkingDTO) target;
-            return new CalculateDailyWageCommand(
+            return new CalculateWageCommand(
                     monthly.getPayType(),
                     baseWage,
                     isPaidBreak,
                     monthly.getWeekendRate(),
                     monthly.getHolidayRate(),
                     monthly.getNightShiftRate(),
-                    monthly.getOvertimeRate()
+                    monthly.getOvertimeRate(),
+                    taxSummary
             );
         }
     }
