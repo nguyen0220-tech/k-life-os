@@ -11,4 +11,6 @@ public interface WorkingContractPort {
     List<WorkingContract> getAllByUserId(Long userId);
 
     void save(WorkingContract workingContract);
+
+    void delete(WorkingContract workingContract);
 }

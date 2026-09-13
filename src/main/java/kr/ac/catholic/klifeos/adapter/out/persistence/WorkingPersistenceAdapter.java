@@ -42,6 +42,11 @@ public class WorkingPersistenceAdapter
     }
 
     @Override
+    public void delete(WorkingContract workingContract) {
+        workingContractRepository.delete(WorkingJpaMapper.toEntity(workingContract));
+    }
+
+    @Override
     public boolean existingTodayRecord(Long contractId, LocalDate workingDay) {
         return workRecordRepository.existsByContractIdAndWorkingDay(contractId, workingDay);
     }

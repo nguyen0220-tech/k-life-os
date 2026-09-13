@@ -1,0 +1,29 @@
+package kr.ac.catholic.klifeos.core.usecase.working;
+
+import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.domain.WorkingContract;
+import kr.ac.catholic.klifeos.core.exception.AccessDeniedException;
+import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
+import kr.ac.catholic.klifeos.core.usecase.working.port.in.DeleteWorkingContractUseCase;
+import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkingContractPort;
+import lombok.RequiredArgsConstructor;
+
+@UseCase
+@RequiredArgsConstructor
+public class DeleteWorkingContractUseCaseImpl implements DeleteWorkingContractUseCase {
+    private final WorkingContractPort workingContractPort;
+
+    @Override
+    public String execute(Long userId, Long contractId) {
+        WorkingContract contract = workingContractPort.getById(contractId)
+                .orElseThrow(() -> new ResourceNotFoundException("Contract not found"));
+
+        if (!userId.equals(contract.getUser().getId())) {
+            throw new AccessDeniedException("해당자가 아닙니다");
+        }
+
+        workingContractPort.delete(contract);
+
+        return "근무지 삭제되었습니다";
+    }
+}

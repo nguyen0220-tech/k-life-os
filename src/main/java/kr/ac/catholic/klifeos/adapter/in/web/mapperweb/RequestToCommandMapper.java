@@ -152,4 +152,11 @@ public class RequestToCommandMapper {
             );
         }
     }
+
+    public static UpdateWorkingContractCommand toUpdateWorkingContractCommand(UpdateWorkingContractRequest request) {
+        return new UpdateWorkingContractCommand(
+                request.getWorkingPlace(),
+                request.getNote()
+        );
+    }
 }
