@@ -13,6 +13,5 @@ import java.util.List;
 public class WorkRecordListDTO {
     private List<WorkRecordDTO> data;
     private BigDecimal grossSalary;
-    private BigDecimal netSalary;
     private long totalWorkTimeMinutes;
 }

@@ -15,6 +15,5 @@ import java.util.List;
 public class MonthlyWorkRecordSummaryResult {
     private List<WorkRecordResult> records;
     private BigDecimal grossSalary;
-    private BigDecimal netSalary;
     private long totalWorkTimeMinutes;
 }

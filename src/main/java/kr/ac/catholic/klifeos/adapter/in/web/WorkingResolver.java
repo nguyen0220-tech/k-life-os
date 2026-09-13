@@ -28,10 +28,12 @@ public class WorkingResolver {
     private final GetWorkRecordsByContractIdUseCase getWorkRecordsByContractIdUseCase;
 
     @QueryMapping
-    public WorkingOverview workingContracts(@AuthenticationPrincipal Long userId) {
-        WorkingOverviewResult result = getWorkingOverviewByUserIdUseCase.execute(userId);
-        List<WorkingContractDTO> workingContractDTOS = result.getWorkingContractResults().stream()
-                .map(WorkingWebMapper::workingContractDTO)
+    public WorkingOverview workingContracts(
+            @AuthenticationPrincipal Long userId,
+            @Argument YearMonth yearMonth) {
+        WorkingOverviewResult result = getWorkingOverviewByUserIdUseCase.execute(userId, yearMonth);
+        List<WorkingContractOverviewDTO> workingContractDTOS = result.getWorkingContractResults().stream()
+                .map(WorkingWebMapper::workingContractOverviewDTO)
                 .toList();
 
         return new WorkingOverview(
@@ -71,7 +73,7 @@ public class WorkingResolver {
 
 
         return new WorkRecordListDTO(
-                recordDTOS, results.getGrossSalary(), results.getNetSalary(), results.getTotalWorkTimeMinutes());
+                recordDTOS, results.getGrossSalary(), results.getTotalWorkTimeMinutes());
 
     }
 }

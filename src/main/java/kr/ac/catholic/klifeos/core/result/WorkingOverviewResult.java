@@ -13,7 +13,7 @@ import java.util.List;
 @Getter
 @Setter
 public class WorkingOverviewResult {
-    private List<WorkingContractResult> workingContractResults;
+    private List<WorkingContractOverviewResult> workingContractResults;
     private int totalJobs;
     private YearMonth thisMonth;
 }

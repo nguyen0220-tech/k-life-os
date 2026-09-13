@@ -22,4 +22,14 @@ public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEn
             @Param("contractId") Long contractId,
             @Param("firstDay") LocalDate firstDay,
             @Param("lastDay") LocalDate lastDay);
+
+    @Query("""
+            SELECT wr
+            FROM WorkRecordJpaEntity wr
+            WHERE wr.contract.id IN :contractIds AND  wr.workingDay BETWEEN :firstDay AND :lastDay
+            """)
+    List<WorkRecordJpaEntity> findAllByContractIs(
+            @Param("contractIds") List<Long> contractIds,
+            @Param("firstDay") LocalDate firstDay,
+            @Param("lastDay") LocalDate lastDay);
 }

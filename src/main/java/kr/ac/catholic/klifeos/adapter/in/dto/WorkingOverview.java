@@ -13,7 +13,7 @@ import java.util.List;
 @Getter
 @Setter
 public class WorkingOverview {
-    private List<WorkingContractDTO> data;
+    private List<WorkingContractOverviewDTO> data;
     private int jobs;
     private YearMonth thisMonth;
 }

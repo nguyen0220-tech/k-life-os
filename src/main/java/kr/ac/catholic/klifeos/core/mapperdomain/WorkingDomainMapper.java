@@ -4,6 +4,7 @@ import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
+import kr.ac.catholic.klifeos.core.result.WorkingContractOverviewResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
 
 import java.time.YearMonth;
@@ -58,10 +59,31 @@ public class WorkingDomainMapper {
                 workRecord.getTotalMinutes(),
                 workRecord.getNormalMinutes(),
                 workRecord.getNightMinutes(),
-//                workRecord.getShiftOvertimeMinutes(),
                 workRecord.getBreakNormalMinutes(),
                 workRecord.getBreakNightMinutes(),
                 workRecord.getWage()
         );
+    }
+
+    public static WorkingContractOverviewResult workingContractOverviewResult(WorkingContract contract) {
+        WorkingContractOverviewResult result = new WorkingContractOverviewResult();
+
+        int lastDay = YearMonth.now().lengthOfMonth();
+        boolean isEndDayOfMonth = contract.isEndOfMonthPay();
+        Integer payDayOfMonth;
+
+        if (contract.getPayCycle() == PayCycle.MONTHLY) {
+            payDayOfMonth = isEndDayOfMonth ? lastDay : contract.getPayDayOfMonth();
+        } else payDayOfMonth = null;
+
+        result.setId(contract.getId());
+        result.setWorkingPlace(contract.getWorkingPlace());
+        result.setNote(contract.getNote());
+        result.setPayCycle(contract.getPayCycle());
+        result.setPayType(contract.getPayType());
+        result.setPayDayOfWeek(contract.getPayDayOfWeek());
+        result.setPayDayOfMonth(payDayOfMonth);
+
+        return result;
     }
 }

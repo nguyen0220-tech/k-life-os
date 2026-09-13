@@ -3,14 +3,39 @@ scalar LocalTime
 scalar Date
 
 extend type Query {
-    workingContracts:WorkingOverview
+    workingContracts(yearMonth:String!): WorkingOverview
     workingContract(id:ID!):WorkingContract
 }
 
-type WorkingOverview{
-    data:[WorkingContract]
-    jobs:Int!
-    thisMonth:String
+type WorkingOverview {
+    data: [WorkingContractOverview]
+    jobs: Int!
+    thisMonth: String
+}
+
+type WorkingContractOverview {
+    id: ID!
+    workingPlace: String!
+    note: String
+    payCycle: PayCycle!
+    target:PayDayTarget!
+
+    thisMonthWorkLastDate:Date
+    netSalary: BigDecimal!
+}
+
+union PayDayTarget = PayDayDaily | PayDayWeekly | PayDayMonthly
+
+type PayDayDaily{
+    payType:PayType!
+}
+
+type PayDayWeekly{
+    payDayOfWeek: DayOfWeek!
+}
+
+type PayDayMonthly{
+    payDayOfMonth: Int!
 }
 
 type WorkingContract {
@@ -31,7 +56,7 @@ type WorkingContract {
     manualEntryDesc: String
     target:WorkingTarget
 
-    thisMonthWorkRecords(yearMonth:String!):WorkRecordList
+    thisMonthWorkRecords(yearMonth:String!):WorkRecordList #naming
 }
 
 union WorkingTarget = DailyWorking | WeeklyWorking | MonthlyWorking
@@ -55,7 +80,7 @@ type WeeklyWorking{
 type MonthlyWorking{
     payType: PayType!
     isEndOfMonthPay: Boolean!
-    payDayOfMonth: Int
+    payDayOfMonth: Int!
     weekendRate: BigDecimal!
     holidayRate: BigDecimal!
     nightShiftRate: BigDecimal!
@@ -67,7 +92,6 @@ type MonthlyWorking{
 type WorkRecordList{
     data:[WorkRecord]
     grossSalary:BigDecimal!
-    netSalary:BigDecimal!
     totalWorkTimeMinutes:Int!
 }
 type WorkRecord{

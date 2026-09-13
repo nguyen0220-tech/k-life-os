@@ -12,4 +12,6 @@ public interface WorkRecordPort {
     void save(WorkRecord newWorkRecord);
 
     List<WorkRecord> getThisMonthWorkRecords(Long contractId, YearMonth yearMonth);
+
+    List<WorkRecord> getThisMonthWorkRecordsByContractIds(List<Long> contractIds, YearMonth yearMonth);
 }

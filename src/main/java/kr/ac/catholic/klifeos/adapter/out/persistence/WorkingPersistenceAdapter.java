@@ -60,4 +60,14 @@ public class WorkingPersistenceAdapter
                 .map(WorkingJpaMapper::toDomain)
                 .toList();
     }
+
+    @Override
+    public List<WorkRecord> getThisMonthWorkRecordsByContractIds(List<Long> contractIds, YearMonth yearMonth) {
+        LocalDate firstDay = yearMonth.atDay(FIRST_DAY);
+        LocalDate lastDay = yearMonth.atEndOfMonth();
+
+        return workRecordRepository.findAllByContractIs(contractIds, firstDay, lastDay).stream()
+                .map(WorkingJpaMapper::toDomain)
+                .toList();
+    }
 }
