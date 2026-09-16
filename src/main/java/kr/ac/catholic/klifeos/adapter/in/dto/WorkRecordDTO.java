@@ -14,6 +14,7 @@ import java.time.LocalTime;
 @Getter
 @Setter
 public class WorkRecordDTO {
+    private Long id;
     private LocalTime startTime;
     private LocalTime endTime;
     private LocalDate workDay;

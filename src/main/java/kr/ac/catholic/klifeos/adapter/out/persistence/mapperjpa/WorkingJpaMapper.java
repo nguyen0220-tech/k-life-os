@@ -53,10 +53,7 @@ public class WorkingJpaMapper {
     }
 
     public static WorkingContract toDomain(WorkingContractJpaEntity entity) {
-        WorkingContract domain = new WorkingContract();
-
-        domain.setId(entity.getId());
-        domain.setUser(UserJpaMapper.toDomainProxy(entity.getUser()));
+        WorkingContract domain = toDomainProxy(entity);
         domain.setWorkingPlace(entity.getWorkingPlace());
         domain.setNote(entity.getNote());
         domain.setPayType(entity.getPayType());
@@ -97,6 +94,7 @@ public class WorkingJpaMapper {
     public static WorkingContract toDomainProxy(WorkingContractJpaEntity entity) {
         WorkingContract domain = new WorkingContract();
         domain.setId(entity.getId());
+        domain.setUser(UserJpaMapper.toDomainProxy(entity.getUser()));
 
         return domain;
     }
@@ -104,7 +102,10 @@ public class WorkingJpaMapper {
     public static WorkRecordJpaEntity toEntity(WorkRecord domain) {
         WorkRecordJpaEntity entity = new WorkRecordJpaEntity();
 
-        entity.setContract(WorkingJpaMapper.toEntity(domain.getContract()));
+        entity.setId(domain.getId());
+        WorkingContractJpaEntity contractProxy = new WorkingContractJpaEntity();
+        contractProxy.setId(domain.getContract().getId());
+        entity.setContract(contractProxy);
         entity.setStartTime(domain.getStartTime());
         entity.setEndTime(domain.getEndTime());
         entity.setWorkingDay(domain.getWorkingDay());
@@ -119,6 +120,7 @@ public class WorkingJpaMapper {
     public static WorkRecord toDomain(WorkRecordJpaEntity entity) {
         WorkRecord domain = new WorkRecord();
 
+        domain.setId(entity.getId());
         domain.setContract(WorkingJpaMapper.toDomainProxy(entity.getContract()));
         domain.setStartTime(entity.getStartTime());
         domain.setEndTime(entity.getEndTime());

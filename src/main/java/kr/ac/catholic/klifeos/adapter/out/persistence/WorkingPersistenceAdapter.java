@@ -24,9 +24,21 @@ public class WorkingPersistenceAdapter
     private final SDataWorkRecordRepository workRecordRepository;
 
     @Override
-    public Optional<WorkingContract> getById(Long id) {
+    public Optional<WorkingContract> getWorkingContract(Long id) {
         return workingContractRepository
                 .findById(id).map(WorkingJpaMapper::toDomain);
+    }
+
+
+    @Override
+    public Optional<WorkRecord> getWorkRecordById(Long id) {
+        return workRecordRepository.findRecordWithContractById(id)
+                .map(WorkingJpaMapper::toDomain);
+    }
+
+    @Override
+    public void deleteWorkRecordById(Long id) {
+        workRecordRepository.deleteWorkRecordByIdDirectly(id);
     }
 
     @Override
@@ -42,8 +54,8 @@ public class WorkingPersistenceAdapter
     }
 
     @Override
-    public void delete(WorkingContract workingContract) {
-        workingContractRepository.delete(WorkingJpaMapper.toEntity(workingContract));
+    public void deleteWorkingContractById(Long id) {
+        workingContractRepository.deleteWorkingContractByIdDirectly(id);
     }
 
     @Override

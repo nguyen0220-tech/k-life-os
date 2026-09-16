@@ -80,6 +80,7 @@ public class WorkingWebMapper {
 
     public static WorkRecordDTO toWorkRecordDTO(WorkRecordResult result) {
         WorkRecordDTO workRecordDTO = new WorkRecordDTO();
+        workRecordDTO.setId(result.getId());
         workRecordDTO.setStartTime(result.getStartTime());
         workRecordDTO.setEndTime(result.getEndTime());
         workRecordDTO.setWorkDay(result.getWorkingDay());

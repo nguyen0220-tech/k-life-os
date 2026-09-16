@@ -1,6 +1,7 @@
 package kr.ac.catholic.klifeos.core.domain;
 
 import kr.ac.catholic.klifeos.core.command.CalculateWageCommand;
+import kr.ac.catholic.klifeos.core.command.UpdateWorkRecordCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,6 +12,7 @@ import java.math.RoundingMode;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -264,5 +266,23 @@ public class WorkRecord {
             return BigDecimal.ZERO;
         }
         return hourlyWage.multiply(rate).multiply(BigDecimal.valueOf(minutes));
+    }
+
+    public boolean isSame(UpdateWorkRecordCommand command) {
+        return Objects.equals(this.startTime, command.startTime())
+                && Objects.equals(this.endTime, command.endTime())
+                && Objects.equals(this.breakStartTime, command.breakStartTime())
+                && Objects.equals(this.breakEndTime, command.breakEndTime())
+                && Objects.equals(this.overtimeMinutes, command.overtimeMinutes())
+                && Objects.equals(this.note, command.note());
+    }
+
+    public void updateWordRecord(UpdateWorkRecordCommand command) {
+        this.startTime = command.startTime();
+        this.endTime = command.endTime();
+        this.breakStartTime = command.breakStartTime();
+        this.breakEndTime = command.breakEndTime();
+        this.overtimeMinutes = command.overtimeMinutes();
+        this.note = command.note();
     }
 }

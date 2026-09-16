@@ -1,15 +1,10 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
 import jakarta.validation.Valid;
-import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
-import kr.ac.catholic.klifeos.adapter.in.dto.UpdateWorkingContractRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.WorkRecordRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.WorkingContractRequest;
+import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.RequestToCommandMapper;
-import kr.ac.catholic.klifeos.core.usecase.working.port.in.CreateNewWorkRecordUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.port.in.CreateNewWorkingContractUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.port.in.DeleteWorkingContractUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.port.in.UpdateWorkingContractUseCase;
+import kr.ac.catholic.klifeos.core.command.UpdateWorkRecordCommand;
+import kr.ac.catholic.klifeos.core.usecase.working.port.in.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +17,8 @@ public class WokingController {
     private final CreateNewWorkRecordUseCase createNewWorkRecordUseCase;
     private final DeleteWorkingContractUseCase deleteWorkingContractUseCase;
     private final UpdateWorkingContractUseCase updateWorkingContractUseCase;
+    private final DeleteWorkRecordUseCase deleteWorkRecordUseCase;
+    private final UpdateWorkRecordUseCase updateWorkRecordUseCase;
 
     @PostMapping("contract")
     public ApiResponse<String> createNewWorkingContract(
@@ -64,6 +61,30 @@ public class WokingController {
                 userId,
                 RequestToCommandMapper.toWorkRecordCommand(request));
 
+        return ApiResponse.success(response);
+    }
+
+    @PutMapping("record/{recordId}")
+    public ApiResponse<String> updateWorkRecord(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable Long recordId,
+            @RequestBody @Valid UpdateWorkRecordRequest request) {
+
+        UpdateWorkRecordCommand command = RequestToCommandMapper.toUpdateWorkRecordCommand(request);
+
+        String response = updateWorkRecordUseCase.execute(
+                userId, recordId, command);
+
+        return ApiResponse.success(response);
+
+    }
+
+    @DeleteMapping("record/{recordId}")
+    public ApiResponse<String> deleteWorkRecord(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable Long recordId) {
+
+        String response = deleteWorkRecordUseCase.execute(userId, recordId);
         return ApiResponse.success(response);
     }
 }

@@ -9,8 +9,6 @@ import kr.ac.catholic.klifeos.core.usecase.working.port.in.UpdateWorkingContract
 import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkingContractPort;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Objects;
-
 @UseCase
 @RequiredArgsConstructor
 public class UpdateWorkingContractUseCaseImpl implements UpdateWorkingContractUseCase {
@@ -18,14 +16,14 @@ public class UpdateWorkingContractUseCaseImpl implements UpdateWorkingContractUs
 
     @Override
     public String execute(Long userId, Long contractId, UpdateWorkingContractCommand command) {
-        WorkingContract contract = workingContractPort.getById(contractId)
+        WorkingContract contract = workingContractPort.getWorkingContract(contractId)
                 .orElseThrow(() -> new ResourceNotFoundException("Contract not found"));
 
         if (!userId.equals(contract.getUser().getId())) {
             throw new AccessDeniedException("해당자가 아닙니다");
         }
 
-        if (isSame(contract, command.workingPlace(), command.note())) {
+        if (contract.isSame(command.workingPlace(), command.note())) {
             return "근무지 수정되었습니다";
         }
 
@@ -34,13 +32,5 @@ public class UpdateWorkingContractUseCaseImpl implements UpdateWorkingContractUs
         workingContractPort.save(contract);
 
         return "근무지 수정되었습니다";
-    }
-
-    private boolean isSame(
-            WorkingContract contract,
-            String workingPlace,
-            String note) {
-        return Objects.equals(contract.getWorkingPlace(), workingPlace)
-                && Objects.equals(contract.getNote(), note);
     }
 }

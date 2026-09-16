@@ -27,7 +27,7 @@ public class CreateNewWorkRecordUseCaseImpl implements CreateNewWorkRecordUseCas
             throw new AlreadyExistsException("이미 기록되었습니다");
         }
 
-        WorkingContract workingContract = workingContractPort.getById(contractId)
+        WorkingContract workingContract = workingContractPort.getWorkingContract(contractId)
                 .orElseThrow(() -> new ResourceNotFoundException("working contract not found"));
 
         if (!userId.equals(workingContract.getUser().getId())) {

@@ -159,4 +159,15 @@ public class RequestToCommandMapper {
                 request.getNote()
         );
     }
+
+    public static UpdateWorkRecordCommand toUpdateWorkRecordCommand(UpdateWorkRecordRequest request) {
+        return new UpdateWorkRecordCommand(
+                request.getStartTime(),
+                request.getEndTime(),
+                request.getBreakStartTime(),
+                request.getBreakEndTime(),
+                request.getOvertimeMinutes(),
+                request.getNote()
+        );
+    }
 }

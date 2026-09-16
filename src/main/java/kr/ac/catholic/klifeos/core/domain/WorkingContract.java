@@ -16,6 +16,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -155,5 +156,12 @@ public class WorkingContract {
         this.holidayRate = holidayRate;
         this.nightShiftRate = nightShiftRate;
         this.overtimeRate = overtimeRate;
+    }
+
+    public boolean isSame(
+            String workingPlace,
+            String note) {
+        return Objects.equals(this.workingPlace, workingPlace)
+                && Objects.equals(this.note, note);
     }
 }

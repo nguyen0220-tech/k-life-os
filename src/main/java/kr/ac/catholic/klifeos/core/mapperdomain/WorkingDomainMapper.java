@@ -49,6 +49,7 @@ public class WorkingDomainMapper {
 
     public static WorkRecordResult toWorkRecordResult(WorkRecord workRecord) {
         return new WorkRecordResult(
+                workRecord.getId(),
                 workRecord.getStartTime(),
                 workRecord.getEndTime(),
                 workRecord.getWorkingDay(),

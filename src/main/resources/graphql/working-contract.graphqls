@@ -95,6 +95,7 @@ type WorkRecordList{
     totalWorkTimeMinutes:Int!
 }
 type WorkRecord{
+    id:ID!
     startTime:LocalTime!
     endTime:LocalTime!
     workDay:Date!

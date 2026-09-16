@@ -15,15 +15,15 @@ public class DeleteWorkingContractUseCaseImpl implements DeleteWorkingContractUs
 
     @Override
     public String execute(Long userId, Long contractId) {
-        WorkingContract contract = workingContractPort.getById(contractId)
+        WorkingContract contract = workingContractPort.getWorkingContract(contractId)
                 .orElseThrow(() -> new ResourceNotFoundException("Contract not found"));
 
         if (!userId.equals(contract.getUser().getId())) {
             throw new AccessDeniedException("해당자가 아닙니다");
         }
 
-        workingContractPort.delete(contract);
+        workingContractPort.deleteWorkingContractById(contractId);
 
-        return "근무지 삭제되었습니다";
+        return "근무지가 삭제되었습니다";
     }
 }
