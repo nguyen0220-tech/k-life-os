@@ -46,13 +46,13 @@ public class WorkRecord {
     private String note;
 
     // Mapping
-    private long totalMinutes;
-    private long normalMinutes;
-    private long nightMinutes;
-    private long breakNormalMinutes;
-    private long breakNightMinutes;
-    private long overtimeNormalMinutes;
-    private long overtimeNightMinutes;
+    private long totalMinutes; // 총 근무시간( 휴게시간 포함,연장시간 제외)
+    private long normalMinutes; //일반 근무시간
+    private long nightMinutes; //야근시간
+    private long breakNormalMinutes; //일발 휴게시간
+    private long breakNightMinutes; //밤 휴게시간 (22:00~6:00)
+    private long overtimeNormalMinutes; //일반 연장시간
+    private long overtimeNightMinutes; //밤 연장시간 (22:00~6:00)
     private BigDecimal wage;
 
     public void createNewRecord(LocalTime startTime, LocalTime endTime, LocalDate workingDay,
