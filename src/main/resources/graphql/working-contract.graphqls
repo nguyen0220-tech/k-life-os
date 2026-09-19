@@ -74,7 +74,7 @@ type WeeklyWorking{
     nightShiftRate: BigDecimal!
     overtimeRate: BigDecimal!
     eligibleForWeeklyHolidayAllowance: Boolean!
-
+    contractualWorkingDays:[DayOfWeek]
 }
 
 type MonthlyWorking{
@@ -86,7 +86,7 @@ type MonthlyWorking{
     nightShiftRate: BigDecimal!
     overtimeRate: BigDecimal!
     eligibleForWeeklyHolidayAllowance: Boolean!
-
+    contractualWorkingDays:[DayOfWeek]
 }
 
 type WorkRecordList{

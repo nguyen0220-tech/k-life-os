@@ -32,10 +32,25 @@ public class WorkingWebMapper {
         PayCycle payCycle = result.getPayCycle();
         return switch (payCycle) {
             case DAILY -> new DailyWorkingDTO(result.getPayType());
-            case WEEKLY ->
-                    new WeeklyWorkingDTO(result.getPayType(), result.getPayDayOfWeek(), result.getWeekendRate(), result.getHolidayRate(), result.getNightShiftRate(), result.getOvertimeRate(), result.isEligibleForWeeklyHolidayAllowance());
-            case MONTHLY ->
-                    new MonthlyWorkingDTO(result.getPayType(), result.isEndOfMonthPay(), result.getPayDayOfMonth(), result.getWeekendRate(), result.getHolidayRate(), result.getNightShiftRate(), result.getOvertimeRate(), result.isEligibleForWeeklyHolidayAllowance());
+            case WEEKLY -> new WeeklyWorkingDTO(
+                    result.getPayType(),
+                    result.getPayDayOfWeek(),
+                    result.getWeekendRate(),
+                    result.getHolidayRate(),
+                    result.getNightShiftRate(),
+                    result.getOvertimeRate(),
+                    result.isEligibleForWeeklyHolidayAllowance(),
+                    result.getContractualWorkingDays());
+            case MONTHLY -> new MonthlyWorkingDTO(
+                    result.getPayType(),
+                    result.isEndOfMonthPay(),
+                    result.getPayDayOfMonth(),
+                    result.getWeekendRate(),
+                    result.getHolidayRate(),
+                    result.getNightShiftRate(),
+                    result.getOvertimeRate(),
+                    result.isEligibleForWeeklyHolidayAllowance(),
+                    result.getContractualWorkingDays());
         };
     }
 

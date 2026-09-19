@@ -36,6 +36,7 @@ public class WorkingDomainMapper {
                 workingContract.getOvertimeRate(),
                 workingContract.isPaidBreak(),
                 workingContract.isEligibleForWeeklyHolidayAllowance(),
+                workingContract.getContractualWorkingDays(),
                 workingContract.getTaxPolicy().isNationalPension(),
                 workingContract.getTaxPolicy().isHealthInsurance(),
                 workingContract.getTaxPolicy().isEmploymentInsurance(),

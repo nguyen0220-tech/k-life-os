@@ -7,6 +7,8 @@ import kr.ac.catholic.klifeos.core.domain.TaxPolicy;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 
+import java.util.HashSet;
+
 @SuppressWarnings("DuplicatedCode")
 public class WorkingJpaMapper {
     public static WorkingContractJpaEntity toEntity(WorkingContract domain) {
@@ -67,8 +69,36 @@ public class WorkingJpaMapper {
         domain.setHolidayRate(entity.getHolidayRate());
         domain.setNightShiftRate(entity.getNightShiftRate());
         domain.setOvertimeRate(entity.getOvertimeRate());
-        domain.setPaidBreak(domain.isPaidBreak());
-        domain.setEligibleForWeeklyHolidayAllowance(domain.isEligibleForWeeklyHolidayAllowance());
+        domain.setPaidBreak(entity.isPaidBreak());
+        domain.setEligibleForWeeklyHolidayAllowance(entity.isEligibleForWeeklyHolidayAllowance());
+        domain.setContractualWorkingDays(entity.getContractualWorkingDays() != null ?
+                new HashSet<>(entity.getContractualWorkingDays()) : new HashSet<>());
+        domain.setCreatedAt(entity.getCreatedAt());
+
+        TaxPolicyEmbeddable taxPolicy = entity.getTaxPolicy();
+        if (taxPolicy != null) {
+            domain.setTaxPolicy(toTaxPolicyDomain(taxPolicy));
+        }
+
+        return domain;
+    }
+
+    public static WorkingContract toDomainNonJuhyuSuDang(WorkingContractJpaEntity entity) {
+        WorkingContract domain = toDomainProxy(entity);
+        domain.setWorkingPlace(entity.getWorkingPlace());
+        domain.setNote(entity.getNote());
+        domain.setPayType(entity.getPayType());
+        domain.setPayCycle(entity.getPayCycle());
+        domain.setEndOfMonthPay(entity.isEndOfMonthPay());
+        domain.setPayDayOfMonth(entity.getPayDayOfMonth());
+        domain.setPayDayOfWeek(entity.getPayDayOfWeek());
+        domain.setBaseWage(entity.getBaseWage());
+        domain.setWeekendRate(entity.getWeekendRate());
+        domain.setHolidayRate(entity.getHolidayRate());
+        domain.setNightShiftRate(entity.getNightShiftRate());
+        domain.setOvertimeRate(entity.getOvertimeRate());
+        domain.setPaidBreak(entity.isPaidBreak());
+        domain.setEligibleForWeeklyHolidayAllowance(entity.isEligibleForWeeklyHolidayAllowance());
         domain.setCreatedAt(entity.getCreatedAt());
 
         TaxPolicyEmbeddable taxPolicy = entity.getTaxPolicy();

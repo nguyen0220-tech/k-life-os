@@ -10,6 +10,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -32,6 +33,7 @@ public class WorkingContractResult {
     private BigDecimal overtimeRate;
     private boolean paidBreak;
     private boolean eligibleForWeeklyHolidayAllowance;
+    private Set<DayOfWeek> contractualWorkingDays;
     private boolean nationalPension;
     private boolean healthInsurance;
     private boolean employmentInsurance;

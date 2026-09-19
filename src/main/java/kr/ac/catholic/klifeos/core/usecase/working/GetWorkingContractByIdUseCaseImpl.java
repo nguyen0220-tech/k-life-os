@@ -17,7 +17,7 @@ public class GetWorkingContractByIdUseCaseImpl implements GetWorkingContractById
 
     @Override
     public WorkingContractResult execute(Long userId, Long id) {
-        WorkingContract workingContract = workingContractPort.getWorkingContract(id)
+        WorkingContract workingContract = workingContractPort.getWorkingContractWithJuhyuSuDangContractual(id)
                 .orElseThrow(() -> new ResourceNotFoundException("WorkingContract not found"));
 
         if (!workingContract.getUser().getId().equals(userId)) {

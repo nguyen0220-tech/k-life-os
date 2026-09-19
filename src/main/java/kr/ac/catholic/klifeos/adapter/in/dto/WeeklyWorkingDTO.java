@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
+import java.util.Set;
 
 @AllArgsConstructor
 @Getter
@@ -19,6 +20,6 @@ public class WeeklyWorkingDTO implements WorkingTargetDTO {
     private BigDecimal nightShiftRate;
     private BigDecimal overtimeRate;
     private boolean eligibleForWeeklyHolidayAllowance;
-
+    private Set<DayOfWeek> contractualWorkingDays;
 }
 

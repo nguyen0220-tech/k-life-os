@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface SDataWorkingContractRepository extends JpaRepository<WorkingContractJpaEntity, Long> {
@@ -18,4 +19,12 @@ public interface SDataWorkingContractRepository extends JpaRepository<WorkingCon
             DELETE FROM WorkingContractJpaEntity c WHERE c.id = :id
             """)
     void deleteWorkingContractByIdDirectly(@Param("id") Long id);
+
+    @Query("""
+             SELECT wc
+             FROM WorkingContractJpaEntity wc
+             LEFT JOIN FETCH wc.contractualWorkingDays c
+             WHERE wc.id = :id
+            """)
+    Optional<WorkingContractJpaEntity> findWorkingContractWithJuhyuSuDangContractual(@Param("id") Long id);
 }
