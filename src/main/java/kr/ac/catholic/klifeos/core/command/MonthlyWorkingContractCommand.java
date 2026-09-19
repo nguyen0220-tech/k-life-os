@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -18,4 +20,5 @@ public class MonthlyWorkingContractCommand extends WorkingContractCommand {
     private BigDecimal nightShiftRate;
     private BigDecimal overtimeRate;
     private boolean eligibleForWeeklyHolidayAllowance;
+    private Set<DayOfWeek> contractualWorkingDays;
 }

@@ -27,6 +27,7 @@ public class WorkingJpaMapper {
         entity.setOvertimeRate(domain.getOvertimeRate());
         entity.setPaidBreak(domain.isPaidBreak());
         entity.setEligibleForWeeklyHolidayAllowance(domain.isEligibleForWeeklyHolidayAllowance());
+        entity.setContractualWorkingDays(domain.getContractualWorkingDays());
         entity.setCreatedAt(domain.getCreatedAt());
 
         TaxPolicy taxPolicy = domain.getTaxPolicy();

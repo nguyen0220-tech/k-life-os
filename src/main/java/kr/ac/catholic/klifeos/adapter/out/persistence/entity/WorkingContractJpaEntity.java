@@ -12,6 +12,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Table(
         name = "working_contract",
@@ -73,6 +74,15 @@ public class WorkingContractJpaEntity {
 
     @Column(nullable = false)
     private boolean eligibleForWeeklyHolidayAllowance;
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(
+            name = "juhyu_contractual_working_days",
+            joinColumns = @JoinColumn(name = "working_contract_id")
+    )
+    @Column(name = "working_day")
+    private Set<DayOfWeek> contractualWorkingDays;
 
     @Embedded
     private TaxPolicyEmbeddable taxPolicy;

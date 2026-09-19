@@ -52,6 +52,7 @@ public class RequestToCommandMapper {
             command.setPaidBreak(weeklyReq.isPaidBreak());
             command.setPayDayOfWeek(weeklyReq.getPayDayOfWeek());
             command.setEligibleForWeeklyHolidayAllowance(weeklyReq.isEligibleForWeeklyHolidayAllowance());
+            command.setContractualWorkingDays(weeklyReq.getContractualWorkingDays());
             command.setWeekendRate(weeklyReq.getWeekendRate());
             command.setHolidayRate(weeklyReq.getHolidayRate());
             command.setNightShiftRate(weeklyReq.getNightShiftRate());
@@ -66,6 +67,7 @@ public class RequestToCommandMapper {
             command.setPayType(monthlyReq.getPayType());
             command.setEndOfMonthPay(monthlyReq.isEndOfMonthPay());
             command.setEligibleForWeeklyHolidayAllowance(monthlyReq.isEligibleForWeeklyHolidayAllowance());
+            command.setContractualWorkingDays(monthlyReq.getContractualWorkingDays());
             command.setPayDayOfMonth(monthlyReq.getPayDayOfMonth());
             command.setWeekendRate(monthlyReq.getWeekendRate());
             command.setHolidayRate(monthlyReq.getHolidayRate());

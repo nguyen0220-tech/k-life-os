@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.Set;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -46,6 +47,7 @@ public class WorkingContract {
 
     private boolean paidBreak;       // 휴게신간 급여 계산 여부
     private boolean eligibleForWeeklyHolidayAllowance; // 주휴수당
+    private Set<DayOfWeek> contractualWorkingDays; // 주휴수당 발생조건
 
     private TaxPolicy taxPolicy;
 
@@ -120,7 +122,9 @@ public class WorkingContract {
             throw new BadRequestException("주급 경우에는 급여 요일 입력 필수입니다");
         }
         this.payDayOfWeek = command.getPayDayOfWeek();
-        this.eligibleForWeeklyHolidayAllowance = command.isEligibleForWeeklyHolidayAllowance();
+        setJuhyuSuDangContractual(
+                command.isEligibleForWeeklyHolidayAllowance(),
+                command.getContractualWorkingDays());
         setAdditionalPayRates(
                 command.getWeekendRate(), command.getHolidayRate(),
                 command.getNightShiftRate(), command.getOvertimeRate());
@@ -133,10 +137,25 @@ public class WorkingContract {
         this.isEndOfMonthPay = command.isEndOfMonthPay();
         setPayDayOfMonthByIsEndOfMonthPay(command.isEndOfMonthPay(), command.getPayDayOfMonth());
         this.payDayOfWeek = null;
-        this.eligibleForWeeklyHolidayAllowance = command.isEligibleForWeeklyHolidayAllowance();
+        setJuhyuSuDangContractual(
+                command.isEligibleForWeeklyHolidayAllowance(),
+                command.getContractualWorkingDays());
         setAdditionalPayRates(
                 command.getWeekendRate(), command.getHolidayRate(),
                 command.getNightShiftRate(), command.getOvertimeRate());
+    }
+
+    private void setJuhyuSuDangContractual(
+            boolean eligibleForWeeklyHolidayAllowance,
+            Set<DayOfWeek> contractualWorkingDays) {
+
+        this.eligibleForWeeklyHolidayAllowance = eligibleForWeeklyHolidayAllowance;
+        if (eligibleForWeeklyHolidayAllowance) {
+            if (contractualWorkingDays == null) {
+                throw new IllegalArgumentException("주휴수당 발생 시 근무일 조건을 입력해야 합니다");
+            }
+            this.contractualWorkingDays = contractualWorkingDays;
+        }
     }
 
     private void setPayDayOfMonthByIsEndOfMonthPay(Boolean isEndOfMonthPay, Integer payDayOfMonth) {
