@@ -80,7 +80,7 @@ public class WorkingPersistenceAdapter
         LocalDate lastDay = yearMonth.atEndOfMonth();
 
         return workRecordRepository.findThisMonthRecords(contractId, firstDay, lastDay).stream()
-                .map(WorkingJpaMapper::toDomain)
+                .map(WorkingJpaMapper::toDomainNonUser)
                 .toList();
     }
 

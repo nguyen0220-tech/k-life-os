@@ -163,4 +163,22 @@ public class WorkingJpaMapper {
 
         return domain;
     }
+
+    public static WorkRecord toDomainNonUser(WorkRecordJpaEntity entity) {
+        WorkRecord domain = new WorkRecord();
+
+        domain.setId(entity.getId());
+        WorkingContract contractProxy = new WorkingContract();
+        contractProxy.setId(entity.getContract().getId());
+        domain.setContract(contractProxy);
+        domain.setStartTime(entity.getStartTime());
+        domain.setEndTime(entity.getEndTime());
+        domain.setWorkingDay(entity.getWorkingDay());
+        domain.setBreakStartTime(entity.getBreakStartTime());
+        domain.setBreakEndTime(entity.getBreakEndTime());
+        domain.setOvertimeMinutes(entity.getOvertimeMinutes());
+        domain.setNote(entity.getNote());
+
+        return domain;
+    }
 }

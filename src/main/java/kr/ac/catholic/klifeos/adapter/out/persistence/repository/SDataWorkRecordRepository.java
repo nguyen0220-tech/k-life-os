@@ -1,7 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.repository;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.WorkRecordJpaEntity;
-import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -16,7 +15,7 @@ import java.util.Optional;
 public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEntity, Long> {
     boolean existsByContractIdAndWorkingDay(Long contractId, LocalDate workingDay);
 
-    @EntityGraph(attributePaths = {"contract"})
+    //    @EntityGraph(attributePaths = {"contract"})
     @Query("""
             SELECT wr
             FROM WorkRecordJpaEntity wr
@@ -37,7 +36,6 @@ public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEn
             @Param("firstDay") LocalDate firstDay,
             @Param("lastDay") LocalDate lastDay);
 
-    @EntityGraph(attributePaths = {"contract"})
     @Query("""
             SELECT r
             FROM WorkRecordJpaEntity r

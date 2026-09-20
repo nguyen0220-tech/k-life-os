@@ -14,6 +14,7 @@ import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkRecordPort;
 import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
@@ -46,6 +47,19 @@ public class GetWorkRecordsByContractIdUseCaseImpl implements GetWorkRecordsByCo
                 .map(WorkingDomainMapper::toWorkRecordResult)
                 .toList();
 
+        List<LocalDate> dateList = results.stream()
+                .map(WorkRecordResult::getWorkingDay)
+                .toList();
+        System.out.println("dateList: " + dateList);
+
+        List<DayOfWeek> dayOfWeekList = dateList.stream()
+                .map(d -> {
+                    DayOfWeek dayOfWeek = d.getDayOfWeek();
+
+                    return DayOfWeek.of(dayOfWeek.getValue());
+                })
+                .toList();
+        System.out.println("dayOfWeekList: " + dayOfWeekList);
         BigDecimal grossSalary = calculateGrossSalary(records, command.payType(), command.baseWage());
         long totalWorkTimeMinutes = calTotalWorkTimeMinutes(records);
 
