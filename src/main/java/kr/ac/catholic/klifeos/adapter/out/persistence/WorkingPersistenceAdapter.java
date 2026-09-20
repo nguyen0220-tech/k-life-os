@@ -25,13 +25,13 @@ public class WorkingPersistenceAdapter
 
     @Override
     public Optional<WorkingContract> getWorkingContract(Long id) {
-        return workingContractRepository.findWorkingContractWithJuhyuSuDangContractual(id)
+        return workingContractRepository.findWorkingContractWithJuHyuSuDangContractual(id)
                 .map(WorkingJpaMapper::toDomain);
     }
 
     @Override
     public Optional<WorkingContract> getWorkingContractWithJuhyuSuDangContractual(Long id) {
-        return workingContractRepository.findWorkingContractWithJuhyuSuDangContractual(id)
+        return workingContractRepository.findWorkingContractWithJuHyuSuDangContractual(id)
                 .map(WorkingJpaMapper::toDomain);
     }
 
@@ -50,7 +50,7 @@ public class WorkingPersistenceAdapter
     @Override
     public List<WorkingContract> getAllByUserId(Long userId) {
         return workingContractRepository.findAllByUserId(userId).stream()
-                .map(WorkingJpaMapper::toDomainNonJuhyuSuDang)
+                .map(WorkingJpaMapper::toDomain)
                 .toList();
     }
 

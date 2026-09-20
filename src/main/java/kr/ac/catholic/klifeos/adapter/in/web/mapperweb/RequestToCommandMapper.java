@@ -3,6 +3,7 @@ package kr.ac.catholic.klifeos.adapter.in.web.mapperweb;
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.command.*;
+import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 
 import java.math.BigDecimal;
@@ -117,20 +118,25 @@ public class RequestToCommandMapper {
                 workingContract.isEmploymentInsurance(), workingContract.isHasIncomeTax(),
                 workingContract.isHasLocalIncomeTax(), workingContract.getManualEntry());
 
+        PayCycle payCycle = workingContract.getPayCycle();
         WorkingTargetDTO target = workingContract.getTarget();
         BigDecimal baseWage = workingContract.getBaseWage();
         boolean isPaidBreak = workingContract.isPaidBreak();
 
         if (target instanceof DailyWorkingDTO) {
             return new CalculateWageCommand(
+                    payCycle,
                     PayType.DAILY,
                     baseWage,
                     isPaidBreak,
                     null, null, null, null,
-                    taxSummary
+                    taxSummary,
+                    false,
+                    null
             );
         } else if (target instanceof WeeklyWorkingDTO weekly) {
             return new CalculateWageCommand(
+                    payCycle,
                     weekly.getPayType(),
                     baseWage,
                     isPaidBreak,
@@ -138,11 +144,14 @@ public class RequestToCommandMapper {
                     weekly.getHolidayRate(),
                     weekly.getNightShiftRate(),
                     weekly.getOvertimeRate(),
-                    taxSummary
+                    taxSummary,
+                    weekly.isEligibleForWeeklyHolidayAllowance(),
+                    weekly.getContractualWorkingDays()
             );
         } else {
             MonthlyWorkingDTO monthly = (MonthlyWorkingDTO) target;
             return new CalculateWageCommand(
+                    payCycle,
                     monthly.getPayType(),
                     baseWage,
                     isPaidBreak,
@@ -150,7 +159,9 @@ public class RequestToCommandMapper {
                     monthly.getHolidayRate(),
                     monthly.getNightShiftRate(),
                     monthly.getOvertimeRate(),
-                    taxSummary
+                    taxSummary,
+                    monthly.isEligibleForWeeklyHolidayAllowance(),
+                    monthly.getContractualWorkingDays()
             );
         }
     }

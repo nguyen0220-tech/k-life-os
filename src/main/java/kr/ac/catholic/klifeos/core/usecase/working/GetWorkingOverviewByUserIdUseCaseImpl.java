@@ -27,6 +27,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.getGrossSalary;
+import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.getJuHyuSuDang;
 
 @UseCase
 @RequiredArgsConstructor
@@ -94,7 +95,21 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         WorkingContractOverviewResult result = WorkingDomainMapper.workingContractOverviewResult(contract);
 
         // 3. Tính toán Lương và Thuế
-        BigDecimal grossSalary = getGrossSalary(workRecords, contract.getPayType(), contract.getBaseWage());
+        BigDecimal juHyuSuDang = getJuHyuSuDang(
+                contract.getPayCycle(),
+                command.payType(),
+                contract.isEligibleForWeeklyHolidayAllowance(),
+                contract.isPaidBreak(),
+                contract.getContractualWorkingDays(),
+                contract.getBaseWage(),
+                workRecords.stream()
+                        .map(WorkingDomainMapper::toWorkRecordResult)
+                        .toList()
+        );
+
+        BigDecimal grossSalary = getGrossSalary(workRecords, contract.getPayType(), contract.getBaseWage())
+                .add(juHyuSuDang);
+
         BigDecimal totalTax = calculateTotalTax(grossSalary, command.taxSummary(), taxRates);
         BigDecimal netSalary = grossSalary.subtract(totalTax);
 
@@ -106,6 +121,7 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
 
     private CalculateWageCommand convertToCommand(WorkingContract contract) {
         return new CalculateWageCommand(
+                contract.getPayCycle(),
                 contract.getPayType(),
                 contract.getBaseWage(),
                 contract.isPaidBreak(),
@@ -120,7 +136,9 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
                         contract.getTaxPolicy().isHasIncomeTax(),
                         contract.getTaxPolicy().isHasLocalIncomeTax(),
                         contract.getTaxPolicy().getManualEntry()
-                )
+                ),
+                contract.isEligibleForWeeklyHolidayAllowance(),
+                contract.getContractualWorkingDays()
         );
     }
 
