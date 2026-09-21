@@ -14,5 +14,11 @@ type UserDashboard{
 
     avatarUrl:String
 
-    allowedWorkingHours:Int
+    weeklyWorkHours:WeeklyWorkHours
+}
+
+type WeeklyWorkHours{
+    allowedWorkMinutes:Int
+    totalWorkMinutes:Int
+    timeStatus:String
 }

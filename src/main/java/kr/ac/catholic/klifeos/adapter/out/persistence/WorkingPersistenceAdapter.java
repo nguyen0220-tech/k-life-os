@@ -93,4 +93,12 @@ public class WorkingPersistenceAdapter
                 .map(WorkingJpaMapper::toDomain)
                 .toList();
     }
+
+    @Override
+    public List<WorkRecord> getWeeklyWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek) {
+
+        return workRecordRepository.findWeeklyRecordsWithContract(userId, startOfWeek, endOfWeek).stream()
+                .map(WorkingJpaMapper::toDomainNonUser)
+                .toList();
+    }
 }

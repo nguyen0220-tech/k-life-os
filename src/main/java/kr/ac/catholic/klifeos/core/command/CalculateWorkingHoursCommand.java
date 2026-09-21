@@ -11,6 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CalculateWorkingHoursCommand {
+    private Long userId;
     private Visa visa;
     private TopikLevel topikLevel;
     private AcademicYear academicYear;

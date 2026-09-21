@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.UserDashboard;
 import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
+import kr.ac.catholic.klifeos.core.result.WeeklyWokHoursResult;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetAvatarUrlsByUserIdsUseCase;
 import kr.ac.catholic.klifeos.core.usecase.profile.port.in.GetMyProfileUseCase;
@@ -51,9 +52,10 @@ public class ProfileResolver {
     }
 
     @SchemaMapping
-    public int allowedWorkingHours(UserDashboard dashboard) {
+    public WeeklyWokHoursResult weeklyWorkHours(UserDashboard dashboard) {
         CalculateWorkingHoursCommand command = new CalculateWorkingHoursCommand(
-                dashboard.getVisa(), dashboard.getTopikLevel(), dashboard.getAcademicYear(), dashboard.getCertifiedUniversity()
+                dashboard.getId(), dashboard.getVisa(), dashboard.getTopikLevel(),
+                dashboard.getAcademicYear(), dashboard.getCertifiedUniversity()
         );
 
         return calculateAllowedWorkingHoursUseCase.execute(command);

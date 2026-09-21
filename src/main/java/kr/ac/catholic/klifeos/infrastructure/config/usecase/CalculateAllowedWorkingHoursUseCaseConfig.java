@@ -2,7 +2,8 @@ package kr.ac.catholic.klifeos.infrastructure.config.usecase;
 
 import kr.ac.catholic.klifeos.core.usecase.working.CalculateAllowedWorkingHoursUseCaseImpl;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.strategy.workinghours.*;
+import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkRecordPort;
+import kr.ac.catholic.klifeos.core.usecase.working.strategy.workingtimes.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -12,33 +13,34 @@ import java.util.List;
 public class CalculateAllowedWorkingHoursUseCaseConfig {
 
     @Bean
-    public CalculateAllowedWorkingHoursHandler associateProgramVisaStrategy() {
+    public CalculateAllowedWorkingTimeHandler associateProgramVisaStrategy() {
         return new AssociateProgramVisaStrategy();
     }
 
     @Bean
-    public CalculateAllowedWorkingHoursHandler bachelorProgramVisaStrategy() {
+    public CalculateAllowedWorkingTimeHandler bachelorProgramVisaStrategy() {
         return new BachelorProgramVisaStrategy();
     }
 
     @Bean
-    public CalculateAllowedWorkingHoursHandler languageProgramVisaStrategy() {
+    public CalculateAllowedWorkingTimeHandler languageProgramVisaStrategy() {
         return new LanguageProgramVisaStrategy();
     }
 
     @Bean
-    public CalculateAllowedWorkingHoursHandler masterProgramVisaStrategy() {
+    public CalculateAllowedWorkingTimeHandler masterProgramVisaStrategy() {
         return new MasterProgramVisaStrategy();
     }
 
     @Bean
-    public CalculateAllowedWorkingHoursHandler unknownProgramVisaStrategy() {
+    public CalculateAllowedWorkingTimeHandler unknownProgramVisaStrategy() {
         return new UnknownProgramStrategy();
     }
 
     @Bean
     public CalculateAllowedWorkingHoursUseCase calculateAllowedWorkingHoursUseCase(
-            List<CalculateAllowedWorkingHoursHandler> handlers) {
-        return new CalculateAllowedWorkingHoursUseCaseImpl(handlers);
+            List<CalculateAllowedWorkingTimeHandler> handlers,
+            WorkRecordPort workRecordPort) {
+        return new CalculateAllowedWorkingHoursUseCaseImpl(handlers, workRecordPort);
     }
 }

@@ -1,19 +1,26 @@
 package kr.ac.catholic.klifeos.core.usecase.working;
 
 import kr.ac.catholic.klifeos.core.command.CalculateWorkingHoursCommand;
+import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import kr.ac.catholic.klifeos.core.enums.ProgramType;
+import kr.ac.catholic.klifeos.core.enums.WorkTimeStatus;
 import kr.ac.catholic.klifeos.core.exception.UnsupportedStrategyException;
+import kr.ac.catholic.klifeos.core.result.WeeklyWokHoursResult;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.strategy.workinghours.CalculateAllowedWorkingHoursHandler;
+import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkRecordPort;
+import kr.ac.catholic.klifeos.core.usecase.working.strategy.workingtimes.CalculateAllowedWorkingTimeHandler;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class CalculateAllowedWorkingHoursUseCaseImpl implements CalculateAllowedWorkingHoursUseCase {
-    private final Map<ProgramType, CalculateAllowedWorkingHoursHandler> handlerMap;
+    private final Map<ProgramType, CalculateAllowedWorkingTimeHandler> handlerMap;
+    private final WorkRecordPort workRecordPort;
 
     private static final Map<Visa, ProgramType> programTypeMap = Map.of(
             Visa.D_4_1, ProgramType.LANGUAGE,
@@ -23,24 +30,65 @@ public class CalculateAllowedWorkingHoursUseCaseImpl implements CalculateAllowed
             Visa.D_2_4, ProgramType.MASTER
     );
 
-    public CalculateAllowedWorkingHoursUseCaseImpl(List<CalculateAllowedWorkingHoursHandler> handlers) {
+    public CalculateAllowedWorkingHoursUseCaseImpl(
+            List<CalculateAllowedWorkingTimeHandler> handlers,
+            WorkRecordPort workRecordPort) {
         this.handlerMap = handlers.stream()
                 .collect(Collectors.toMap(
-                        CalculateAllowedWorkingHoursHandler::getProgramType,
+                        CalculateAllowedWorkingTimeHandler::getProgramType,
                         handler -> handler
                 ));
+        this.workRecordPort = workRecordPort;
     }
 
     @Override
-    public int execute(CalculateWorkingHoursCommand command) {
+    public WeeklyWokHoursResult execute(CalculateWorkingHoursCommand command) {
         ProgramType type = Optional.ofNullable(programTypeMap.get(command.getVisa()))
                 .orElse(ProgramType.UNKNOWN);
 
-        CalculateAllowedWorkingHoursHandler handler = handlerMap.get(type);
+        CalculateAllowedWorkingTimeHandler handler = handlerMap.get(type);
         if (handler == null) {
             throw new UnsupportedStrategyException("지원하지 않는 프로그램입니다");
         }
 
-        return handler.calculateAllowedHours(command);
+        long allowedMinutes = handler.calculateAllowedTimes(command);
+
+        List<WorkRecord> records = getWeeklyWorkRecords(command.getUserId());
+        long workMinutes = calculateWorkHors(records);
+
+        String timeStatus = buildWorkTimeStatus(workMinutes, allowedMinutes);
+
+        return new WeeklyWokHoursResult(
+                allowedMinutes,
+                workMinutes,
+                timeStatus
+        );
+    }
+
+    private List<WorkRecord> getWeeklyWorkRecords(Long userId) {
+        LocalDate now = LocalDate.now();
+        LocalDate startOfWeek = now.with(DayOfWeek.MONDAY);
+        LocalDate endOfWeek = now.with(DayOfWeek.SUNDAY);
+
+        return workRecordPort.getWeeklyWorkRecordsWithContract(userId, startOfWeek, endOfWeek);
+    }
+
+    private long calculateWorkHors(List<WorkRecord> records) {
+        records.forEach(WorkRecord::setWorkTimeDetails);
+
+        return records.stream()
+                .mapToLong(r -> r.getTotalMinutes() + r.getOvertimeMinutes())
+                .sum();
+
+    }
+
+    private String buildWorkTimeStatus(long workMinutes, long allowedMinutes) {
+        if (workMinutes < allowedMinutes) {
+            return WorkTimeStatus.NORMAL.getMessage();
+        } else if (workMinutes == allowedMinutes) {
+            return WorkTimeStatus.LIMIT_REACHED.getMessage();
+        } else {
+            return WorkTimeStatus.LIMIT_EXCEEDED.getMessage();
+        }
     }
 }

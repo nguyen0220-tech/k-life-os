@@ -19,4 +19,6 @@ public interface WorkRecordPort {
     List<WorkRecord> getThisMonthWorkRecords(Long contractId, YearMonth yearMonth);
 
     List<WorkRecord> getThisMonthWorkRecordsByContractIds(List<Long> contractIds, YearMonth yearMonth);
+
+    List<WorkRecord> getWeeklyWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek);
 }

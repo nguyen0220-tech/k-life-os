@@ -49,4 +49,16 @@ public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEn
             DELETE FROM WorkRecordJpaEntity r WHERE r.id = :id
             """)
     void deleteWorkRecordByIdDirectly(@Param("id") Long id);
+
+    @Query("""
+            SELECT wr
+            FROM WorkRecordJpaEntity wr
+            JOIN WorkingContractJpaEntity wc ON wr.contract = wc
+            WHERE wc.user.id = :userId
+              AND wr.workingDay BETWEEN :startOfWeek AND :endOfWeek
+            """)
+    List<WorkRecordJpaEntity> findWeeklyRecordsWithContract(
+            @Param("userId") Long userId,
+            @Param("startOfWeek") LocalDate startOfWeek,
+            @Param("endOfWeek") LocalDate endOfWeek);
 }
