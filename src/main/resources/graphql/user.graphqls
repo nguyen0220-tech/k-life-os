@@ -5,7 +5,7 @@ type Query{
 
 type ListUser{
     data:[User]
-    pageDetails:PageDetails
+    page:PageDetails
 }
 
 type User{
@@ -19,7 +19,7 @@ type User{
     visa:Visa!
     visaExpire:String!
     topikLevel:TopikLevel!
-    gpa:Float!
+    gpa:Float
     isBlocked:Boolean!
     enabled:Boolean!
     createdAt:String!
