@@ -54,7 +54,7 @@ public class CalculateAllowedWorkingHoursUseCaseImpl implements CalculateAllowed
         long allowedMinutes = handler.calculateAllowedTimes(command);
 
         List<WorkRecord> records = getWeeklyWorkRecords(command.getUserId());
-        long workMinutes = calculateWorkHors(records);
+        long workMinutes = calculateWorkHours(records);
 
         String timeStatus = buildWorkTimeStatus(workMinutes, allowedMinutes);
 
@@ -73,13 +73,22 @@ public class CalculateAllowedWorkingHoursUseCaseImpl implements CalculateAllowed
         return workRecordPort.getWeeklyWorkRecordsWithContract(userId, startOfWeek, endOfWeek);
     }
 
-    private long calculateWorkHors(List<WorkRecord> records) {
-        records.forEach(WorkRecord::setWorkTimeDetails);
+    //법무부법에 따라 주말 근무시간이 제외됨
+    private long calculateWorkHours(List<WorkRecord> records) {
+        long totalMinutes = 0;
 
-        return records.stream()
-                .mapToLong(r -> r.getTotalMinutes() + r.getOvertimeMinutes())
-                .sum();
+        for (WorkRecord record : records) {
+            DayOfWeek day = record.getWorkingDay().getDayOfWeek();
 
+            if (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY) {
+                continue;
+            }
+
+            record.setWorkTimeDetails();
+            totalMinutes += record.getTotalMinutes() + record.getOvertimeMinutes();
+        }
+
+        return totalMinutes;
     }
 
     private String buildWorkTimeStatus(long workMinutes, long allowedMinutes) {
