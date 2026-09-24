@@ -10,5 +10,5 @@ COPY target/*.jar app.jar
 # 4. Báo cho Docker biết app này sẽ chạy ở cổng 8080
 EXPOSE 8080
 
-# 5. Lệnh cuối cùng để khởi động ứng dụng khi container bật lên
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# 5. Lệnh cuối cùng để khởi động ứng dụng với giới hạn RAM (Quan trọng cho máy 1GB)
+ENTRYPOINT ["java", "-Xms256m", "-Xmx512m", "-jar", "app.jar"]
