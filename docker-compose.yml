@@ -14,12 +14,20 @@ services:
       - pg_data:/var/lib/postgresql/data
     networks:
       - k-life-network
-    # THÊM MỚI: Liên tục ping xem Postgres đã sẵn sàng nhận kết nối chưa
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
       interval: 5s
       timeout: 5s
       retries: 5
+
+  # Khởi tạo container Redis
+  redis:
+    image: redis:7-alpine
+    container_name: k-life-os-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - k-life-network
 
   backend:
     build:
@@ -31,14 +39,18 @@ services:
     env_file:
       - .env
     environment:
-      # SỬ DỤNG BIẾN MẶC ĐỊNH CỦA SPRING ĐỂ GHI ĐÈ 100% FILE .ENV BÊN TRONG CONTAINER
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/${POSTGRES_DB}
       - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER}
       - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
-    # THÊM MỚI: Bắt buộc chờ Healthcheck của 'db' báo xanh (healthy) thì mới chạy BE
+      #  Chỉ điểm cho Spring Boot kết nối với Redis qua mạng ảo
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PORT=6379
     depends_on:
       db:
         condition: service_healthy
+      #  Bắt BE đợi Redis bật xong mới chạy
+      redis:
+        condition: service_started
     networks:
       - k-life-network
 
