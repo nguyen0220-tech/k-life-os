@@ -83,7 +83,8 @@ public class SecurityConfig {
                     config.setAllowedOrigins(List.of(reactPortLocal, reactPortVercel));
                     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
                     config.setAllowedHeaders(List.of("Authorization", "Cache-Control", "Content-Type", "*"));
-                    config.setExposedHeaders(List.of("Authorization")); // Để Frontend có thể đọc được header trả về (nếu có)                    config.setAllowCredentials(true);
+                    config.setExposedHeaders(List.of("Authorization")); // Để Frontend có thể đọc được header trả về (nếu có)
+                    config.setAllowCredentials(true);
                     return config;
                 }))
                 .sessionManagement(
