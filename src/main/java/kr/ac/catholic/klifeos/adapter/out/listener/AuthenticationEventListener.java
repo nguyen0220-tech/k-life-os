@@ -16,12 +16,15 @@ import java.nio.charset.StandardCharsets;
 @Slf4j
 @Component
 public class AuthenticationEventListener {
-    private final String REACT_PORT;
+    private final String reactPortLocal; //local
+    private final String reactPortVercel; //product
     private final ResendEmailService emailService;
 
-    public AuthenticationEventListener(@Value("${react.port}") String reactPort,
+    public AuthenticationEventListener(@Value("${react.port.local}") String reactPortLocal,
+                                       @Value("${react.port.vercel}") String reactPortVercel,
                                        ResendEmailService emailService) {
-        this.REACT_PORT = reactPort;
+        this.reactPortLocal = reactPortLocal;
+        this.reactPortVercel = reactPortVercel;
         this.emailService = emailService;
     }
 
@@ -32,7 +35,7 @@ public class AuthenticationEventListener {
 
         String userFullName = event.userFullName();
         String code = event.code();
-        String verificationUrl = REACT_PORT + "/account-verification";
+        String verificationUrl = reactPortLocal + "/account-verification";
 
         String body = """
                 <div style="background-color: #f4f7f9; padding: 40px 20px; font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #333333;">
@@ -100,7 +103,7 @@ public class AuthenticationEventListener {
     public void handleFindUsernameEvent(FindUsernameEvent event) {
         String email = event.email();
         String otp = event.otp();
-        String verifyUrl = REACT_PORT + "/find-account?email="
+        String verifyUrl = reactPortLocal + "/find-account?email="
                 + URLEncoder.encode(email, StandardCharsets.UTF_8);
 
         String subject = "[KLifeOS] 아이디 찾기 인증번호 안내";
@@ -138,7 +141,7 @@ public class AuthenticationEventListener {
     public void handleFindPasswordEvent(FindPasswordEvent event) {
         String email = event.email();
         String otp = event.otp();
-        String verifyUrl = REACT_PORT + "/find-account?email="
+        String verifyUrl = reactPortLocal + "/find-account?email="
                 + URLEncoder.encode(email, StandardCharsets.UTF_8)
                 + "&type=password";
 

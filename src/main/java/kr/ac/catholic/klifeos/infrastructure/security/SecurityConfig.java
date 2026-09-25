@@ -31,14 +31,17 @@ import java.util.List;
 public class SecurityConfig {
     private final SDataUserRepository userRepository;
     private final JwtAuthFilter jwtAuthFilter;
-    private final String REACT_PORT;
+    private final String reactPortLocal;
+    private final String reactPortVercel;
 
     public SecurityConfig(SDataUserRepository userRepository,
                           JwtAuthFilter jwtAuthFilter,
-                          @Value("${react.port}") String REACT_PORT) {
+                          @Value("${react.port.local}") String reactPortLocal,
+                          @Value("${react.port.vercel}") String reactPortVercel) {
         this.userRepository = userRepository;
         this.jwtAuthFilter = jwtAuthFilter;
-        this.REACT_PORT = REACT_PORT;
+        this.reactPortLocal = reactPortLocal;
+        this.reactPortVercel = reactPortVercel;
     }
 
 
@@ -77,8 +80,8 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(request -> {
                     CorsConfiguration config = new CorsConfiguration();
-                    config.setAllowedOrigins(List.of(REACT_PORT));
-                    config.setAllowedMethods(List.of("*"));
+                    config.setAllowedOrigins(List.of(reactPortLocal, reactPortVercel));
+                    config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
                     config.setAllowedHeaders(List.of("*"));
                     config.setAllowCredentials(true);
                     return config;
