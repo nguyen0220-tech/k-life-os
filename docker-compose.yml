@@ -56,9 +56,12 @@ services:
     image: nginx:alpine
     container_name: k-life-os-nginx
     ports:
-      - "80:80" # Nginx mở cửa giao tiếp với internet ở cổng 80
+      - "80:80"   # Nginx nhận truy cập HTTP
+      - "443:443" # Nginx nhận truy cập HTTPS
     volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf # Đưa file cấu hình vào
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      # Đưa thư mục chứa chứng chỉ SSL từ Ubuntu vào Nginx (Chế độ Read-Only: ro)
+      - /etc/letsencrypt:/etc/letsencrypt:ro
     depends_on:
       - backend
     networks:
