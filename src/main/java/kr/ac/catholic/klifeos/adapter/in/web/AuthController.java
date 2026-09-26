@@ -85,7 +85,7 @@ public class AuthController {
 
         AuthResult authResult = loginUseCase.execute(command);
 
-        setHttpOnlyCookie(response, authResult.getRefreshToken());
+        setHttpOnlyCookie(request, response, authResult.getRefreshToken());
 
         TokenResponse tokenResponse = new TokenResponse(
                 authResult.getUsername(), authResult.getAccessToken());
@@ -94,26 +94,38 @@ public class AuthController {
 
     }
 
-    private static void setHttpOnlyCookie(HttpServletResponse httpResponse, String refreshToken) {
+    private static void setHttpOnlyCookie(HttpServletRequest httpServletRequest,
+                                          HttpServletResponse httpResponse,
+                                          String refreshToken) {
+        // Kiểm tra xem request gốc có phải HTTPS không (được Nginx báo qua header)
+        boolean isSecure = "https".equalsIgnoreCase(httpServletRequest.getHeader(
+                "X-Forwarded-Proto")) || httpServletRequest.isSecure();
+
         ResponseCookie cookie = ResponseCookie.from("refreshToken", refreshToken)
                 .httpOnly(true)    // JavaScript ở Frontend KHÔNG THỂ đọc được cookie này -> Chống XSS
-                .secure(false)     // Set = true nếu chạy HTTPS (trên production bắt buộc phải true)
+                .secure(isSecure)     // Set = true nếu chạy HTTPS (trên production bắt buộc phải true)
                 .path("/")         // Cookie có hiệu lực trên toàn bộ domain
                 .maxAge(3 * 24 * 60 * 60) // Thời gian sống (3 ngày, tính bằng giây)
-                .sameSite("Lax")   // Bảo vệ khỏi tấn công CSRF ("Strict" hoặc "Lax")
+                .sameSite("None")   // Bảo vệ khỏi tấn công CSRF ("Strict" hoặc "Lax")
                 .build();
         httpResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
+    /*
+    Frontend ở Vercel (domain A) muốn nhận cookie từ Backend ở DuckDNS (domain B),
+     BẮT BUỘC phải set .sameSite("None")
+    và .secure(true). Nếu để "Lax", trình duyệt sẽ vứt cookie đó đi ngay lập tức
+     */
 
     @RateLimit(limit = 5)
     @PostMapping("/refresh")
     public ApiResponse<TokenResponse> refresh(
             @CookieValue(name = "refreshToken", required = false) String refreshTokenString,
+            HttpServletRequest request,
             HttpServletResponse response) {
 
         AuthResult authResult = refreshTokenUseCase.execute(refreshTokenString);
 
-        setHttpOnlyCookie(response, authResult.getRefreshToken());
+        setHttpOnlyCookie(request, response, authResult.getRefreshToken());
 
         TokenResponse tokenResponse = new TokenResponse(
                 authResult.getUsername(), authResult.getAccessToken()
