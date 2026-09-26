@@ -85,7 +85,7 @@ public class AuthController {
 
         AuthResult authResult = loginUseCase.execute(command);
 
-        setHttpOnlyCookie(request, response, authResult.getRefreshToken());
+        setHttpOnlyCookie(request, response, authResult.getRefreshToken(), 3 * 24 * 60 * 60);
 
         TokenResponse tokenResponse = new TokenResponse(
                 authResult.getUsername(), authResult.getAccessToken());
@@ -96,7 +96,8 @@ public class AuthController {
 
     private static void setHttpOnlyCookie(HttpServletRequest httpServletRequest,
                                           HttpServletResponse httpResponse,
-                                          String refreshToken) {
+                                          String refreshToken,
+                                          long maxAge) {
         // Kiểm tra xem request gốc có phải HTTPS không (được Nginx báo qua header)
         boolean isSecure = "https".equalsIgnoreCase(httpServletRequest.getHeader(
                 "X-Forwarded-Proto")) || httpServletRequest.isSecure();
@@ -105,7 +106,7 @@ public class AuthController {
                 .httpOnly(true)    // JavaScript ở Frontend KHÔNG THỂ đọc được cookie này -> Chống XSS
                 .secure(isSecure)     // Set = true nếu chạy HTTPS (trên production bắt buộc phải true)
                 .path("/")         // Cookie có hiệu lực trên toàn bộ domain
-                .maxAge(3 * 24 * 60 * 60) // Thời gian sống (3 ngày, tính bằng giây)
+                .maxAge(maxAge) // Thời gian sống (3 ngày, tính bằng giây)
                 .sameSite("None")   // Bảo vệ khỏi tấn công CSRF ("Strict" hoặc "Lax")
                 .build();
         httpResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
@@ -125,7 +126,7 @@ public class AuthController {
 
         AuthResult authResult = refreshTokenUseCase.execute(refreshTokenString);
 
-        setHttpOnlyCookie(request, response, authResult.getRefreshToken());
+        setHttpOnlyCookie(request, response, authResult.getRefreshToken(), 3 * 24 * 60 * 60);
 
         TokenResponse tokenResponse = new TokenResponse(
                 authResult.getUsername(), authResult.getAccessToken()
@@ -137,16 +138,12 @@ public class AuthController {
     @PostMapping("logout")
     public ApiResponse<String> logout(
             @CookieValue(name = "refreshToken", required = false) String refreshTokenString,
+            HttpServletRequest request,
             HttpServletResponse response) {
 
         String result = logoutUseCase.execute(refreshTokenString);
         if (refreshTokenString != null) {
-            ResponseCookie cleanCookie = ResponseCookie.from("refreshToken", "")
-                    .httpOnly(true)
-                    .path("/")
-                    .maxAge(0)
-                    .build();
-            response.addHeader(HttpHeaders.SET_COOKIE, cleanCookie.toString());
+            setHttpOnlyCookie(request, response, "", 0);
         }
 
         return ApiResponse.success(result);
