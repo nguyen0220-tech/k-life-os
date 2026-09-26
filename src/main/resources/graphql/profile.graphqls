@@ -3,7 +3,8 @@ extend type Query{
 }
 
 type UserDashboard{
-    fullName:String!
+    firstName:String!
+    lastName:String!
     visa:Visa!
     visaExpire:String!
     topikLevel:TopikLevel!

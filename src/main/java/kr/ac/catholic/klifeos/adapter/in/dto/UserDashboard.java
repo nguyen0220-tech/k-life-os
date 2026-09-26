@@ -15,7 +15,8 @@ import java.time.LocalDate;
 @Setter
 public class UserDashboard {
     private Long id;
-    private String fullName;
+    private String firstName;
+    private String lastName;
     private Visa visa;
     private LocalDate visaExpire;
     private TopikLevel topikLevel;
@@ -26,7 +27,8 @@ public class UserDashboard {
 
     public UserDashboard(ProfileResult result) {
         this.id = result.id();
-        this.fullName = result.firstNam() + " " + result.lastName();
+        this.firstName = result.firstNam();
+        this.lastName = result.lastName();
         this.visa = result.visa();
         this.visaExpire = result.visaExpire();
         this.topikLevel = result.topikLevel();
