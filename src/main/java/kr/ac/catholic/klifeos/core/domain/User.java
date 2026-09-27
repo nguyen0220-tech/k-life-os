@@ -68,7 +68,7 @@ public class User {
         }
     }
 
-    private void updateTopikExpiration(TopikLevel topikLevel, LocalDate topikExpire) {
+    public void updateTopikExpiration(TopikLevel topikLevel, LocalDate topikExpire) {
         if (topikLevel == TopikLevel.UNKNOW) {
             this.topikExpire = null;
         } else {

@@ -1,7 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.repository;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.entity.HolidayJpaEntity;
-import kr.ac.catholic.klifeos.core.domain.Holiday;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

@@ -24,7 +24,7 @@ public class UpdateStudyUseCaseImpl extends AbstractUpdateUserUseCase<UpdateStud
     @Override
     protected void updateData(User user, UpdateStudyCommand command) {
         user.setTopikLevel(command.getTopikLeve());
-        user.setTopikExpire(command.getTopikExpire());
+        user.updateTopikExpiration(command.getTopikLeve(), command.getTopikExpire());
         user.setGpaByVisa(user.getVisa(), command.getGpa());
         if (command.getAcademicYear() != null) {
             user.setAcademicYear(command.getAcademicYear());
