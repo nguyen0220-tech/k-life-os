@@ -2,16 +2,16 @@ package kr.ac.catholic.klifeos.core.usecase.auth;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
+import kr.ac.catholic.klifeos.core.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AlreadyExistsException;
-import kr.ac.catholic.klifeos.core.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.RegistryUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AccountVerificationPort;
-import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
-import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.PasswordEncoderPort;
+import kr.ac.catholic.klifeos.core.usecase.manager.port.out.UserPort;
 import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDateTime;
@@ -20,6 +20,8 @@ import java.util.Optional;
 @UseCase
 @RequiredArgsConstructor
 public class RegistryUseCaseImpl implements RegistryUseCase {
+    private static final int MAX_RETRY_ONE_DAY = 5;
+
     private final UserPort userPort;
     private final PasswordEncoderPort passwordEncoderPort;
     private final AccountVerificationPort verificationPort;
@@ -68,7 +70,6 @@ public class RegistryUseCaseImpl implements RegistryUseCase {
                 throw new IllegalStateException("3분 후에 시도해주세요.");
             }
 
-            final int MAX_RETRY_ONE_DAY = 5;
             if (verification.getFailedAttempts() >= MAX_RETRY_ONE_DAY) {
                 throw new IllegalStateException("5번 이상 시도했으므로 내일 다시 시도해 주세요.");
             }

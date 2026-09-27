@@ -1,11 +1,11 @@
 package kr.ac.catholic.klifeos.core.domain;
 
+import kr.ac.catholic.klifeos.core.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
-import kr.ac.catholic.klifeos.core.command.RegistryCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,13 +14,17 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.EnumSet;
+import java.util.Set;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
 public class User {
-    private static final EnumSet<Visa> languageVisas = EnumSet.of(Visa.D_4_1);
+    private static final EnumSet<Visa> languageVisasAndOther = EnumSet.of(
+            Visa.D_4_1, Visa.OTHER);
+    private static final int PASSWORD_LENGTH_CONDITION = 8;
+    private static final Set<Character> SPECIAL_CHARS = Set.of('!', '@', '#', '$', '%');
 
     private Long id;
     private String username;
@@ -84,8 +88,16 @@ public class User {
         }
     }
 
+    public void validateGpaAndAcademicYearByVisa(Visa visa, Float gpa, AcademicYear academicYear) {
+        if (languageVisasAndOther.contains(visa)) {
+            if (gpa != null || academicYear != AcademicYear.UNKNOWN) {
+                throw new BadRequestException("비자 D-4-1이나 기타 비자 경우는 GPA, 힉년 입력이 필요없습니다");
+            }
+        }
+    }
+
     public void setGpaByVisa(Visa visa, Float gpa) {
-        if (languageVisas.contains(visa)) {
+        if (languageVisasAndOther.contains(visa)) {
             this.gpa = 0.0F;
         } else {
             this.gpa = gpa;
@@ -93,14 +105,14 @@ public class User {
     }
 
     public void applyLanguageVisaDefaults(Visa visa) {
-        if (languageVisas.contains(visa)) {
+        if (languageVisasAndOther.contains(visa)) {
             this.gpa = 0.0F;
             this.academicYear = AcademicYear.UNKNOWN;
         }
     }
 
     private void setAcademicYearByVisa(Visa visa, AcademicYear academicYear) {
-        if (languageVisas.contains(visa)) {
+        if (languageVisasAndOther.contains(visa)) {
             this.academicYear = AcademicYear.UNKNOWN;
         } else {
             this.academicYear = academicYear;
@@ -111,5 +123,31 @@ public class User {
         if (!this.enabled || this.isBlocked) {
             throw new IllegalStateException("block or unenabled");
         }
+    }
+
+    public boolean isPasswordValid(String password) {
+        if (password.length() < PASSWORD_LENGTH_CONDITION) {
+            return false;
+        }
+
+        boolean hasLetter = false;
+        boolean hasDigit = false;
+        boolean hasSpecialChar = false;
+
+        for (char c : password.toCharArray()) {
+            if (Character.isSpaceChar(c)) {
+                return false;
+            }
+
+            if (Character.isLetter(c)) {
+                hasLetter = true;
+            } else if (Character.isDigit(c)) {
+                hasDigit = true;
+            } else if (SPECIAL_CHARS.contains(c)) {
+                hasSpecialChar = true;
+            }
+        }
+
+        return hasLetter && hasDigit && hasSpecialChar;
     }
 }

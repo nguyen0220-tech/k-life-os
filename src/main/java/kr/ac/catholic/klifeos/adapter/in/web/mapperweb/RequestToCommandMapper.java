@@ -183,4 +183,12 @@ public class RequestToCommandMapper {
                 request.getNote()
         );
     }
+
+    public static ChangePasswordCommand toChangePasswordCommand(ChangePasswordRequest request) {
+        return new ChangePasswordCommand(
+                request.getOldPassword(),
+                request.getNewPassword(),
+                request.getConfirmPassword()
+        );
+    }
 }

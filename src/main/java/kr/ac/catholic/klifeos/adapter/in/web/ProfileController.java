@@ -1,19 +1,14 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
 import jakarta.validation.Valid;
-import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
-import kr.ac.catholic.klifeos.adapter.in.dto.UpdateInfoRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.UpdateStudyRequest;
-import kr.ac.catholic.klifeos.adapter.in.dto.UpdateVisaRequest;
+import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.RequestToCommandMapper;
+import kr.ac.catholic.klifeos.core.command.ChangePasswordCommand;
 import kr.ac.catholic.klifeos.core.command.UpdateInfoCommand;
 import kr.ac.catholic.klifeos.core.command.UpdateStudyCommand;
 import kr.ac.catholic.klifeos.core.command.UpdateVisaCommand;
-import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateInfoUseCase;
-import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateStudyUseCase;
-import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UpdateVisaUseCase;
-import kr.ac.catholic.klifeos.core.usecase.profile.port.in.UploadAvatarUseCase;
+import kr.ac.catholic.klifeos.core.usecase.profile.port.in.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -30,6 +25,7 @@ public class ProfileController {
     private final UpdateInfoUseCase updateInfoUseCase;
     private final UpdateVisaUseCase updateVisaUseCase;
     private final UpdateStudyUseCase updateStudyUseCase;
+    private final ChangePasswordUseCase changePasswordUseCase;
 
     @PostMapping("avatar")
     public ApiResponse<String> uploadAvatar(
@@ -85,5 +81,16 @@ public class ProfileController {
         String result = updateStudyUseCase.execute(userId, command);
 
         return ApiResponse.success(result);
+    }
+
+    @PostMapping("password")
+    public ApiResponse<String> changePassword(
+            @AuthenticationPrincipal Long userId,
+            @RequestBody @Valid ChangePasswordRequest request) {
+
+        ChangePasswordCommand command = RequestToCommandMapper.toChangePasswordCommand(request);
+        String response = changePasswordUseCase.execute(userId, command);
+
+        return ApiResponse.success(response);
     }
 }
