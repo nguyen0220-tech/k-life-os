@@ -8,6 +8,7 @@ import kr.ac.catholic.klifeos.core.common.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AlreadyExistsException;
+import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.RegistryUseCase;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.AccountVerificationPort;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.out.PasswordEncoderPort;
@@ -42,6 +43,9 @@ public class RegistryUseCaseImpl implements RegistryUseCase {
         }
 
         User newUser = new User();
+        if (!newUser.isPasswordValid(command.getPassword())) {
+            throw new BadRequestException("비밀번호는 8자 이상이며 숫자와 특수문자(!, @, #, $, %)를 포함해야 합니다.");
+        }
         newUser.setPassword(passwordEncoderPort.encode(command.getPassword()));
         newUser.register(command);
 

@@ -31,7 +31,7 @@ public class RefreshTokenUseCaseImpl implements RefreshTokenUseCase {
         refreshTokenPort.revokeTokenByUserIdAndDeviceId(
                 user.getId(), refreshToken.getDeviceId());
 
-        String accessToken = tokenGeneratorPort.generateAccessToken(user);
+        String accessToken = tokenGeneratorPort.generateAccessToken(user, refreshToken.getDeviceId());
         String newRefreshTokenStr = tokenGeneratorPort.generateRefreshToken();
 
         RefreshToken newRefreshToken = RefreshToken.create(

@@ -69,4 +69,12 @@ public class JwtUtils {
         }
     }
 
+    public String extractDeviceId(String token) {
+        return Jwts.parserBuilder()
+                .setSigningKey(getKey())
+                .build()
+                .parseClaimsJws(token)
+                .getBody()
+                .get("deviceId", String.class);
+    }
 }

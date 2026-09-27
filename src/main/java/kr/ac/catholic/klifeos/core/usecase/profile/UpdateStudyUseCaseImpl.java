@@ -30,6 +30,7 @@ public class UpdateStudyUseCaseImpl extends AbstractUpdateUserUseCase<UpdateStud
         if (command.getAcademicYear() != null) {
             user.setAcademicYear(command.getAcademicYear());
         }
+
         if (command.getCertifiedUniversity() != null) {
             user.setCertifiedUniversity(command.getCertifiedUniversity());
         }

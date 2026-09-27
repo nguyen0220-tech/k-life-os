@@ -1,16 +1,16 @@
 package kr.ac.catholic.klifeos.core.usecase.auth;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
+import kr.ac.catholic.klifeos.core.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.RefreshToken;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AccountBlockedException;
 import kr.ac.catholic.klifeos.core.exception.AccountInactiveException;
 import kr.ac.catholic.klifeos.core.exception.InvalidCredentialsException;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.out.*;
 import kr.ac.catholic.klifeos.core.result.AuthResult;
-import kr.ac.catholic.klifeos.core.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.usecase.auth.port.in.LoginUseCase;
+import kr.ac.catholic.klifeos.core.usecase.auth.port.out.*;
 import lombok.RequiredArgsConstructor;
 
 @UseCase
@@ -48,11 +48,12 @@ public class LoginUserUseCaseImpl implements LoginUseCase {
 
         loginAttemptPort.loginSuccess(username);
 
-        String accessToken = tokenGeneratorPort.generateAccessToken(user);
+        String deviceId = command.getDeviceId();
+        String accessToken = tokenGeneratorPort.generateAccessToken(user, deviceId);
         String refreshTokenStr = tokenGeneratorPort.generateRefreshToken();
 
-        refreshTokenPort.revokeTokenByUserIdAndDeviceId(user.getId(), command.getDeviceId());
-        RefreshToken refreshToken = RefreshToken.create(refreshTokenStr, user, command.getDeviceId());
+        refreshTokenPort.revokeTokenByUserIdAndDeviceId(user.getId(), deviceId);
+        RefreshToken refreshToken = RefreshToken.create(refreshTokenStr, user, deviceId);
 
         refreshTokenPort.save(refreshToken);
 

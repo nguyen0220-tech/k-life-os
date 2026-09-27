@@ -86,10 +86,12 @@ public class ProfileController {
     @PostMapping("password")
     public ApiResponse<String> changePassword(
             @AuthenticationPrincipal Long userId,
+            @RequestHeader("Authorization") String authHeader,
             @RequestBody @Valid ChangePasswordRequest request) {
 
+        String accessToken = authHeader.substring(7);
         ChangePasswordCommand command = RequestToCommandMapper.toChangePasswordCommand(request);
-        String response = changePasswordUseCase.execute(userId, command);
+        String response = changePasswordUseCase.execute(userId, command, accessToken);
 
         return ApiResponse.success(response);
     }

@@ -16,12 +16,13 @@ public class JwtTokenAdapter implements TokenGeneratorPort {
     private final JwtUtils jwtUtils;
 
     @Override
-    public String generateAccessToken(User user) {
+    public String generateAccessToken(User user, String deviceId) {
         Map<String, Object> claims = new HashMap<>();
 
         claims.put("userId", user.getId());
         claims.put("username", user.getUsername());
         claims.put("role", "ROLE_" + user.getRole().name());
+        claims.put("deviceId", deviceId);
 
         return jwtUtils.generateAccessToken(user.getUsername(), claims);
     }
@@ -30,5 +31,10 @@ public class JwtTokenAdapter implements TokenGeneratorPort {
     public String generateRefreshToken() {
 
         return UUID.randomUUID().toString();
+    }
+
+    @Override
+    public String extractDeviceId(String accessToken) {
+        return jwtUtils.extractDeviceId(accessToken);
     }
 }

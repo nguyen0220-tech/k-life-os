@@ -35,4 +35,10 @@ public interface SDataRefreshTokenRepository extends JpaRepository<RefreshTokenJ
             WHERE rf.refreshToken = :token
             """)
     Optional<RefreshTokenJpaEntity> findByRefreshTokenWithUser(@Param("token") String token);
+
+    @Modifying
+    @Query("UPDATE RefreshTokenJpaEntity r " +
+            "SET r.revoked = true " +
+            "WHERE r.user.id = :userId AND r.deviceId != :deviceId AND r.revoked = false")
+    void revokeByUserIdAndOtherDeviceId(Long userId, String deviceId);
 }
