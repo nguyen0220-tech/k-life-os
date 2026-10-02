@@ -3,10 +3,6 @@ package kr.ac.catholic.klifeos.adapter.in.web.mapperweb;
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.command.*;
-import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
-import kr.ac.catholic.klifeos.core.domain.constant.PayType;
-
-import java.math.BigDecimal;
 
 public class RequestToCommandMapper {
     public static RegistryCommand toRegistryCommand(RegistryRequest request) {
@@ -109,61 +105,6 @@ public class RequestToCommandMapper {
                 request.getOvertimeMinutes(),
                 request.getNote()
         );
-    }
-
-
-    public static CalculateWageCommand convertToCalculateDailyWageCommand(WorkingContractDTO workingContract) {
-        TaxSummary taxSummary = new TaxSummary(
-                workingContract.isNationalPension(), workingContract.isHealthInsurance(),
-                workingContract.isEmploymentInsurance(), workingContract.isHasIncomeTax(),
-                workingContract.isHasLocalIncomeTax(), workingContract.getManualEntry());
-
-        PayCycle payCycle = workingContract.getPayCycle();
-        WorkingTargetDTO target = workingContract.getTarget();
-        BigDecimal baseWage = workingContract.getBaseWage();
-        boolean isPaidBreak = workingContract.isPaidBreak();
-
-        if (target instanceof DailyWorkingDTO) {
-            return new CalculateWageCommand(
-                    payCycle,
-                    PayType.DAILY,
-                    baseWage,
-                    isPaidBreak,
-                    null, null, null, null,
-                    taxSummary,
-                    false,
-                    null
-            );
-        } else if (target instanceof WeeklyWorkingDTO weekly) {
-            return new CalculateWageCommand(
-                    payCycle,
-                    weekly.getPayType(),
-                    baseWage,
-                    isPaidBreak,
-                    weekly.getWeekendRate(),
-                    weekly.getHolidayRate(),
-                    weekly.getNightShiftRate(),
-                    weekly.getOvertimeRate(),
-                    taxSummary,
-                    weekly.isEligibleForWeeklyHolidayAllowance(),
-                    weekly.getContractualWorkingDays()
-            );
-        } else {
-            MonthlyWorkingDTO monthly = (MonthlyWorkingDTO) target;
-            return new CalculateWageCommand(
-                    payCycle,
-                    monthly.getPayType(),
-                    baseWage,
-                    isPaidBreak,
-                    monthly.getWeekendRate(),
-                    monthly.getHolidayRate(),
-                    monthly.getNightShiftRate(),
-                    monthly.getOvertimeRate(),
-                    taxSummary,
-                    monthly.isEligibleForWeeklyHolidayAllowance(),
-                    monthly.getContractualWorkingDays()
-            );
-        }
     }
 
     public static UpdateWorkingContractCommand toUpdateWorkingContractCommand(UpdateWorkingContractRequest request) {

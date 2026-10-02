@@ -8,7 +8,7 @@ import java.util.Optional;
 public interface WorkingContractPort {
     Optional<WorkingContract> getWorkingContract(Long id);
 
-    Optional<WorkingContract> getWorkingContractWithJuhyuSuDangContractual(Long id);
+    Optional<WorkingContract> getWorkingContractWithJuHyuSuDangContractual(Long id);
 
     List<WorkingContract> getAllByUserId(Long userId);
 

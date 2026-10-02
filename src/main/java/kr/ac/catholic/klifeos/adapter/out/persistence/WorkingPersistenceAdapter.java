@@ -30,7 +30,7 @@ public class WorkingPersistenceAdapter
     }
 
     @Override
-    public Optional<WorkingContract> getWorkingContractWithJuhyuSuDangContractual(Long id) {
+    public Optional<WorkingContract> getWorkingContractWithJuHyuSuDangContractual(Long id) {
         return workingContractRepository.findWorkingContractWithJuHyuSuDangContractual(id)
                 .map(WorkingJpaMapper::toDomain);
     }
@@ -90,7 +90,7 @@ public class WorkingPersistenceAdapter
         LocalDate lastDay = yearMonth.atEndOfMonth();
 
         return workRecordRepository.findAllByContractIs(contractIds, firstDay, lastDay).stream()
-                .map(WorkingJpaMapper::toDomain)
+                .map(WorkingJpaMapper::toDomainNonUser)
                 .toList();
     }
 

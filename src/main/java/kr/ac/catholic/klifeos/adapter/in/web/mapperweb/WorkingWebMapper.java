@@ -1,13 +1,17 @@
 package kr.ac.catholic.klifeos.adapter.in.web.mapperweb;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
+import kr.ac.catholic.klifeos.core.domain.TaxPolicy;
+import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractOverviewResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
+import kr.ac.catholic.klifeos.core.result.WorkingContractSummaryResult;
 
 import java.time.DayOfWeek;
+import java.util.List;
 
 
 public class WorkingWebMapper {
@@ -67,6 +71,52 @@ public class WorkingWebMapper {
         return overviewDTO;
     }
 
+    public static WorkingContract toWorkingContract(WorkingContractDTO dto) {
+        WorkingContract contract = new WorkingContract();
+        contract.setPayCycle(dto.getPayCycle());
+        contract.setBaseWage(dto.getBaseWage());
+        WorkingTargetDTO target = dto.getTarget();
+        if (target instanceof DailyWorkingDTO daily) {
+            contract.setPayType(daily.getPayType());
+            contract.setWeekendRate(null);
+            contract.setHolidayRate(null);
+            contract.setNightShiftRate(null);
+            contract.setOvertimeRate(null);
+            contract.setEligibleForWeeklyHolidayAllowance(false);
+            contract.setContractualWorkingDays(null);
+        } else if (target instanceof WeeklyWorkingDTO weekly) {
+            contract.setPayType(weekly.getPayType());
+            contract.setWeekendRate(weekly.getWeekendRate());
+            contract.setHolidayRate(weekly.getHolidayRate());
+            contract.setNightShiftRate(weekly.getNightShiftRate());
+            contract.setOvertimeRate(weekly.getOvertimeRate());
+            contract.setEligibleForWeeklyHolidayAllowance(weekly.isEligibleForWeeklyHolidayAllowance());
+            contract.setContractualWorkingDays(weekly.getContractualWorkingDays());
+        } else if (target instanceof MonthlyWorkingDTO monthly) {
+            contract.setPayType(monthly.getPayType());
+            contract.setWeekendRate(monthly.getWeekendRate());
+            contract.setHolidayRate(monthly.getHolidayRate());
+            contract.setNightShiftRate(monthly.getNightShiftRate());
+            contract.setOvertimeRate(monthly.getOvertimeRate());
+            contract.setEligibleForWeeklyHolidayAllowance(monthly.isEligibleForWeeklyHolidayAllowance());
+            contract.setContractualWorkingDays(monthly.getContractualWorkingDays());
+        }
+        contract.setPaidBreak(dto.isPaidBreak());
+        TaxPolicy taxPolicy = new TaxPolicy(
+                dto.isNationalPension(),
+                dto.isHealthInsurance(),
+                dto.isAccidentInsurance(),
+                dto.isEmploymentInsurance(),
+                dto.isHasIncomeTax(),
+                dto.isHasLocalIncomeTax(),
+                dto.getManualEntry(),
+                dto.getManualEntryDesc()
+        );
+        contract.setTaxPolicy(taxPolicy);
+
+        return contract;
+    }
+
     private static PayDayTarget getTarget(WorkingContractOverviewResult result) {
         PayCycle payCycle = result.getPayCycle();
         switch (payCycle) {
@@ -111,5 +161,21 @@ public class WorkingWebMapper {
         workRecordDTO.setWage(result.getWage());
 
         return workRecordDTO;
+    }
+
+    public static List<WorkSummaryDTO> toWorkSummaryDTO(List<WorkingContractSummaryResult> results) {
+        return results.stream()
+                .map(r -> new WorkSummaryDTO(
+                        r.id(),
+                        r.workingPlace(),
+                        r.grossSalary(),
+                        toListWorkRecordDTO(r.recordResults())))
+                .toList();
+    }
+
+    private static List<WorkRecordDTO> toListWorkRecordDTO(List<WorkRecordResult> results) {
+        return results.stream()
+                .map(WorkingWebMapper::toWorkRecordDTO)
+                .toList();
     }
 }

@@ -5,6 +5,7 @@ scalar Date
 extend type Query {
     workingContracts(yearMonth:String!): WorkingOverview
     workingContract(id:ID!):WorkingContract
+    totalWorks(yearMonth:String!):[WorkContract]
 }
 
 type WorkingOverview {
@@ -112,4 +113,11 @@ type WorkRecord{
 
     wage:BigDecimal!
 
+}
+
+type WorkContract{
+    id: ID!
+    workingPlace: String!
+    grossSalary:BigDecimal!
+    workRecords:[WorkRecord]
 }

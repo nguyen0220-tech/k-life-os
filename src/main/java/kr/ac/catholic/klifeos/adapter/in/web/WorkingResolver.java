@@ -1,12 +1,12 @@
 package kr.ac.catholic.klifeos.adapter.in.web;
 
 import kr.ac.catholic.klifeos.adapter.in.dto.*;
-import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.RequestToCommandMapper;
 import kr.ac.catholic.klifeos.adapter.in.web.mapperweb.WorkingWebMapper;
-import kr.ac.catholic.klifeos.core.command.CalculateWageCommand;
 import kr.ac.catholic.klifeos.core.result.MonthlyWorkRecordSummaryResult;
 import kr.ac.catholic.klifeos.core.result.WorkingContractResult;
+import kr.ac.catholic.klifeos.core.result.WorkingContractSummaryResult;
 import kr.ac.catholic.klifeos.core.result.WorkingOverviewResult;
+import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetTotalWorksByUserId;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetWorkRecordsByContractIdUseCase;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetWorkingContractByIdUseCase;
 import kr.ac.catholic.klifeos.core.usecase.working.port.in.GetWorkingOverviewByUserIdUseCase;
@@ -26,6 +26,7 @@ public class WorkingResolver {
     private final GetWorkingContractByIdUseCase getWorkingContractByIdUseCase;
     private final GetWorkingOverviewByUserIdUseCase getWorkingOverviewByUserIdUseCase;
     private final GetWorkRecordsByContractIdUseCase getWorkRecordsByContractIdUseCase;
+    private final GetTotalWorksByUserId getTotalWorksByUserId;
 
     @QueryMapping
     public WorkingOverview workingContracts(
@@ -50,6 +51,18 @@ public class WorkingResolver {
         return WorkingWebMapper.workingContractDTO(result);
     }
 
+    @QueryMapping
+    public List<WorkSummaryDTO> totalWorks(
+            @AuthenticationPrincipal Long userId,
+            @Argument YearMonth yearMonth) {
+
+        List<WorkingContractSummaryResult> result = getTotalWorksByUserId.execute(
+                userId,
+                yearMonth
+        );
+        return WorkingWebMapper.toWorkSummaryDTO(result);
+    }
+
     @SchemaMapping(typeName = "WorkingContract")
     public WorkingTargetDTO target(WorkingContractDTO workingContract) {
         return workingContract.getTarget();
@@ -61,11 +74,8 @@ public class WorkingResolver {
             @Argument YearMonth yearMonth) {
         Long workingContractId = workingContract.getId();
 
-        CalculateWageCommand command = RequestToCommandMapper.convertToCalculateDailyWageCommand(
-                workingContract);
-
         MonthlyWorkRecordSummaryResult results = getWorkRecordsByContractIdUseCase
-                .execute(workingContractId, yearMonth, command);
+                .execute(workingContractId, yearMonth, WorkingWebMapper.toWorkingContract(workingContract));
 
         List<WorkRecordDTO> recordDTOS = results.getRecords().stream()
                 .map(WorkingWebMapper::toWorkRecordDTO)

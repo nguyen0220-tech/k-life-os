@@ -27,7 +27,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.getGrossSalary;
-import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.getJuHyuSuDang;
 
 @UseCase
 @RequiredArgsConstructor
@@ -48,7 +47,8 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         }
 
         // 2.Batch
-        Map<Long, List<WorkRecord>> recordsByContract = fetchAndGroupWorkRecords(workingContracts, yearMonth);
+        YearMonth lastMonth = yearMonth.minusMonths(1);
+        Map<Long, List<WorkRecord>> recordsByContract = fetchAndGroupWorkRecords(workingContracts, lastMonth);
         Set<LocalDate> holidays = getHolidaySet(yearMonth);
 
         // Tax
@@ -95,7 +95,7 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         WorkingContractOverviewResult result = WorkingDomainMapper.workingContractOverviewResult(contract);
 
         // 3. Tính toán Lương và Thuế
-        BigDecimal juHyuSuDang = getJuHyuSuDang(
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(
                 contract.getPayCycle(),
                 command.payType(),
                 contract.isEligibleForWeeklyHolidayAllowance(),
@@ -119,7 +119,7 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         return result;
     }
 
-    private CalculateWageCommand convertToCommand(WorkingContract contract) {
+    protected static CalculateWageCommand convertToCommand(WorkingContract contract) {
         return new CalculateWageCommand(
                 contract.getPayCycle(),
                 contract.getPayType(),

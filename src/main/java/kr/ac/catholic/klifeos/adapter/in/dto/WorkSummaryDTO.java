@@ -1,0 +1,12 @@
+package kr.ac.catholic.klifeos.adapter.in.dto;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+public record WorkSummaryDTO(
+        Long id,
+        String workingPlace,
+        BigDecimal grossSalary,
+        List<WorkRecordDTO> workRecords
+) {
+}
