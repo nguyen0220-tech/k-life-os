@@ -119,5 +119,6 @@ type WorkContract{
     id: ID!
     workingPlace: String!
     grossSalary:BigDecimal!
+    totalWorkTimeMinutes:Int!
     workRecords:[WorkRecord]
 }

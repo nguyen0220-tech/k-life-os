@@ -16,11 +16,13 @@ import kr.ac.catholic.klifeos.core.usecase.working.port.out.TaxRatePort;
 import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkRecordPort;
 import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkingContractPort;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -37,41 +39,57 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
     private final TaxRatePort taxRatePort;
 
     @Override
-    public WorkingOverviewResult execute(Long userId, YearMonth yearMonth) {
-        // 1. Lấy danh sách hợp đồng
+    public WorkingOverviewResult execute(Long userId, YearMonth inputYearMonth) {
         List<WorkingContract> workingContracts = workingContractPort.getAllByUserId(userId);
         if (workingContracts.isEmpty()) {
-            return new WorkingOverviewResult(List.of(), 0, yearMonth);
+            return new WorkingOverviewResult(List.of(), 0, inputYearMonth);
         }
 
-        // 2.Batch
-        YearMonth lastMonth = yearMonth.minusMonths(1);
-        Map<Long, List<WorkRecord>> recordsByContract = fetchAndGroupWorkRecords(workingContracts, lastMonth);
-        Set<LocalDate> holidays = getHolidaySet(yearMonth);
+        LocalDate now = LocalDate.now();
 
-        // Tax
+        Map<Long, List<WorkRecord>> allRecordsByContract = extractWorkRecordsByContract(workingContracts, now);
+
+        Set<LocalDate> holidays = getHolidaySet(inputYearMonth);
         TaxRates taxRates = taxRatePort.getTaxRates();
 
-        // 3. Tính toán và Map kết quả
         List<WorkingContractOverviewResult> workingContractResults = workingContracts.stream()
                 .map(contract -> {
-                    List<WorkRecord> workRecords = recordsByContract.getOrDefault(contract.getId(), List.of());
+                    List<WorkRecord> workRecords = allRecordsByContract.getOrDefault(contract.getId(), List.of());
                     return buildContractOverviewResult(contract, workRecords, holidays, taxRates);
                 })
                 .toList();
 
-        return new WorkingOverviewResult(workingContractResults, workingContracts.size(), yearMonth);
+        return new WorkingOverviewResult(workingContractResults, workingContracts.size(), inputYearMonth);
     }
 
-    private Map<Long, List<WorkRecord>> fetchAndGroupWorkRecords(List<WorkingContract> contracts, YearMonth yearMonth) {
-        List<Long> contractIds = contracts.stream()
-                .map(WorkingContract::getId)
-                .toList();
+    private @NonNull Map<Long, List<WorkRecord>> extractWorkRecordsByContract(
+            List<WorkingContract> workingContracts,
+            LocalDate now) {
+        // 1. Phân loại Hợp đồng theo Target YearMonth
+        // Kết quả sẽ là Map: { 2023-09: [Contract A], 2023-10: [Contract B, Contract C] }
+        Map<YearMonth, List<WorkingContract>> contractsByTargetMonth = workingContracts.stream()
+                .collect(Collectors.groupingBy(contract -> contract.getTargetWorkMonth(now)));
 
-        List<WorkRecord> records = workRecordPort.getThisMonthWorkRecordsByContractIds(contractIds, yearMonth);
+        // 2. Fetch WorkRecords theo từng nhóm Tháng (Batch Query)
+        Map<Long, List<WorkRecord>> allRecordsByContract = new HashMap<>();
 
-        return records.stream()
-                .collect(Collectors.groupingBy(r -> r.getContract().getId()));
+        for (Map.Entry<YearMonth, List<WorkingContract>> entry : contractsByTargetMonth.entrySet()) {
+            YearMonth targetMonth = entry.getKey();
+            List<Long> contractIdsInThisMonth = entry.getValue().stream()
+                    .map(WorkingContract::getId)
+                    .toList();
+
+            // Lấy records cho nhóm hợp đồng này trong targetMonth
+            List<WorkRecord> records = workRecordPort.getThisMonthWorkRecordsByContractIds(
+                    contractIdsInThisMonth, targetMonth);
+
+            // Group lại theo contractId và nhét vào Map tổng
+            Map<Long, List<WorkRecord>> groupedRecords = records.stream()
+                    .collect(Collectors.groupingBy(r -> r.getContract().getId()));
+
+            allRecordsByContract.putAll(groupedRecords);
+        }
+        return allRecordsByContract;
     }
 
     private WorkingContractOverviewResult buildContractOverviewResult(
@@ -93,9 +111,7 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         WorkingContractOverviewResult result = WorkingDomainMapper.workingContractOverviewResult(contract);
 
         // 3. Tính toán Lương và Thuế
-        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(workRecords.stream()
-                .map(WorkingDomainMapper::toWorkRecordResult)
-                .toList());
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(workRecords);
 
         BigDecimal grossSalary = contract.getGrossSalary(workRecords)
                 .add(juHyuSuDang);
@@ -191,3 +207,17 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         return pension.add(health).add(employment).add(incomeTax).add(longTermCare).add(localTax).add(manualEntry);
     }
 }
+
+/*
+độ phân tán của ngày nhận lương (Pay Day) so với ngày hôm nay. 03/10/2026 làm ví dụ:
+
+Trường hợp 1: Hợp đồng 27, 28     nhận lương mùng 1 hoặc mùng 2 (Đã qua so với mùng 3  Target: tháng 10)
+              Hợp đồng 23, 25, 26 nhận lương mùng 10 (Chưa tới so với mùng 3 Target: tháng 9).
+              Hệ thống chia làm 2 nhóm (tháng 9 và tháng 10). Vòng lặp chạy 2 lần ->  Sinh ra 2 câu query.
+
+Trường hợp 2  Giả sử sang ngày mai, user này xóa mấy cái hợp đồng mùng 1 đi,
+              chỉ còn lại các hợp đồng nhận lương mùng 10 và 15.
+              Vì mùng 4/10 vẫn nhỏ hơn mùng 10 và 15, tất cả các hợp đồng đều đồng loạt tính lương cho tháng 9.
+              Hệ thống lúc này gom lại thành đúng 1 nhóm (Tháng 9)
+              Vòng lặp chạy 1 lần sinh ra 1 câu query duy nhất.
+ */

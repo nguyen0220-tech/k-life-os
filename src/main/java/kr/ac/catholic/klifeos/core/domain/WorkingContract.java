@@ -8,7 +8,6 @@ import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.exception.UnsupportedStrategyException;
-import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,6 +18,7 @@ import java.math.RoundingMode;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -191,7 +191,7 @@ public class WorkingContract {
                 && Objects.equals(this.note, note);
     }
 
-    public BigDecimal getJuHyuSuDang(List<WorkRecordResult> results) {
+    public BigDecimal getJuHyuSuDang(List<WorkRecord> results) {
 
         BigDecimal juHyuSuDang = BigDecimal.ZERO;
         if (this.payCycle == PayCycle.DAILY ||
@@ -200,8 +200,8 @@ public class WorkingContract {
             return juHyuSuDang;
         }
 
-        List<List<WorkRecordResult>> recordsIntoWeeks = splitRecordsIntoWeeks(results);
-        for (List<WorkRecordResult> recordByWeekly : recordsIntoWeeks) {
+        List<List<WorkRecord>> recordsIntoWeeks = splitRecordsIntoWeeks(results);
+        for (List<WorkRecord> recordByWeekly : recordsIntoWeeks) {
             BigDecimal weeklySuDang = calculateJuHyuSuDangWeekly(
                     this.contractualWorkingDays,
                     this.paidBreak,
@@ -213,8 +213,8 @@ public class WorkingContract {
         return juHyuSuDang;
     }
 
-    private List<List<WorkRecordResult>> splitRecordsIntoWeeks(List<WorkRecordResult> results) {
-        Map<LocalDate, List<WorkRecordResult>> groupedByMonday = results.stream()
+    private List<List<WorkRecord>> splitRecordsIntoWeeks(List<WorkRecord> records) {
+        Map<LocalDate, List<WorkRecord>> groupedByMonday = records.stream()
                 .collect(Collectors.groupingBy(
                         record -> record.getWorkingDay().with(DayOfWeek.MONDAY), // Key: Lấy workingDay của object ép về Thứ 2
                         TreeMap::new, // Dùng TreeMap để danh sách các tuần tự động sắp xếp theo thời gian
@@ -227,12 +227,12 @@ public class WorkingContract {
     private BigDecimal calculateJuHyuSuDangWeekly(
             Set<DayOfWeek> contractualWorkingDays,
             boolean isPaidBreak, BigDecimal baseWage,
-            List<WorkRecordResult> recordResults) {
+            List<WorkRecord> recordResults) {
 
         long weeklyWorkTimeMinutes = getJuHyuTimeMinutes(isPaidBreak, recordResults);
 
         Set<DayOfWeek> actualWorkingDays = recordResults.stream()
-                .map(WorkRecordResult::getWorkingDay)
+                .map(WorkRecord::getWorkingDay)
                 .map(LocalDate::getDayOfWeek).collect(Collectors.toSet());
 
         if (!isJuHyuSuDangEligible(weeklyWorkTimeMinutes, contractualWorkingDays, actualWorkingDays)) {
@@ -249,8 +249,8 @@ public class WorkingContract {
                 .divide(BigDecimal.valueOf(STANDARD_WEEKLY_MINUTES * MINUTES_PER_HOUR), 2, RoundingMode.HALF_UP);
     }
 
-    private long getJuHyuTimeMinutes(boolean isPaidBreak, List<WorkRecordResult> recordResults) {
-        return recordResults.stream().mapToLong(r -> {
+    private long getJuHyuTimeMinutes(boolean isPaidBreak, List<WorkRecord> records) {
+        return records.stream().mapToLong(r -> {
             long minutes = r.getTotalMinutes();
             if (!isPaidBreak) {
                 minutes -= (r.getBreakNormalMinutes() + r.getBreakNightMinutes());
@@ -281,5 +281,23 @@ public class WorkingContract {
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
             case null -> throw new IllegalArgumentException("지원하지 않는 급여 유형입니다");
         };
+    }
+
+    public YearMonth getTargetWorkMonth(LocalDate currentDate) {
+        //Nếu là lương ngày/tuần thì trả về tháng này
+        if (this.payCycle == PayCycle.DAILY || this.payCycle == PayCycle.WEEKLY) {
+            return YearMonth.from(currentDate);
+        }
+
+        int payDay = this.isEndOfMonthPay ? currentDate.lengthOfMonth() : this.payDayOfMonth;
+
+        // Nếu hôm nay ĐÃ QUA ngày nhận lương của tháng này -> Chu kỳ tiếp theo sẽ trả cho tháng HIỆN TẠI
+        if (currentDate.getDayOfMonth() > payDay) {
+            return YearMonth.from(currentDate);
+        }
+        // Nếu hôm nay CHƯA TỚI hoặc ĐÚNG BẰNG ngày nhận lương -> Sắp tới sẽ nhận lương của tháng TRƯỚC
+        else {
+            return YearMonth.from(currentDate).minusMonths(1);
+        }
     }
 }

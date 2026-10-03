@@ -57,8 +57,7 @@ public class WorkingResolver {
             @Argument YearMonth yearMonth) {
 
         List<WorkingContractSummaryResult> result = getTotalWorksByUserId.execute(
-                userId,
-                yearMonth
+                userId, yearMonth
         );
         return WorkingWebMapper.toWorkSummaryDTO(result);
     }

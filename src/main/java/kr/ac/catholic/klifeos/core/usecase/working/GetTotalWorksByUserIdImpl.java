@@ -86,16 +86,16 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
             r.setDailyWage(command, isHoliday);
         });
 
-        List<WorkRecordResult> recordResults = recordsByContract.stream()
-                .map(WorkingDomainMapper::toWorkRecordResult)
-                .toList();
-
-        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(recordResults);
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(recordsByContract);
 
         BigDecimal grossSalary = contract.getGrossSalary(recordsByContract)
                 .add(juHyuSuDang);
 
         long totalWorkTimeMinutes = calTotalWorkTimeMinutes(recordsByContract);
+
+        List<WorkRecordResult> recordResults = recordsByContract.stream()
+                .map(WorkingDomainMapper::toWorkRecordResult)
+                .toList();
 
         return new WorkingContractSummaryResult(
                 contract.getId(),

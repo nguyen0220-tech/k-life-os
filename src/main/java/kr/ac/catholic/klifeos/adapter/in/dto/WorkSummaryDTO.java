@@ -7,6 +7,7 @@ public record WorkSummaryDTO(
         Long id,
         String workingPlace,
         BigDecimal grossSalary,
+        long totalWorkTimeMinutes,
         List<WorkRecordDTO> workRecords
 ) {
 }

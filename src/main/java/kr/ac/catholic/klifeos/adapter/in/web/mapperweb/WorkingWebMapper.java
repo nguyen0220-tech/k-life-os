@@ -169,6 +169,7 @@ public class WorkingWebMapper {
                         r.id(),
                         r.workingPlace(),
                         r.grossSalary(),
+                        r.totalWorkTimeMinutes(),
                         toListWorkRecordDTO(r.recordResults())))
                 .toList();
     }

@@ -49,7 +49,7 @@ public class GetWorkRecordsByContractIdUseCaseImpl implements GetWorkRecordsByCo
                 .map(WorkingDomainMapper::toWorkRecordResult)
                 .toList();
 
-        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(results);
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(records);
 
         BigDecimal grossSalary = contract.getGrossSalary(records)
                 .add(juHyuSuDang);
