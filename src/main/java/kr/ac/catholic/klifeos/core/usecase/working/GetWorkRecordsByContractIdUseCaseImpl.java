@@ -5,7 +5,6 @@ import kr.ac.catholic.klifeos.core.common.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.Holiday;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
-import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 import kr.ac.catholic.klifeos.core.mapperdomain.WorkingDomainMapper;
 import kr.ac.catholic.klifeos.core.result.MonthlyWorkRecordSummaryResult;
 import kr.ac.catholic.klifeos.core.result.WorkRecordResult;
@@ -17,7 +16,8 @@ import lombok.RequiredArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
-import java.util.*;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkingOverviewByUserIdUseCaseImpl.convertToCommand;
@@ -51,7 +51,7 @@ public class GetWorkRecordsByContractIdUseCaseImpl implements GetWorkRecordsByCo
 
         BigDecimal juHyuSuDang = contract.getJuHyuSuDang(results);
 
-        BigDecimal grossSalary = calculateGrossSalary(records, command.payType(), command.baseWage())
+        BigDecimal grossSalary = contract.getGrossSalary(records)
                 .add(juHyuSuDang);
         long totalWorkTimeMinutes = calTotalWorkTimeMinutes(records);
 
@@ -67,25 +67,10 @@ public class GetWorkRecordsByContractIdUseCaseImpl implements GetWorkRecordsByCo
                 .collect(Collectors.toSet());
     }
 
-    private BigDecimal calculateGrossSalary(List<WorkRecord> records, PayType payType, BigDecimal baseWage) {
-
-        return getGrossSalary(records, payType, baseWage);
-    }
-
-    protected static BigDecimal getGrossSalary(List<WorkRecord> records, PayType payType, BigDecimal baseWage) {
-        return switch (payType) {
-            case MONTHLY -> baseWage;
-            case DAILY -> baseWage.multiply(BigDecimal.valueOf(records.size()));
-            case HOURLY -> records.stream()
-                    .map(WorkRecord::getWage)
-                    .filter(Objects::nonNull)
-                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-            case null -> throw new IllegalArgumentException("지원하지 않는 급여 유형입니다");
-        };
-    }
-
-    private long calTotalWorkTimeMinutes(List<WorkRecord> records) {
-        return records.stream().mapToLong(r -> r.getTotalMinutes() + r.getOvertimeMinutes()).sum();
+    protected static long calTotalWorkTimeMinutes(List<WorkRecord> records) {
+        return records.stream()
+                .mapToLong(r -> r.getTotalMinutes() + r.getOvertimeMinutes())
+                .sum();
     }
 
 }

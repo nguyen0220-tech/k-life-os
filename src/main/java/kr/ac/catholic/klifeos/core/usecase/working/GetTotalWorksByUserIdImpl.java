@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.getGrossSalary;
+import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.calTotalWorkTimeMinutes;
 import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkingOverviewByUserIdUseCaseImpl.convertToCommand;
 
 @UseCase
@@ -92,17 +92,16 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
 
         BigDecimal juHyuSuDang = contract.getJuHyuSuDang(recordResults);
 
-        BigDecimal grossSalary = getGrossSalary(
-                recordsByContract,
-                contract.getPayType(),
-                contract.getBaseWage())
+        BigDecimal grossSalary = contract.getGrossSalary(recordsByContract)
                 .add(juHyuSuDang);
+
+        long totalWorkTimeMinutes = calTotalWorkTimeMinutes(recordsByContract);
 
         return new WorkingContractSummaryResult(
                 contract.getId(),
                 contract.getWorkingPlace(),
                 grossSalary,
-                0,
+                totalWorkTimeMinutes,
                 recordResults
         );
     }

@@ -26,8 +26,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.getGrossSalary;
-
 @UseCase
 @RequiredArgsConstructor
 public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverviewByUserIdUseCase {
@@ -99,7 +97,7 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
                 .map(WorkingDomainMapper::toWorkRecordResult)
                 .toList());
 
-        BigDecimal grossSalary = getGrossSalary(workRecords, contract.getPayType(), contract.getBaseWage())
+        BigDecimal grossSalary = contract.getGrossSalary(workRecords)
                 .add(juHyuSuDang);
 
         BigDecimal totalTax = calculateTotalTax(grossSalary, command.taxSummary(), taxRates);
@@ -113,7 +111,6 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
 
     protected static CalculateWageCommand convertToCommand(WorkingContract contract) {
         return new CalculateWageCommand(
-                contract.getPayCycle(),
                 contract.getPayType(),
                 contract.getBaseWage(),
                 contract.isPaidBreak(),
@@ -128,9 +125,7 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
                         contract.getTaxPolicy().isHasIncomeTax(),
                         contract.getTaxPolicy().isHasLocalIncomeTax(),
                         contract.getTaxPolicy().getManualEntry()
-                ),
-                contract.isEligibleForWeeklyHolidayAllowance(),
-                contract.getContractualWorkingDays()
+                )
         );
     }
 

@@ -270,4 +270,16 @@ public class WorkingContract {
 
         return workTimeCondition && workDayCondition;
     }
+
+    public BigDecimal getGrossSalary(List<WorkRecord> records) {
+        return switch (this.payType) {
+            case MONTHLY -> this.baseWage;
+            case DAILY -> this.baseWage.multiply(BigDecimal.valueOf(records.size()));
+            case HOURLY -> records.stream()
+                    .map(WorkRecord::getWage)
+                    .filter(Objects::nonNull)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            case null -> throw new IllegalArgumentException("지원하지 않는 급여 유형입니다");
+        };
+    }
 }
