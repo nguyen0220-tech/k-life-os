@@ -191,28 +191,21 @@ public class WorkingContract {
                 && Objects.equals(this.note, note);
     }
 
-    public BigDecimal getJuHyuSuDang(
-            PayCycle payCycle,
-            PayType payType,
-            boolean eligibleForWeeklyHolidayAllowance,
-            boolean paidBreak,
-            Set<DayOfWeek> contractualWorkingDays,
-            BigDecimal baseWage,
-            List<WorkRecordResult> results) {
+    public BigDecimal getJuHyuSuDang(List<WorkRecordResult> results) {
 
         BigDecimal juHyuSuDang = BigDecimal.ZERO;
-        if (payCycle == PayCycle.DAILY ||
-                payType == PayType.DAILY || payType == PayType.MONTHLY ||
-                !eligibleForWeeklyHolidayAllowance) {
+        if (this.payCycle == PayCycle.DAILY ||
+                this.payType == PayType.DAILY || this.payType == PayType.MONTHLY ||
+                !this.eligibleForWeeklyHolidayAllowance) {
             return juHyuSuDang;
         }
 
         List<List<WorkRecordResult>> recordsIntoWeeks = splitRecordsIntoWeeks(results);
         for (List<WorkRecordResult> recordByWeekly : recordsIntoWeeks) {
             BigDecimal weeklySuDang = calculateJuHyuSuDangWeekly(
-                    contractualWorkingDays,
-                    paidBreak,
-                    baseWage,
+                    this.contractualWorkingDays,
+                    this.paidBreak,
+                    this.baseWage,
                     recordByWeekly);
 
             juHyuSuDang = juHyuSuDang.add(weeklySuDang);

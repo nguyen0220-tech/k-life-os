@@ -78,7 +78,6 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
             WorkingContract contract,
             List<WorkRecord> recordsByContract,
             Set<LocalDate> holidays) {
-
         CalculateWageCommand command = convertToCommand(contract);
 
         recordsByContract.forEach(r -> {
@@ -91,15 +90,8 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
                 .map(WorkingDomainMapper::toWorkRecordResult)
                 .toList();
 
-        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(
-                contract.getPayCycle(),
-                command.payType(),
-                contract.isEligibleForWeeklyHolidayAllowance(),
-                contract.isPaidBreak(),
-                contract.getContractualWorkingDays(),
-                contract.getBaseWage(),
-                recordResults
-        );
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(recordResults);
+
         BigDecimal grossSalary = getGrossSalary(
                 recordsByContract,
                 contract.getPayType(),

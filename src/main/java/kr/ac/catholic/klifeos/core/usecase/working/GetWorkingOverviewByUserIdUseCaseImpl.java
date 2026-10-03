@@ -95,17 +95,9 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         WorkingContractOverviewResult result = WorkingDomainMapper.workingContractOverviewResult(contract);
 
         // 3. Tính toán Lương và Thuế
-        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(
-                contract.getPayCycle(),
-                command.payType(),
-                contract.isEligibleForWeeklyHolidayAllowance(),
-                contract.isPaidBreak(),
-                contract.getContractualWorkingDays(),
-                contract.getBaseWage(),
-                workRecords.stream()
-                        .map(WorkingDomainMapper::toWorkRecordResult)
-                        .toList()
-        );
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(workRecords.stream()
+                .map(WorkingDomainMapper::toWorkRecordResult)
+                .toList());
 
         BigDecimal grossSalary = getGrossSalary(workRecords, contract.getPayType(), contract.getBaseWage())
                 .add(juHyuSuDang);
