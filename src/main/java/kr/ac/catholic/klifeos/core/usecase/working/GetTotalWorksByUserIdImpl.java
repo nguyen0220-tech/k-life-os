@@ -22,12 +22,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkRecordsByContractIdUseCaseImpl.calTotalWorkTimeMinutes;
-import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkingOverviewByUserIdUseCaseImpl.convertToCommand;
-
 @UseCase
 @RequiredArgsConstructor
 public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
+    private static final int DATE_RANGE = 7;
     private final WorkingContractPort workingContractPort;
     private final WorkRecordPort workRecordPort;
     private final HolidayPort holidayPort;
@@ -52,7 +50,8 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
                 .map(contract -> buildWorkingContractSummaryResult(
                         contract,
                         recordsByContract.getOrDefault(contract.getId(), List.of()),
-                        holidays
+                        holidays,
+                        yearMonth
                 ))
                 .toList();
     }
@@ -67,8 +66,16 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
     }
 
     private Map<Long, List<WorkRecord>> fetchAndGroupWorkRecords(List<Long> contractIds, YearMonth yearMonth) {
+        // Lấy thêm 7 ngày trước và sau của tháng truyền vào
+        // để FE hiển thị làm mờ bảng lịch của 7 ngày tháng trước và sau
+        LocalDate rangeStartDate = yearMonth.atDay(1).minusDays(DATE_RANGE);
+        LocalDate rangeEndDate = yearMonth.atEndOfMonth().plusDays(DATE_RANGE);
 
-        List<WorkRecord> records = workRecordPort.getThisMonthWorkRecordsByContractIds(contractIds, yearMonth);
+        List<WorkRecord> records = workRecordPort.getWorkRecordsByContractIdsAndDateRange(
+                contractIds,
+                rangeStartDate,
+                rangeEndDate
+        );
 
         return records.stream()
                 .collect(Collectors.groupingBy(r -> r.getContract().getId()));
@@ -77,8 +84,9 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
     private WorkingContractSummaryResult buildWorkingContractSummaryResult(
             WorkingContract contract,
             List<WorkRecord> recordsByContract,
-            Set<LocalDate> holidays) {
-        CalculateWageCommand command = convertToCommand(contract);
+            Set<LocalDate> holidays,
+            YearMonth yearMonth) {
+        CalculateWageCommand command = WorkingDomainMapper.convertToCommand(contract);
 
         recordsByContract.forEach(r -> {
             r.setWorkTimeDetails();
@@ -86,12 +94,16 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
             r.setDailyWage(command, isHoliday);
         });
 
-        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(recordsByContract);
+        List<WorkRecord> thisMonthRecords = recordsByContract.stream()
+                .filter(r -> YearMonth.from(r.getWorkingDay()).equals(yearMonth))
+                .toList();
 
-        BigDecimal grossSalary = contract.getGrossSalary(recordsByContract)
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(thisMonthRecords);
+
+        BigDecimal grossSalary = contract.getGrossSalary(thisMonthRecords)
                 .add(juHyuSuDang);
 
-        long totalWorkTimeMinutes = calTotalWorkTimeMinutes(recordsByContract);
+        long totalWorkTimeMinutes = calTotalWorkTimeMinutes(thisMonthRecords);
 
         List<WorkRecordResult> recordResults = recordsByContract.stream()
                 .map(WorkingDomainMapper::toWorkRecordResult)
@@ -104,5 +116,11 @@ public class GetTotalWorksByUserIdImpl implements GetTotalWorksByUserId {
                 totalWorkTimeMinutes,
                 recordResults
         );
+    }
+
+    private long calTotalWorkTimeMinutes(List<WorkRecord> records) {
+        return records.stream()
+                .mapToLong(r -> r.getTotalMinutes() + r.getOvertimeMinutes())
+                .sum();
     }
 }

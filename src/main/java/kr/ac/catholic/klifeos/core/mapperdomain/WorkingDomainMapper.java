@@ -1,5 +1,7 @@
 package kr.ac.catholic.klifeos.core.mapperdomain;
 
+import kr.ac.catholic.klifeos.core.command.CalculateWageCommand;
+import kr.ac.catholic.klifeos.core.command.TaxSummary;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
@@ -87,5 +89,25 @@ public class WorkingDomainMapper {
         result.setPayDayOfMonth(payDayOfMonth);
 
         return result;
+    }
+
+    public static CalculateWageCommand convertToCommand(WorkingContract contract) {
+        return new CalculateWageCommand(
+                contract.getPayType(),
+                contract.getBaseWage(),
+                contract.isPaidBreak(),
+                contract.getWeekendRate(),
+                contract.getHolidayRate(),
+                contract.getNightShiftRate(),
+                contract.getOvertimeRate(),
+                new TaxSummary(
+                        contract.getTaxPolicy().isNationalPension(),
+                        contract.getTaxPolicy().isHealthInsurance(),
+                        contract.getTaxPolicy().isEmploymentInsurance(),
+                        contract.getTaxPolicy().isHasIncomeTax(),
+                        contract.getTaxPolicy().isHasLocalIncomeTax(),
+                        contract.getTaxPolicy().getManualEntry()
+                )
+        );
     }
 }

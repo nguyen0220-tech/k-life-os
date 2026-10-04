@@ -75,11 +75,12 @@ public class WorkingPersistenceAdapter
     }
 
     @Override
-    public List<WorkRecord> getThisMonthWorkRecords(Long contractId, YearMonth yearMonth) {
-        LocalDate firstDay = yearMonth.atDay(FIRST_DAY);
-        LocalDate lastDay = yearMonth.atEndOfMonth();
+    public List<WorkRecord> getWorkRecordsByContractIdAndDateRange(
+            Long contractId,
+            LocalDate rangeStartDate,
+            LocalDate rangeEndDate) {
 
-        return workRecordRepository.findThisMonthRecords(contractId, firstDay, lastDay).stream()
+        return workRecordRepository.findAllByContractIdAndDateRange(contractId, rangeStartDate, rangeEndDate).stream()
                 .map(WorkingJpaMapper::toDomainNonUser)
                 .toList();
     }
@@ -89,7 +90,7 @@ public class WorkingPersistenceAdapter
         LocalDate firstDay = yearMonth.atDay(FIRST_DAY);
         LocalDate lastDay = yearMonth.atEndOfMonth();
 
-        return workRecordRepository.findAllByContractIs(contractIds, firstDay, lastDay).stream()
+        return workRecordRepository.findAllByContractIdsAndDateRange(contractIds, firstDay, lastDay).stream()
                 .map(WorkingJpaMapper::toDomainNonUser)
                 .toList();
     }
@@ -98,6 +99,17 @@ public class WorkingPersistenceAdapter
     public List<WorkRecord> getWeeklyWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek) {
 
         return workRecordRepository.findWeeklyRecordsWithContract(userId, startOfWeek, endOfWeek).stream()
+                .map(WorkingJpaMapper::toDomainNonUser)
+                .toList();
+    }
+
+    @Override
+    public List<WorkRecord> getWorkRecordsByContractIdsAndDateRange(
+            List<Long> contractIds,
+            LocalDate rangeStartDate,
+            LocalDate rangeEndDate) {
+        return workRecordRepository
+                .findAllByContractIdsAndDateRange(contractIds, rangeStartDate, rangeEndDate).stream()
                 .map(WorkingJpaMapper::toDomainNonUser)
                 .toList();
     }

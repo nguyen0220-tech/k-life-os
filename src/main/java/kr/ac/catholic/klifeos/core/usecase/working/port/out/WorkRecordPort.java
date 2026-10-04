@@ -16,9 +16,11 @@ public interface WorkRecordPort {
 
     void save(WorkRecord newWorkRecord);
 
-    List<WorkRecord> getThisMonthWorkRecords(Long contractId, YearMonth yearMonth);
+    List<WorkRecord> getWorkRecordsByContractIdAndDateRange(Long contractId, LocalDate rangeStartDate, LocalDate rangeEndDate);
 
     List<WorkRecord> getThisMonthWorkRecordsByContractIds(List<Long> contractIds, YearMonth yearMonth);
 
     List<WorkRecord> getWeeklyWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek);
+
+    List<WorkRecord> getWorkRecordsByContractIdsAndDateRange(List<Long> contractIds, LocalDate rangeStartDate, LocalDate rangeEndDate);
 }

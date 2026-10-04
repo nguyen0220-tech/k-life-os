@@ -20,40 +20,47 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static kr.ac.catholic.klifeos.core.usecase.working.GetWorkingOverviewByUserIdUseCaseImpl.convertToCommand;
-
 @UseCase
 @RequiredArgsConstructor
 public class GetWorkRecordsByContractIdUseCaseImpl implements GetWorkRecordsByContractIdUseCase {
+    protected static final int DATE_RANGE = 7;
     private final WorkRecordPort workRecordPort;
     private final HolidayPort holidayPort;
 
     @Override
     public MonthlyWorkRecordSummaryResult execute(Long contractId, YearMonth yearMonth, WorkingContract contract) {
-        List<WorkRecord> records = workRecordPort.getThisMonthWorkRecords(contractId, yearMonth);
-        if (records.isEmpty()) {
+        LocalDate rangeStartDate = yearMonth.atDay(1).minusDays(DATE_RANGE);
+        LocalDate rangeEndDate = yearMonth.atEndOfMonth().plusDays(DATE_RANGE);
+
+        List<WorkRecord> recordsByDateRange = workRecordPort.
+                getWorkRecordsByContractIdAndDateRange(contractId, rangeStartDate, rangeEndDate);
+        if (recordsByDateRange.isEmpty()) {
             return new MonthlyWorkRecordSummaryResult(List.of(), BigDecimal.ZERO, 0);
         }
 
         Set<LocalDate> dates = getHolidaySet(yearMonth);
 
-        CalculateWageCommand command = convertToCommand(contract);
+        CalculateWageCommand command = WorkingDomainMapper.convertToCommand(contract);
 
-        records.forEach(r -> {
+        recordsByDateRange.forEach(r -> {
             r.setWorkTimeDetails();
             boolean isHoliday = dates.contains(r.getWorkingDay());
             r.setDailyWage(command, isHoliday);
         });
 
-        List<WorkRecordResult> results = records.stream()
+        List<WorkRecordResult> results = recordsByDateRange.stream()
                 .map(WorkingDomainMapper::toWorkRecordResult)
                 .toList();
 
-        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(records);
+        List<WorkRecord> thisMonthRecords = recordsByDateRange.stream()
+                .filter(r -> YearMonth.from(r.getWorkingDay()).equals(yearMonth))
+                .toList();
 
-        BigDecimal grossSalary = contract.getGrossSalary(records)
+        BigDecimal juHyuSuDang = contract.getJuHyuSuDang(thisMonthRecords);
+
+        BigDecimal grossSalary = contract.getGrossSalary(thisMonthRecords)
                 .add(juHyuSuDang);
-        long totalWorkTimeMinutes = calTotalWorkTimeMinutes(records);
+        long totalWorkTimeMinutes = calTotalWorkTimeMinutes(thisMonthRecords);
 
         return new MonthlyWorkRecordSummaryResult(results, grossSalary, totalWorkTimeMinutes);
     }
@@ -67,7 +74,7 @@ public class GetWorkRecordsByContractIdUseCaseImpl implements GetWorkRecordsByCo
                 .collect(Collectors.toSet());
     }
 
-    protected static long calTotalWorkTimeMinutes(List<WorkRecord> records) {
+    private long calTotalWorkTimeMinutes(List<WorkRecord> records) {
         return records.stream()
                 .mapToLong(r -> r.getTotalMinutes() + r.getOvertimeMinutes())
                 .sum();

@@ -98,7 +98,7 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
             Set<LocalDate> holidays,
             TaxRates taxRates) {
 
-        CalculateWageCommand command = convertToCommand(contract);
+        CalculateWageCommand command = WorkingDomainMapper.convertToCommand(contract);
 
         // 1. Cập nhật chi tiết thời gian và lương cho từng Record
         workRecords.forEach(r -> {
@@ -125,26 +125,6 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
         return result;
     }
 
-    protected static CalculateWageCommand convertToCommand(WorkingContract contract) {
-        return new CalculateWageCommand(
-                contract.getPayType(),
-                contract.getBaseWage(),
-                contract.isPaidBreak(),
-                contract.getWeekendRate(),
-                contract.getHolidayRate(),
-                contract.getNightShiftRate(),
-                contract.getOvertimeRate(),
-                new TaxSummary(
-                        contract.getTaxPolicy().isNationalPension(),
-                        contract.getTaxPolicy().isHealthInsurance(),
-                        contract.getTaxPolicy().isEmploymentInsurance(),
-                        contract.getTaxPolicy().isHasIncomeTax(),
-                        contract.getTaxPolicy().isHasLocalIncomeTax(),
-                        contract.getTaxPolicy().getManualEntry()
-                )
-        );
-    }
-
     private Set<LocalDate> getHolidaySet(YearMonth yearMonth) {
         LocalDate firstMonth = yearMonth.atDay(1);
         LocalDate lastMonth = yearMonth.atEndOfMonth();
@@ -155,9 +135,11 @@ public class GetWorkingOverviewByUserIdUseCaseImpl implements GetWorkingOverview
     }
 
     private LocalDate getLastWorkingDay(List<WorkRecord> workRecords) {
+        LocalDate today = LocalDate.now();
+
         return workRecords.stream()
                 .map(WorkRecord::getWorkingDay)
-                .filter(workingDay -> workingDay.isBefore(LocalDate.now()))
+                .filter(workingDay -> workingDay.isBefore(today))
                 .distinct()
                 .max(LocalDate::compareTo)
                 .orElse(null);

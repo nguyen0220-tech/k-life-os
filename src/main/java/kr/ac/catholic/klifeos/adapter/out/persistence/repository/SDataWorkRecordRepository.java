@@ -21,7 +21,7 @@ public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEn
             FROM WorkRecordJpaEntity wr
             WHERE wr.contract.id = :contractId AND  wr.workingDay BETWEEN :firstDay AND :lastDay
             """)
-    List<WorkRecordJpaEntity> findThisMonthRecords(
+    List<WorkRecordJpaEntity> findAllByContractIdAndDateRange(
             @Param("contractId") Long contractId,
             @Param("firstDay") LocalDate firstDay,
             @Param("lastDay") LocalDate lastDay);
@@ -31,7 +31,7 @@ public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEn
             FROM WorkRecordJpaEntity wr
             WHERE wr.contract.id IN :contractIds AND  wr.workingDay BETWEEN :firstDay AND :lastDay
             """)
-    List<WorkRecordJpaEntity> findAllByContractIs(
+    List<WorkRecordJpaEntity> findAllByContractIdsAndDateRange(
             @Param("contractIds") List<Long> contractIds,
             @Param("firstDay") LocalDate firstDay,
             @Param("lastDay") LocalDate lastDay);
