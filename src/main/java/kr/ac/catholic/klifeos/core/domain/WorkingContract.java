@@ -272,6 +272,9 @@ public class WorkingContract {
     }
 
     public BigDecimal getGrossSalary(List<WorkRecord> records) {
+        if (records.isEmpty()) {
+            return BigDecimal.ZERO;
+        }
         return switch (this.payType) {
             case MONTHLY -> this.baseWage;
             case DAILY -> this.baseWage.multiply(BigDecimal.valueOf(records.size()));
