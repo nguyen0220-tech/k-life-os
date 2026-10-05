@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.infrastructure.config;
 
-import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
-import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.UserJpaEntity;
+import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.SDataUserRepository;
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;

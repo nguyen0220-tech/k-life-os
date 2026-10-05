@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.out.security;
 
-import kr.ac.catholic.klifeos.core.result.FindUsernameResult;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.out.FindUsernamePort;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindUsernameResult;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.FindUsernamePort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;

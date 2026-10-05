@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.infrastructure.security;
 
-import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
+import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.UserJpaEntity;
 import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;

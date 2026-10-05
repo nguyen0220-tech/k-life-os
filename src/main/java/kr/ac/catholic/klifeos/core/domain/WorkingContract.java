@@ -1,9 +1,9 @@
 package kr.ac.catholic.klifeos.core.domain;
 
-import kr.ac.catholic.klifeos.core.command.DailyWorkingContractCommand;
-import kr.ac.catholic.klifeos.core.command.MonthlyWorkingContractCommand;
-import kr.ac.catholic.klifeos.core.command.WeeklyWorkingContractCommand;
-import kr.ac.catholic.klifeos.core.command.WorkingContractCommand;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.DailyWorkingContractCommand;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.MonthlyWorkingContractCommand;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.WeeklyWorkingContractCommand;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.WorkingContractCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;

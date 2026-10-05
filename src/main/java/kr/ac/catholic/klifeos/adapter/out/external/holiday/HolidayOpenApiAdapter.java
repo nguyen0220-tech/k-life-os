@@ -1,9 +1,9 @@
 package kr.ac.catholic.klifeos.adapter.out.external.holiday;
 
-import kr.ac.catholic.klifeos.adapter.out.persistence.entity.HolidayJpaEntity;
-import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataHolidayRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.manager.data.HolidayJpaEntity;
+import kr.ac.catholic.klifeos.adapter.out.persistence.manager.data.SDataHolidayRepository;
 import kr.ac.catholic.klifeos.core.domain.Holiday;
-import kr.ac.catholic.klifeos.core.usecase.manager.port.out.HolidayPort;
+import kr.ac.catholic.klifeos.core.feature.manager.port.out.HolidayPort;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;

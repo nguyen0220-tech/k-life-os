@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.out.external.evn;
 
-import kr.ac.catholic.klifeos.core.result.TaxRates;
-import kr.ac.catholic.klifeos.core.usecase.working.port.out.TaxRatePort;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.result.TaxRates;
+import kr.ac.catholic.klifeos.core.feature.working.port.out.TaxRatePort;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 

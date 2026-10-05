@@ -1,9 +1,9 @@
 package kr.ac.catholic.klifeos.infrastructure.config.graphql;
 
 import graphql.scalars.ExtendedScalars;
-import kr.ac.catholic.klifeos.adapter.in.dto.DailyWorkingDTO;
-import kr.ac.catholic.klifeos.adapter.in.dto.MonthlyWorkingDTO;
-import kr.ac.catholic.klifeos.adapter.in.dto.WeeklyWorkingDTO;
+import kr.ac.catholic.klifeos.adapter.in.web.working.dto.DailyWorkingDTO;
+import kr.ac.catholic.klifeos.adapter.in.web.working.dto.MonthlyWorkingDTO;
+import kr.ac.catholic.klifeos.adapter.in.web.working.dto.WeeklyWorkingDTO;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.graphql.execution.RuntimeWiringConfigurer;

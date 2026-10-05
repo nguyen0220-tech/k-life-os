@@ -21,8 +21,8 @@ public class GlobalTransactionalConfig {
 
         // 2. Chỉ định ĐỊA CHỈ những class sẽ bị bọc Transaction tự động
         AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
-        // Quét toàn bộ các hàm execute trong tất cả các class UseCaseImpl trong usecase
-        pointcut.setExpression("execution(* kr.ac.catholic.klifeos.core.usecase..*UseCaseImpl.execute(..))");
+        // Quét toàn bộ các hàm execute trong tất cả các class Service trong feature
+        pointcut.setExpression("execution(* kr.ac.catholic.klifeos.core.feature..*Service.execute(..))");
         // 3. Trả về kết hợp giữa 1 và 2
         return new DefaultPointcutAdvisor(pointcut, txInterceptor);
     }

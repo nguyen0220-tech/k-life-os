@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.core.domain;
 
-import kr.ac.catholic.klifeos.core.command.CalculateWageCommand;
-import kr.ac.catholic.klifeos.core.command.UpdateWorkRecordCommand;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWageCommand;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.UpdateWorkRecordCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

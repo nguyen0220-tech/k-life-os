@@ -1,8 +1,8 @@
 package kr.ac.catholic.klifeos.infrastructure.security;
 
 import jakarta.servlet.DispatcherType;
-import kr.ac.catholic.klifeos.adapter.out.persistence.entity.UserJpaEntity;
-import kr.ac.catholic.klifeos.adapter.out.persistence.repository.SDataUserRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.UserJpaEntity;
+import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.SDataUserRepository;
 import kr.ac.catholic.klifeos.infrastructure.security.jwt.JwtAuthFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

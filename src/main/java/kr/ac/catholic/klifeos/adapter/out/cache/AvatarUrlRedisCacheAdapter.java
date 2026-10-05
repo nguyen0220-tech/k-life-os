@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.out.cache;
 
 import kr.ac.catholic.klifeos.adapter.out.security.RedisKeyPrefix;
-import kr.ac.catholic.klifeos.core.usecase.profile.port.out.AvatarUrlCachePort;
+import kr.ac.catholic.klifeos.core.feature.profile.port.out.AvatarUrlCachePort;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.dao.DataAccessException;
