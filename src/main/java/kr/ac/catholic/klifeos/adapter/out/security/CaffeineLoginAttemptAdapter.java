@@ -2,7 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.security;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.out.LoginAttemptPort;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.LoginAttemptPort;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;

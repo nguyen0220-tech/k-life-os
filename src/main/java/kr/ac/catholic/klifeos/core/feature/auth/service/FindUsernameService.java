@@ -1,0 +1,74 @@
+package kr.ac.catholic.klifeos.core.feature.auth.service;
+
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindUsernameResult;
+import kr.ac.catholic.klifeos.commom.event.FindUsernameEvent;
+import kr.ac.catholic.klifeos.commom.HelperUtils;
+import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
+import kr.ac.catholic.klifeos.core.domain.User;
+import kr.ac.catholic.klifeos.core.exception.BadRequestException;
+import kr.ac.catholic.klifeos.core.exception.TooManyRequestsException;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.FindUsernameUseCase;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.AuthenticationPort;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.FindUsernamePort;
+import lombok.RequiredArgsConstructor;
+
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+@UseCase
+@RequiredArgsConstructor
+public class FindUsernameService implements FindUsernameUseCase {
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+    private final AuthenticationPort authenticationPort;
+    private final FindUsernamePort findUsernamePort;
+    private final EventPublisherPort publisher;
+
+    @Override
+    public String execute(String email) {
+        if (!HelperUtils.isEmail(email)) {
+            throw new BadRequestException("이메일 형식이 올바르지 않습니다");
+        }
+
+        if (findUsernamePort.isRecentlyRequested(email)) {
+            throw new TooManyRequestsException("1분 후에 다시 시도해주세요.");
+        }
+
+        Optional<User> userOpt = authenticationPort.getUserByEmail(email);
+        if (userOpt.isEmpty()) {
+            return "아이디가 존재하면 이메일이 발송됩니다";
+        }
+
+        User user = userOpt.get();
+        user.validateUserStatus();
+
+        String username = user.getUsername();
+        String userEmail = user.getEmail();
+
+        FindUsernameResult result = createUsernameResult(userEmail, username);
+        findUsernamePort.issueVerification(userEmail, result);
+
+        publisher.publish(new FindUsernameEvent(
+                userEmail, result.getOtp()
+        ));
+
+        return "아이디가 존재하면 이메일이 발송됩니다";
+    }
+
+    private String generateOtp() {
+        //đảm bảo luôn có 6 số kể cả khi random ra số nhỏ (ví dụ 001234)
+        return String.format("%06d", SECURE_RANDOM.nextInt(1000000));
+
+    }
+
+    private FindUsernameResult createUsernameResult(String email, String username) {
+        return new FindUsernameResult(
+                generateOtp(),
+                email,
+                username,
+                0,
+                LocalDateTime.now()
+        );
+    }
+}

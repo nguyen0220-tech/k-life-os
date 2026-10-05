@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.out.security;
 
 import kr.ac.catholic.klifeos.core.domain.User;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.out.TokenGeneratorPort;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.TokenGeneratorPort;
 import kr.ac.catholic.klifeos.infrastructure.security.jwt.JwtUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

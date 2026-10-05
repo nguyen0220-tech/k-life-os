@@ -1,0 +1,18 @@
+package kr.ac.catholic.klifeos.core.feature.working.port.out;
+
+import kr.ac.catholic.klifeos.core.domain.WorkingContract;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface WorkingContractPort {
+    Optional<WorkingContract> getWorkingContract(Long id);
+
+    Optional<WorkingContract> getWorkingContractWithJuHyuSuDangContractual(Long id);
+
+    List<WorkingContract> getAllByUserId(Long userId);
+
+    void save(WorkingContract workingContract);
+
+    void deleteWorkingContractById(Long id);
+}

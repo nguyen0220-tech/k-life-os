@@ -1,9 +1,9 @@
 package kr.ac.catholic.klifeos.infrastructure.config.usecase;
 
-import kr.ac.catholic.klifeos.core.usecase.working.CalculateAllowedWorkingHoursUseCaseImpl;
-import kr.ac.catholic.klifeos.core.usecase.working.port.in.CalculateAllowedWorkingHoursUseCase;
-import kr.ac.catholic.klifeos.core.usecase.working.port.out.WorkRecordPort;
-import kr.ac.catholic.klifeos.core.usecase.working.strategy.workingtimes.*;
+import kr.ac.catholic.klifeos.core.feature.working.service.CalculateAllowedWorkingHoursService;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.usercase.CalculateAllowedWorkingHoursUseCase;
+import kr.ac.catholic.klifeos.core.feature.working.port.out.WorkRecordPort;
+import kr.ac.catholic.klifeos.core.feature.working.service.strategy.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -41,6 +41,6 @@ public class CalculateAllowedWorkingHoursUseCaseConfig {
     public CalculateAllowedWorkingHoursUseCase calculateAllowedWorkingHoursUseCase(
             List<CalculateAllowedWorkingTimeHandler> handlers,
             WorkRecordPort workRecordPort) {
-        return new CalculateAllowedWorkingHoursUseCaseImpl(handlers, workRecordPort);
+        return new CalculateAllowedWorkingHoursService(handlers, workRecordPort);
     }
 }

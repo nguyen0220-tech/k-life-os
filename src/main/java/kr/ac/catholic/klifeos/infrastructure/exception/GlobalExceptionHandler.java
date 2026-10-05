@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.infrastructure.exception;
 
-import kr.ac.catholic.klifeos.adapter.in.dto.ApiResponse;
+import kr.ac.catholic.klifeos.adapter.in.shared.ApiResponse;
 import kr.ac.catholic.klifeos.core.exception.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;

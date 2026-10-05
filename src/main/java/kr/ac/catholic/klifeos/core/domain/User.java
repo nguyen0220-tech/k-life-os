@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.core.domain;
 
-import kr.ac.catholic.klifeos.core.command.RegistryCommand;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;

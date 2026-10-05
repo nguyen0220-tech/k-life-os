@@ -1,9 +1,9 @@
 package kr.ac.catholic.klifeos.adapter.out.security;
 
-import kr.ac.catholic.klifeos.core.command.FindPasswordLimit;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.FindPasswordLimit;
 import kr.ac.catholic.klifeos.core.domain.User;
-import kr.ac.catholic.klifeos.core.result.FindPasswordResult;
-import kr.ac.catholic.klifeos.core.usecase.auth.port.out.FindPasswordPort;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindPasswordResult;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.FindPasswordPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
