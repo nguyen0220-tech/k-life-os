@@ -75,7 +75,7 @@ backend/
 │           │   │   └─── usecase/    # Use Case 인터페이스               
 │           │   └── out/             # Output Ports: 유스케이스가 외부(DB, Mail, API)에 요구하는 인터페이스
 │           ├── mapper/              # Domain 객체 - DTO/Result 간 변환 매퍼
-│           └── service              # 비즈니스 로직 구현체 (Interactor)
+│           └── service/             # 비즈니스 로직 구현체 (Interactor)
 │
 ├── adapter/                       # [외부 레이어] 외부 세계(Web, DB, 외부 API)와의 상호작용
 │   ├── in/                          # 들어오는 요청 처리 (Driving Adapters)
