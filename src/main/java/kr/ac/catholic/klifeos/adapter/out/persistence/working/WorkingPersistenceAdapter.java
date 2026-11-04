@@ -8,12 +8,15 @@ import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.feature.working.port.out.WorkRecordPort;
 import kr.ac.catholic.klifeos.core.feature.working.port.out.WorkingContractPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -47,13 +50,15 @@ public class WorkingPersistenceAdapter
         workRecordRepository.deleteWorkRecordByIdDirectly(id);
     }
 
+    @Cacheable(value = "workingContracts", key = "#userId", cacheManager = "redisCacheManager")
     @Override
     public List<WorkingContract> getAllByUserId(Long userId) {
         return workingContractRepository.findAllByUserId(userId).stream()
                 .map(WorkingJpaMapper::toDomain)
-                .toList();
+                .collect(Collectors.toList());
     }
 
+    @CacheEvict(cacheNames = "workingContracts", key = "#workingContract.user.id", cacheManager = "redisCacheManager")
     @Override
     public void save(WorkingContract workingContract) {
         workingContractRepository.save(WorkingJpaMapper.toEntity(workingContract));

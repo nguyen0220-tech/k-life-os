@@ -31,7 +31,7 @@ public class ResetPasswordService implements ResetPasswordUseCase {
             throw new BadRequestException("비밀번호가 일치하지 않습니다");
         }
 
-        if (!user.isPasswordValid(command.getNewPassword())) {
+        if (user.isPasswordValid(command.getNewPassword())) {
             throw new BadRequestException("비밀번호는 8자 이상이며 숫자와 특수문자(!, @, #, $, %)를 포함해야 합니다.");
         }
         String encodedPassword = passwordEncoderPort.encode(command.getNewPassword());

@@ -73,11 +73,11 @@ public class WorkingDomainMapper {
         WorkingContractOverviewResult result = new WorkingContractOverviewResult();
 
         int lastDay = YearMonth.now().lengthOfMonth();
-        boolean isEndDayOfMonth = contract.isEndOfMonthPay();
+        boolean endDayOfMonth = contract.isEndOfMonthPay();
         Integer payDayOfMonth;
 
         if (contract.getPayCycle() == PayCycle.MONTHLY) {
-            payDayOfMonth = isEndDayOfMonth ? lastDay : contract.getPayDayOfMonth();
+            payDayOfMonth = endDayOfMonth ? lastDay : contract.getPayDayOfMonth();
         } else payDayOfMonth = null;
 
         result.setId(contract.getId());

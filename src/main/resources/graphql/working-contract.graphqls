@@ -80,7 +80,7 @@ type WeeklyWorking{
 
 type MonthlyWorking{
     payType: PayType!
-    isEndOfMonthPay: Boolean!
+    endOfMonthPay: Boolean!
     payDayOfMonth: Int!
     weekendRate: BigDecimal!
     holidayRate: BigDecimal!

@@ -14,7 +14,7 @@ import java.util.Set;
 @Setter
 public class MonthlyWorkingDTO implements WorkingTargetDTO {
     private PayType payType;
-    private boolean isEndOfMonthPay;
+    private boolean endOfMonthPay;
     private Integer payDayOfMonth;
     private BigDecimal weekendRate;
     private BigDecimal holidayRate;

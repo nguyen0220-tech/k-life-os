@@ -40,7 +40,7 @@ public class WorkingContract {
 
     private PayType payType;         // 계산방법
     private PayCycle payCycle;       // 급여 유형
-    private boolean isEndOfMonthPay; // 월말 급여 여부
+    private boolean endOfMonthPay; // 월말 급여 여부
     private Integer payDayOfMonth;   // MONTHLY 급여일 1 -> 31
     private DayOfWeek payDayOfWeek;  // WEEKLY
 
@@ -109,7 +109,7 @@ public class WorkingContract {
         this.payCycle = PayCycle.DAILY;
         this.payType = PayType.DAILY;
         this.paidBreak = true;
-        this.isEndOfMonthPay = false;
+        this.endOfMonthPay = false;
         this.payDayOfMonth = null;
         this.payDayOfWeek = null;
         this.weekendRate = coefficientBasicPer;
@@ -123,7 +123,7 @@ public class WorkingContract {
         this.paidBreak = command.isPaidBreak();
         this.payCycle = PayCycle.WEEKLY;
         this.payType = PayType.HOURLY;
-        this.isEndOfMonthPay = false;
+        this.endOfMonthPay = false;
         this.payDayOfMonth = null;
         if (command.getPayDayOfWeek() == null) {
             throw new BadRequestException("주급 경우에는 급여 요일 입력 필수입니다");
@@ -141,7 +141,7 @@ public class WorkingContract {
         this.paidBreak = command.isPaidBreak();
         this.payCycle = PayCycle.MONTHLY;
         this.payType = command.getPayType();
-        this.isEndOfMonthPay = command.isEndOfMonthPay();
+        this.endOfMonthPay = command.isEndOfMonthPay();
         setPayDayOfMonthByIsEndOfMonthPay(command.isEndOfMonthPay(), command.getPayDayOfMonth());
         this.payDayOfWeek = null;
         setJuhyuSuDangContractual(
@@ -292,7 +292,7 @@ public class WorkingContract {
             return YearMonth.from(currentDate);
         }
 
-        int payDay = this.isEndOfMonthPay ? currentDate.lengthOfMonth() : this.payDayOfMonth;
+        int payDay = this.endOfMonthPay ? currentDate.lengthOfMonth() : this.payDayOfMonth;
 
         // Nếu hôm nay ĐÃ QUA ngày nhận lương của tháng này -> Chu kỳ tiếp theo sẽ trả cho tháng HIỆN TẠI
         if (currentDate.getDayOfMonth() > payDay) {

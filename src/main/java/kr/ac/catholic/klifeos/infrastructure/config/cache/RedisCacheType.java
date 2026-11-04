@@ -4,7 +4,9 @@ import lombok.Getter;
 
 @Getter
 public enum RedisCacheType {
-    USER_PROFILE("userProfile", 5 * 60);
+    USER_PROFILE("userProfile", 5 * 60),
+    WORKING_CONTRACTS("workingContracts", 60 * 60),
+    ;
 
     private final String cacheName;
     private final int expireAfterSeconds;

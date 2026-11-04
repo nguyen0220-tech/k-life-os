@@ -35,7 +35,7 @@ public class ChangePasswordService implements ChangePasswordUseCase {
             throw new BadRequestException("새 비밀번호는 기존 비밀번호와 달라야 합니다");
         }
 
-        if (!user.isPasswordValid(command.getNewPassword())) {
+        if (user.isPasswordValid(command.getNewPassword())) {
             throw new BadRequestException("비밀번호는 8자 이상이며 숫자와 특수문자(!, @, #, $, %)를 포함해야 합니다.");
         }
 

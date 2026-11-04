@@ -10,6 +10,7 @@ import kr.ac.catholic.klifeos.adapter.in.web.working.mapper.WorkingWebMapper;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.UpdateWorkRecordCommand;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.usercase.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,6 +48,7 @@ public class WokingController {
         return ApiResponse.success(response);
     }
 
+    @CacheEvict(cacheNames = "workingContracts", key = "#userId", cacheManager = "redisCacheManager")
     @DeleteMapping("contract/{contractId}")
     public ApiResponse<String> deleteWorkingContract(
             @AuthenticationPrincipal Long userId,

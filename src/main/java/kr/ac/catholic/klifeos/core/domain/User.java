@@ -127,7 +127,7 @@ public class User {
 
     public boolean isPasswordValid(String password) {
         if (password.length() < PASSWORD_LENGTH_CONDITION) {
-            return false;
+            return true;
         }
 
         boolean hasLetter = false;
@@ -136,7 +136,7 @@ public class User {
 
         for (char c : password.toCharArray()) {
             if (Character.isSpaceChar(c)) {
-                return false;
+                return true;
             }
 
             if (Character.isLetter(c)) {
@@ -148,6 +148,6 @@ public class User {
             }
         }
 
-        return hasLetter && hasDigit && hasSpecialChar;
+        return !hasLetter || !hasDigit || !hasSpecialChar;
     }
 }

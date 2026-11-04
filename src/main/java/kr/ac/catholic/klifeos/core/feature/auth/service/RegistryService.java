@@ -43,7 +43,7 @@ public class RegistryService implements RegistryUseCase {
         }
 
         User newUser = new User();
-        if (!newUser.isPasswordValid(command.getPassword())) {
+        if (newUser.isPasswordValid(command.getPassword())) {
             throw new BadRequestException("비밀번호는 8자 이상이며 숫자와 특수문자(!, @, #, $, %)를 포함해야 합니다.");
         }
         newUser.setPassword(passwordEncoderPort.encode(command.getPassword()));
