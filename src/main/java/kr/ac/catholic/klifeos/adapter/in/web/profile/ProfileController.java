@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.in.web.profile;
 
 import jakarta.validation.Valid;
-import kr.ac.catholic.klifeos.adapter.in.shared.*;
+import kr.ac.catholic.klifeos.adapter.in.shared.ApiResponse;
 import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
 import kr.ac.catholic.klifeos.adapter.in.web.profile.dto.ChangePasswordRequest;
 import kr.ac.catholic.klifeos.adapter.in.web.profile.dto.UpdateInfoRequest;
@@ -39,6 +39,7 @@ public class ProfileController {
         String newAvatarUrl = uploadAvatarUseCase.execute(
                 userId,
                 file.getBytes(),
+                file.getContentType(),
                 file.getOriginalFilename()
         );
 
