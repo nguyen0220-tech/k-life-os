@@ -3,7 +3,7 @@ scalar LocalTime
 scalar Date
 
 extend type Query {
-    workingContracts(yearMonth:String!): WorkingOverview
+    workingContracts: WorkingOverview
     workingContract(id:ID!):WorkingContract
     totalWorks(yearMonth:String!):[WorkContract]
 }

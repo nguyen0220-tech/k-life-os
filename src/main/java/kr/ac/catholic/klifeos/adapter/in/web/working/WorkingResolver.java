@@ -30,9 +30,8 @@ public class WorkingResolver {
 
     @QueryMapping
     public WorkingOverview workingContracts(
-            @AuthenticationPrincipal Long userId,
-            @Argument YearMonth yearMonth) {
-        WorkingOverviewResult result = getWorkingOverviewByUserIdUseCase.execute(userId, yearMonth);
+            @AuthenticationPrincipal Long userId) {
+        WorkingOverviewResult result = getWorkingOverviewByUserIdUseCase.execute(userId);
         List<WorkingContractOverviewDTO> workingContractDTOS = result.getWorkingContractResults().stream()
                 .map(WorkingWebMapper::workingContractOverviewDTO)
                 .toList();

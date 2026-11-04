@@ -39,17 +39,18 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
     private final TaxRatePort taxRatePort;
 
     @Override
-    public WorkingOverviewResult execute(Long userId, YearMonth inputYearMonth) {
+    public WorkingOverviewResult execute(Long userId) {
         List<WorkingContract> workingContracts = workingContractPort.getAllByUserId(userId);
+        YearMonth yearMonth = YearMonth.now();
         if (workingContracts.isEmpty()) {
-            return new WorkingOverviewResult(List.of(), 0, inputYearMonth);
+            return new WorkingOverviewResult(List.of(), 0, yearMonth);
         }
 
         LocalDate now = LocalDate.now();
 
         Map<Long, List<WorkRecord>> allRecordsByContract = extractWorkRecordsByContract(workingContracts, now);
 
-        Set<LocalDate> holidays = getHolidaySet(inputYearMonth);
+        Set<LocalDate> holidays = getHolidaySet(yearMonth);
         TaxRates taxRates = taxRatePort.getTaxRates();
 
         List<WorkingContractOverviewResult> workingContractResults = workingContracts.stream()
@@ -59,7 +60,7 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
                 })
                 .toList();
 
-        return new WorkingOverviewResult(workingContractResults, workingContracts.size(), inputYearMonth);
+        return new WorkingOverviewResult(workingContractResults, workingContracts.size(), yearMonth);
     }
 
     private @NonNull Map<Long, List<WorkRecord>> extractWorkRecordsByContract(
