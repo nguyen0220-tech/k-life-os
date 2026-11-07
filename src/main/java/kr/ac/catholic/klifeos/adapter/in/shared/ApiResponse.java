@@ -35,6 +35,13 @@ public class ApiResponse<T> {
                 message, null, null);
     }
 
+    //void method
+    public static <T> ApiResponse<T> success() {
+        return new ApiResponse<>(
+                LocalDateTime.now(), HttpStatus.CREATED.value(), true, HttpStatus.CREATED.getReasonPhrase(),
+                null, null, null);
+    }
+
     public static <T> ApiResponse<T> fail(int status, String code, String message) {
         return new ApiResponse<>(LocalDateTime.now(), status, false, code, message, null, null);
     }

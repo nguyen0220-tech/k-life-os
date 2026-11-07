@@ -172,6 +172,17 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(exception);
     }
 
+    @ExceptionHandler(TimetablePeriodOverlapException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTimetablePeriodOverlapException(TimetablePeriodOverlapException e, WebRequest request) {
+        ApiResponse<Void> exception = ApiResponse.exception(
+                HttpStatus.CONFLICT.value(),
+                "TIMETABLE_" + HttpStatus.CONFLICT.getReasonPhrase(),
+                e.getMessage(),
+                request.getDescription(false).replace("uri=", "")
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(exception);
+    }
 
     //DB Constraint
     @ExceptionHandler(DataIntegrityViolationException.class)
