@@ -1,0 +1,20 @@
+package kr.ac.catholic.klifeos.adapter.in.web.timetable;
+
+import kr.ac.catholic.klifeos.adapter.in.web.timetable.dto.TimetableDTO;
+import kr.ac.catholic.klifeos.adapter.in.web.timetable.mapper.TimetableWebMapper;
+import kr.ac.catholic.klifeos.core.feature.timetable.port.in.usecase.GetTimeCurrentTimetableUseCase;
+import lombok.RequiredArgsConstructor;
+import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+
+@Controller
+@RequiredArgsConstructor
+public class TimetableResolver {
+    private final GetTimeCurrentTimetableUseCase currentTimetableUseCase;
+
+    @QueryMapping
+    public TimetableDTO timetable(@AuthenticationPrincipal Long userId) {
+        return TimetableWebMapper.toTimetableDTO(currentTimetableUseCase.execute(userId));
+    }
+}

@@ -1,0 +1,12 @@
+extend type Query {
+    timetable:Timetable
+}
+
+type Timetable{
+    id:ID!
+    startDate:String!
+    endDate:String!
+    year:String!
+    semester:String!
+    ongoing:Boolean!
+}

@@ -16,4 +16,16 @@ public class TimetableJpaMapper {
 
         return entity;
     }
+
+    public static Timetable toDomain(TimetableJpaEntity entity) {
+        Timetable domain = new Timetable();
+        domain.setId(entity.getId());
+        domain.setUser(UserJpaMapper.toDomainProxy(entity.getUser()));
+        domain.setStartDate(entity.getStartDate());
+        domain.setEndDate(entity.getEndDate());
+        domain.setYear(entity.getYear());
+        domain.setSemester(entity.getSemester());
+
+        return domain;
+    }
 }
