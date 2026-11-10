@@ -11,6 +11,9 @@ public class TimetableDomainMapper {
         result.setEndDate(timetable.getEndDate());
         result.setYear(timetable.getYear());
         result.setSemester(timetable.getSemester().getKor());
+        result.setOngoing(timetable.setOngoingByDate(
+                result.getStartDate(), result.getEndDate()
+        ));
 
         return result;
     }

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.Year;
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -21,6 +22,13 @@ public class TimetablePersistenceAdapter implements TimetablePort {
     public Optional<Timetable> getTimetableById(Long id) {
         return timetableRepository.findById(id)
                 .map(TimetableJpaMapper::toDomain);
+    }
+
+    @Override
+    public List<Timetable> getAllTimetablesByUserId(Long userId) {
+        return timetableRepository.findAllByUserId(userId).stream()
+                .map(TimetableJpaMapper::toDomain)
+                .toList();
     }
 
     @Override

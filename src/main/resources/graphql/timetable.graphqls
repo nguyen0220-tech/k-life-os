@@ -1,5 +1,6 @@
 extend type Query {
-    timetable:Timetable
+    timetables:[Timetable]
+    currentTimetable:Timetable
 }
 
 type Timetable{

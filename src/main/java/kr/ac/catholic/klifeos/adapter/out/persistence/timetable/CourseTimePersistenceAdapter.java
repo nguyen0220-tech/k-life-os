@@ -1,0 +1,28 @@
+package kr.ac.catholic.klifeos.adapter.out.persistence.timetable;
+
+import kr.ac.catholic.klifeos.adapter.out.persistence.timetable.data.SDataCourseTimeRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.timetable.mapper.CourseTimeJpaMapper;
+import kr.ac.catholic.klifeos.core.domain.CourseTime;
+import kr.ac.catholic.klifeos.core.feature.timetable.port.out.CourseTimePort;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+@RequiredArgsConstructor
+public class CourseTimePersistenceAdapter implements CourseTimePort {
+    private final SDataCourseTimeRepository courseTimeRepository;
+
+    @Override
+    public void saveAll(List<CourseTime> courseTimes) {
+        courseTimeRepository.saveAll(CourseTimeJpaMapper.toEntity(courseTimes));
+    }
+
+    @Override
+    public List<CourseTime> findAllByTimetableId(Long timetableId) {
+        return courseTimeRepository.findAllByCourseTimetableId(timetableId).stream()
+                .map(CourseTimeJpaMapper::toDomain)
+                .toList();
+    }
+}

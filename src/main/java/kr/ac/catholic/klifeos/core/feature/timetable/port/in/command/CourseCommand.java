@@ -1,17 +1,16 @@
 package kr.ac.catholic.klifeos.core.feature.timetable.port.in.command;
 
+import kr.ac.catholic.klifeos.core.domain.constant.CourseType;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.time.DayOfWeek;
-import java.time.LocalTime;
+import java.util.List;
 
 @Getter
 @Setter
 public class CourseCommand {
     private String courseName;
-    private LocalTime startTime;
-    private LocalTime endTime;
-    private DayOfWeek dayOfWeek;
     private int credits;
+    private CourseType type;
+    private List<CourseTimeCommand> courseTimes;
 }

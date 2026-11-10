@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.time.Year;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -39,4 +40,6 @@ public interface SDataTimetableRepository extends JpaRepository<TimetableJpaEnti
             DELETE FROM TimetableJpaEntity t WHERE t.id = :id
             """)
     void deleteTimetableByIdDirectly(@Param("id") Long id);
+
+    List<TimetableJpaEntity> findAllByUserId(Long userId);
 }
