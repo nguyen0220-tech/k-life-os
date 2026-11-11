@@ -184,6 +184,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(exception);
     }
 
+    @ExceptionHandler(ConcurrentOperationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleConcurrentOperationException(ConcurrentOperationException e, WebRequest request) {
+        ApiResponse<Void> exception = ApiResponse.exception(
+                HttpStatus.CONFLICT.value(),
+                "CONCURRENT_OPERATION_" + HttpStatus.CONFLICT.getReasonPhrase(),
+                e.getMessage(),
+                request.getDescription(false).replace("uri=", "")
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(exception);
+    }
+
     //DB Constraint
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(DataIntegrityViolationException e, WebRequest request) {
