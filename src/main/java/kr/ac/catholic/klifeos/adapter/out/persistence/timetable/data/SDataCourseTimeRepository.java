@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.persistence.timetable.data;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,5 +15,5 @@ public interface SDataCourseTimeRepository extends JpaRepository<CourseTimeJpaEn
                 JOIN ct.course c
                 WHERE c.timetable.id = :timetableId
             """)
-    List<CourseTimeJpaEntity> findAllByCourseTimetableId(Long courseTimetableId);
+    List<CourseTimeJpaEntity> findAllByCourseTimetableId(@Param("timetableId") Long timetableId);
 }

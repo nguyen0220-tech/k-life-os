@@ -27,6 +27,9 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
 
     @Override
     public void execute(Long userId, Long timetableId, CourseCommand command) {
+        // Kiểm tra các lịch mới với nhau
+        validateNewCourseTimeNoOverlapping(command.getCourseTimes());
+
         Timetable timetable = timetablePort.getTimetableById(timetableId)
                 .orElseThrow(() -> new ResourceNotFoundException("timetable not found"));
 
@@ -56,6 +59,29 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
 
     }
 
+
+    private void validateNewCourseTimeNoOverlapping(List<CourseTimeCommand> newCourseTimes) {
+        for (int i = 0; i < newCourseTimes.size(); i++) {
+            for (int j = i + 1; j < newCourseTimes.size(); j++) {
+
+                CourseTimeCommand first = newCourseTimes.get(i);
+                CourseTimeCommand second = newCourseTimes.get(j);
+
+                if (first.getDayOfWeek() == second.getDayOfWeek()
+                        && isOverlapping(
+                        first.getStartTime(),
+                        first.getEndTime(),
+                        second.getStartTime(),
+                        second.getEndTime()
+                )) {
+                    throw new IllegalArgumentException(
+                            "등록하려는 수업 시간끼리 중복됩니다."
+                    );
+                }
+            }
+        }
+    }
+
     private void createCourseTime(CourseCommand command, Course saveCourse) {
         List<CourseTime> courseTimes = new ArrayList<>();
 
@@ -63,7 +89,7 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
             CourseTime courseTime = new CourseTime();
             courseTime.setCourse(saveCourse);
             courseTime.updateInfo(
-                    ctc.getStart(), ctc.getEnd(), ctc.getDayOfWeek(), ctc.getLocation()
+                    ctc.getStartTime(), ctc.getEndTime(), ctc.getDayOfWeek(), ctc.getLocation(), saveCourse.getType()
             );
             courseTimes.add(courseTime);
         }
@@ -81,10 +107,10 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
 
                 if (newTime.getDayOfWeek() == existingTime.getDayOfWeek()
                         && isOverlapping(
-                        newTime.getStart(),
-                        newTime.getEnd(),
-                        existingTime.getStart(),
-                        existingTime.getEnd()
+                        newTime.getStartTime(),
+                        newTime.getEndTime(),
+                        existingTime.getStartTime(),
+                        existingTime.getEndTime()
                 )) {
                     throw new IllegalArgumentException(
                             "이미 등록된 수업 시간과 중복됩니다."
@@ -93,26 +119,6 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
             }
         }
 
-        // Kiểm tra các lịch mới với nhau
-        for (int i = 0; i < newCourseTimes.size(); i++) {
-            for (int j = i + 1; j < newCourseTimes.size(); j++) {
-
-                CourseTimeCommand first = newCourseTimes.get(i);
-                CourseTimeCommand second = newCourseTimes.get(j);
-
-                if (first.getDayOfWeek() == second.getDayOfWeek()
-                        && isOverlapping(
-                        first.getStart(),
-                        first.getEnd(),
-                        second.getStart(),
-                        second.getEnd()
-                )) {
-                    throw new IllegalArgumentException(
-                            "등록하려는 수업 시간끼리 중복됩니다."
-                    );
-                }
-            }
-        }
     }
 
     private boolean isOverlapping(

@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.domain;
 
+import kr.ac.catholic.klifeos.core.domain.constant.CourseType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,15 +16,15 @@ import java.time.LocalTime;
 public class CourseTime {
     private Long id;
     private Course course;
-    private LocalTime start;
-    private LocalTime end;
+    private LocalTime startTime;
+    private LocalTime endTime;
     private DayOfWeek dayOfWeek;
     private String location;
 
-    public void updateInfo(LocalTime start, LocalTime end, DayOfWeek dayOfWeek, String location) {
+    public void updateInfo(LocalTime start, LocalTime end, DayOfWeek dayOfWeek, String location, CourseType courseType) {
         setCourseTime(start, end);
         this.dayOfWeek = dayOfWeek;
-        this.location = location;
+        setCourseLocation(courseType, location);
     }
 
     private void setCourseTime(LocalTime start, LocalTime end) {
@@ -38,7 +39,18 @@ public class CourseTime {
         if (start.equals(end)) {
             throw new IllegalArgumentException("학기 기간은 최소 1일 이상이어야 합니다.");
         }
-        this.start = start;
-        this.end = end;
+        this.startTime = start;
+        this.endTime = end;
+    }
+
+    private void setCourseLocation(CourseType courseType, String location) {
+        if (courseType == CourseType.OFFLINE) {
+            if (location == null) {
+                throw new IllegalArgumentException("수업 강의실은 입력 필수입니다.");
+            }
+            this.location = location;
+        } else if (courseType == CourseType.ONLINE) {
+            this.location = "온라인 강의";
+        }
     }
 }

@@ -16,8 +16,8 @@ public class CourseTimeJpaMapper {
         CourseTimeJpaEntity entity = new CourseTimeJpaEntity();
         entity.setId(domain.getId());
         entity.setCourse(CourseJpaMapper.toEntity(domain.getCourse()));
-        entity.setStart(domain.getStart());
-        entity.setEnd(domain.getEnd());
+        entity.setStartTime(domain.getStartTime());
+        entity.setEndTime(domain.getEndTime());
         entity.setDayOfWeek(domain.getDayOfWeek());
         entity.setLocation(domain.getLocation());
 
@@ -28,8 +28,8 @@ public class CourseTimeJpaMapper {
         CourseTime domain = new CourseTime();
         domain.setId(entity.getId());
         domain.setCourse(CourseJpaMapper.toDomain(entity.getCourse()));
-        domain.setStart(entity.getStart());
-        domain.setEnd(entity.getEnd());
+        domain.setStartTime(entity.getStartTime());
+        domain.setEndTime(entity.getEndTime());
         domain.setDayOfWeek(entity.getDayOfWeek());
         domain.setLocation(entity.getLocation());
 

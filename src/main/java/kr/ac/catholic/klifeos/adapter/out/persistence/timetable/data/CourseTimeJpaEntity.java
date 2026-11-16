@@ -28,10 +28,10 @@ public class CourseTimeJpaEntity {
     private CourseJpaEntity course;
 
     @Column(nullable = false)
-    private LocalTime start;
+    private LocalTime startTime;
 
     @Column(nullable = false)
-    private LocalTime end;
+    private LocalTime endTime;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
