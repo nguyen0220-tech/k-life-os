@@ -10,4 +10,24 @@ type Timetable{
     year:String!
     semester:String!
     ongoing:Boolean!
+
+    courses:[Course]
 }
+
+type Course{
+    id:ID!
+    courseName:String!
+    credits:Int!
+    type:CourseType!
+
+    courseTimes:[CourseTime]
+}
+
+type CourseTime{
+    id:ID!
+    startTime:LocalTime!
+    endTime:LocalTime!
+    dayOfWeek:DayOfWeek!
+    location:String!
+}
+

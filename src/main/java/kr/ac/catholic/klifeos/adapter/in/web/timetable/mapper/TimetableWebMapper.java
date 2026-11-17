@@ -1,12 +1,11 @@
 package kr.ac.catholic.klifeos.adapter.in.web.timetable.mapper;
 
-import kr.ac.catholic.klifeos.adapter.in.web.timetable.dto.CourseRequest;
-import kr.ac.catholic.klifeos.adapter.in.web.timetable.dto.CourseTimeRequest;
-import kr.ac.catholic.klifeos.adapter.in.web.timetable.dto.TimetableDTO;
-import kr.ac.catholic.klifeos.adapter.in.web.timetable.dto.TimetableRequest;
+import kr.ac.catholic.klifeos.adapter.in.web.timetable.dto.*;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.command.CourseCommand;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.command.CourseTimeCommand;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.command.TimetableCommand;
+import kr.ac.catholic.klifeos.core.feature.timetable.port.in.result.CourseResult;
+import kr.ac.catholic.klifeos.core.feature.timetable.port.in.result.CourseTimeResult;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.result.TimetableResult;
 
 public class TimetableWebMapper {
@@ -41,12 +40,33 @@ public class TimetableWebMapper {
         );
     }
 
+    public static CourseDTO toCourseDTO(CourseResult result) {
+        return new CourseDTO(
+                result.getId(),
+                result.getTimetableId(),
+                result.getCourseName(),
+                result.getCredits(),
+                result.getType()
+
+        );
+    }
+
     private static CourseTimeCommand toCourseTimeCommand(CourseTimeRequest request) {
         return new CourseTimeCommand(
                 request.getStartTime(),
                 request.getEndTime(),
                 request.getDayOfWeek(),
                 request.getLocation()
+        );
+    }
+
+    public static CourseTimeDTO toCourseTimeDTO(CourseTimeResult result) {
+        return new CourseTimeDTO(
+                result.getId(),
+                result.getStartTime(),
+                result.getEndTime(),
+                result.getDayOfWeek(),
+                result.getLocation()
         );
     }
 }

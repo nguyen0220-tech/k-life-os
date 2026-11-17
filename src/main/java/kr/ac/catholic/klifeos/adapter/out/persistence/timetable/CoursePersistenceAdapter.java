@@ -7,6 +7,8 @@ import kr.ac.catholic.klifeos.core.feature.timetable.port.out.CoursePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class CoursePersistenceAdapter implements CoursePort {
@@ -16,5 +18,12 @@ public class CoursePersistenceAdapter implements CoursePort {
     public Course save(Course course) {
         return CourseJpaMapper.toDomain(
                 courseRepository.save(CourseJpaMapper.toEntity(course)));
+    }
+
+    @Override
+    public List<Course> getCoursesByTimetableIds(List<Long> timetableIds) {
+        return courseRepository.findAllByTimetableIds(timetableIds).stream()
+                .map(CourseJpaMapper::toDomain)
+                .toList();
     }
 }

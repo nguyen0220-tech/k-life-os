@@ -2,6 +2,7 @@ package kr.ac.catholic.klifeos.adapter.out.persistence.timetable.mapper;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.timetable.data.CourseJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.Course;
+import kr.ac.catholic.klifeos.core.domain.Timetable;
 
 public class CourseJpaMapper {
     public static CourseJpaEntity toEntity(Course domain) {
@@ -18,7 +19,9 @@ public class CourseJpaMapper {
     public static Course toDomain(CourseJpaEntity entity) {
         Course domain = new Course();
         domain.setId(entity.getId());
-        domain.setTimetable(TimetableJpaMapper.toDomain(entity.getTimetable()));
+        Timetable timetableProxy = new Timetable();
+        timetableProxy.setId(entity.getTimetable().getId());
+        domain.setTimetable(timetableProxy);
         domain.setCourseName(entity.getCourseName());
         domain.setCredits(entity.getCredits());
         domain.setType(entity.getType());

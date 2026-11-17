@@ -38,7 +38,7 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
         }
         // 1. Lấy lịch học hiện tại một lần
         List<CourseTime> existingCourseTimes =
-                courseTimePort.findAllByTimetableId(timetableId);
+                courseTimePort.getAllByTimetableId(timetableId);
 
         // 2. Kiểm tra chồng chéo
         validateNoOverlapping(command.getCourseTimes(), existingCourseTimes);

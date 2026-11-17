@@ -7,5 +7,7 @@ import java.util.List;
 public interface CourseTimePort {
     void saveAll(List<CourseTime> courseTimes);
 
-    List<CourseTime> findAllByTimetableId(Long timetableId);
+    List<CourseTime> getAllByTimetableId(Long timetableId);
+
+    List<CourseTime> getAllByCourseIds(List<Long> courseIds);
 }

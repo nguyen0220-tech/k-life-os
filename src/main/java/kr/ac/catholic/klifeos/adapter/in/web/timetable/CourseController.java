@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/timetables/{timetableId}/courses")
 @RequiredArgsConstructor
-public class CourseTimeController {
+public class CourseController {
 
     private final AddCourseToTimetableUseCase addCourseToTimetableUseCase;
 
