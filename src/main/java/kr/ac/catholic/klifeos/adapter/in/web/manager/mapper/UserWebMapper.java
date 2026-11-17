@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.adapter.in.web.auth.mapper;
+package kr.ac.catholic.klifeos.adapter.in.web.manager.mapper;
 
 import kr.ac.catholic.klifeos.adapter.in.web.manager.dto.UserDTO;
 import kr.ac.catholic.klifeos.core.feature.manager.port.in.result.UserResult;

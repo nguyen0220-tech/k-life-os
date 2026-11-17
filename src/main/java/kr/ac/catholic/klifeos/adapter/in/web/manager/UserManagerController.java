@@ -10,14 +10,14 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("user/manager")
+@RequestMapping("/api/user/manager")
 @RequiredArgsConstructor
 public class UserManagerController {
     private final UserBlockUseCase userBlockUseCase;
     private final UserUnblockUserCase userUnblockUserCase;
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    @PostMapping("{userId}/block")
+    @PostMapping("/{userId}/block")
     public ApiResponse<String> blockUser(@PathVariable Long userId,
                                          @Valid @RequestBody BlockUserRequest request) {
         String response = userBlockUseCase.execute(userId, request.getReason());
@@ -26,7 +26,7 @@ public class UserManagerController {
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    @PostMapping("{userId}/unblock")
+    @PostMapping("/{userId}/unblock")
     public ApiResponse<String> unblockUser(@PathVariable Long userId) {
         String response = userUnblockUserCase.execute(userId);
 

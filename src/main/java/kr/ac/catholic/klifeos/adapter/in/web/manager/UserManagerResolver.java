@@ -1,7 +1,7 @@
 package kr.ac.catholic.klifeos.adapter.in.web.manager;
 
 import kr.ac.catholic.klifeos.adapter.in.web.manager.dto.UserDTO;
-import kr.ac.catholic.klifeos.adapter.in.web.auth.mapper.UserWebMapper;
+import kr.ac.catholic.klifeos.adapter.in.web.manager.mapper.UserWebMapper;
 import kr.ac.catholic.klifeos.adapter.in.shared.GraphQLResponse;
 import kr.ac.catholic.klifeos.adapter.in.shared.PageDetails;
 import kr.ac.catholic.klifeos.core.feature.manager.port.in.usecase.GetUserByIdUseCase;

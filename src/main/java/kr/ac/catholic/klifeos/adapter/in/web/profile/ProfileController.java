@@ -22,7 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 @RestController
-@RequestMapping("profile")
+@RequestMapping("/api/profile")
 @RequiredArgsConstructor
 public class ProfileController {
     private final UploadAvatarUseCase uploadAvatarUseCase;
@@ -31,7 +31,7 @@ public class ProfileController {
     private final UpdateStudyUseCase updateStudyUseCase;
     private final ChangePasswordUseCase changePasswordUseCase;
 
-    @PostMapping("avatar")
+    @PostMapping("/avatar")
     public ApiResponse<String> uploadAvatar(
             @AuthenticationPrincipal Long userId,
             @ModelAttribute MultipartFile file) throws IOException {
@@ -47,7 +47,7 @@ public class ProfileController {
     }
 
     @CacheEvict(value = "userProfile", allEntries = true, cacheManager = "redisCacheManager")
-    @PatchMapping("info")
+    @PatchMapping("/info")
     public ApiResponse<String> updateInfo(
             @AuthenticationPrincipal Long userId,
             @RequestBody @Valid UpdateInfoRequest request) {
@@ -62,7 +62,7 @@ public class ProfileController {
 
     @RateLimit(limit = 2)
     @CacheEvict(value = "userProfile", allEntries = true, cacheManager = "redisCacheManager")
-    @PatchMapping("visa")
+    @PatchMapping("/visa")
     public ApiResponse<String> updateVisa(
             @AuthenticationPrincipal Long userId,
             @RequestBody UpdateVisaRequest request) {
@@ -76,7 +76,7 @@ public class ProfileController {
     }
 
     @CacheEvict(value = "userProfile", allEntries = true, cacheManager = "redisCacheManager")
-    @PatchMapping("study")
+    @PatchMapping("/study")
     public ApiResponse<String> updateStudy(
             @AuthenticationPrincipal Long userId,
             @RequestBody @Valid UpdateStudyRequest request) {
@@ -88,7 +88,7 @@ public class ProfileController {
         return ApiResponse.success(result);
     }
 
-    @PostMapping("password")
+    @PostMapping("/password")
     public ApiResponse<String> changePassword(
             @AuthenticationPrincipal Long userId,
             @RequestHeader("Authorization") String authHeader,

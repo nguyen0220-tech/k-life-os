@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("timetable")
+@RequestMapping("/api/timetable")
 public class TimetableController {
     private final CreateTimetableUseCase createTimetableUseCase;
     private final DeleteTimetableByIdUseCase deleteTimetableByIdUseCase;

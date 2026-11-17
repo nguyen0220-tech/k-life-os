@@ -15,7 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("working")
+@RequestMapping("/api/working")
 @RequiredArgsConstructor
 public class WokingController {
     private final CreateNewWorkingContractUseCase createNewWorkingContractUseCase;
@@ -25,7 +25,7 @@ public class WokingController {
     private final DeleteWorkRecordUseCase deleteWorkRecordUseCase;
     private final UpdateWorkRecordUseCase updateWorkRecordUseCase;
 
-    @PostMapping("contract")
+    @PostMapping("/contract")
     public ApiResponse<String> createNewWorkingContract(
             @AuthenticationPrincipal Long userId,
             @RequestBody @Valid WorkingContractRequest request) {
@@ -36,7 +36,7 @@ public class WokingController {
         return ApiResponse.success(response);
     }
 
-    @PutMapping("contract/{contractId}")
+    @PutMapping("/contract/{contractId}")
     public ApiResponse<String> updateWorkingContract(
             @AuthenticationPrincipal Long userId,
             @PathVariable Long contractId,
@@ -49,7 +49,7 @@ public class WokingController {
     }
 
     @CacheEvict(cacheNames = "workingContracts", key = "#userId", cacheManager = "redisCacheManager")
-    @DeleteMapping("contract/{contractId}")
+    @DeleteMapping("/contract/{contractId}")
     public ApiResponse<String> deleteWorkingContract(
             @AuthenticationPrincipal Long userId,
             @PathVariable Long contractId) {
@@ -58,7 +58,7 @@ public class WokingController {
         return ApiResponse.success(response);
     }
 
-    @PostMapping("record")
+    @PostMapping("/contract/record")
     public ApiResponse<String> createNewWorkRecord(
             @AuthenticationPrincipal Long userId,
             @RequestBody @Valid WorkRecordRequest request) {
@@ -70,7 +70,7 @@ public class WokingController {
         return ApiResponse.success(response);
     }
 
-    @PutMapping("record/{recordId}")
+    @PutMapping("/contract/record/{recordId}")
     public ApiResponse<String> updateWorkRecord(
             @AuthenticationPrincipal Long userId,
             @PathVariable Long recordId,
@@ -85,7 +85,7 @@ public class WokingController {
 
     }
 
-    @DeleteMapping("record/{recordId}")
+    @DeleteMapping("/contract/record/{recordId}")
     public ApiResponse<String> deleteWorkRecord(
             @AuthenticationPrincipal Long userId,
             @PathVariable Long recordId) {

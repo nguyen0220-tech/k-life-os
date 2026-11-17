@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("auth")
+@RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
     private final LoginUseCase loginUseCase;
@@ -37,7 +37,7 @@ public class AuthController {
     private final ResetPasswordUseCase resetPasswordUseCase;
 
     @RateLimit
-    @PostMapping("registry")
+    @PostMapping("/registry")
     @Transactional
     public ApiResponse<String> register(@Valid @RequestBody RegistryRequest request) {
         RegistryCommand command = toRegistryCommand(request);
@@ -67,7 +67,7 @@ public class AuthController {
     }
 
     @RateLimit
-    @PostMapping("exists")
+    @PostMapping("/exists")
     public ApiResponse<CheckExistingResponse> checkExistingUser(@Valid @RequestBody CheckExistingRequest request) {
         CheckExistingCommand command = new CheckExistingCommand(
                 request.getType(), request.getInfo());
@@ -79,14 +79,14 @@ public class AuthController {
         return ApiResponse.success(result.message(), response);
     }
 
-    @PostMapping("account-verification")
+    @PostMapping("/account-verification")
     public ApiResponse<String> accountVerify(@RequestParam String code) {
         String response = verificationUseCase.execute(code);
         return ApiResponse.success(response);
     }
 
     @RateLimit
-    @PostMapping("login")
+    @PostMapping("/login")
     public ApiResponse<TokenResponse> login(
             @Valid @RequestBody LoginRequest loginRequest,
             HttpServletRequest request,
@@ -148,7 +148,7 @@ public class AuthController {
         return ApiResponse.success("성공", tokenResponse);
     }
 
-    @PostMapping("logout")
+    @PostMapping("/logout")
     public ApiResponse<String> logout(
             @CookieValue(name = "refreshToken", required = false) String refreshTokenString,
             HttpServletResponse response) {
@@ -161,13 +161,13 @@ public class AuthController {
         return ApiResponse.success(result);
     }
 
-    @PostMapping("find-username/request")
+    @PostMapping("/find-username/request")
     public ApiResponse<String> forgotUsername(@RequestParam String email) {
         String message = findUsernameUseCase.execute(email);
         return ApiResponse.success(message);
     }
 
-    @PostMapping("find-username/verify")
+    @PostMapping("/find-username/verify")
     public ApiResponse<String> verifyOtpUsername(@Valid @RequestBody VerifyOtpRequest request) {
         String response = verifyOtpUsernameUseCase.execute(
                 request.getEmail(), request.getOtp()
@@ -175,21 +175,21 @@ public class AuthController {
         return ApiResponse.success("아이디를 찾았습니다", response);
     }
 
-    @PostMapping("find-password/request")
+    @PostMapping("/find-password/request")
     public ApiResponse<String> findPassword(@RequestBody @Valid FindPasswordRequest request) {
         String response = findPasswordUseCase.execute(request.getUsername(), request.getEmail());
 
         return ApiResponse.success(response);
     }
 
-    @PostMapping("find-password/verify")
+    @PostMapping("/find-password/verify")
     public ApiResponse<String> verifyOtpPassword(@RequestBody @Valid VerifyOtpRequest request) {
         String response = verifyOtpPasswordUseCase.execute(request.getEmail(), request.getOtp());
 
         return ApiResponse.success("비밀번호 설정기간: 5분입니다", response);
     }
 
-    @PostMapping("find-password/reset")
+    @PostMapping("/find-password/reset")
     public ApiResponse<String> resetPassword(@RequestBody @Valid ResetPasswordRequest request) {
         ResetPasswordCommand command = new ResetPasswordCommand(
                 request.getResetToken(), request.getNewPassword(), request.getNewPasswordConfirm()
@@ -198,6 +198,5 @@ public class AuthController {
 
         return ApiResponse.success(response);
     }
-
 
 }
