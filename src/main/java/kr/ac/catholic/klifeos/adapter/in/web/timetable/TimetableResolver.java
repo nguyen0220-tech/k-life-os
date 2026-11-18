@@ -26,6 +26,8 @@ public class TimetableResolver {
 
     @QueryMapping
     public TimetableDTO currentTimetable(@AuthenticationPrincipal Long userId) {
-        return TimetableWebMapper.toTimetableDTO(currentTimetableUseCase.execute(userId));
+        return currentTimetableUseCase.execute(userId)
+                .map(TimetableWebMapper::toTimetableDTO)
+                .orElse(null);
     }
 }
