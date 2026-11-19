@@ -1,0 +1,28 @@
+extend type Query{
+    myDashboard:UserDashboard!
+}
+
+type UserDashboard{
+    visa:Visa!
+    visaExpire:String!
+    topikLevel:TopikLevel!
+    topikExpire:String
+    gpa:Float
+
+    weeklyWorkHours:WeeklyWorkHours!
+    todayCourses: [TodayCourse!]!
+}
+
+type TodayCourse {
+    id: ID!
+    courseName: String!
+    credits: Int!
+    type: CourseType!
+    courseTimes: [CourseTime!]!
+}
+
+type WeeklyWorkHours{
+    allowedWorkMinutes:Int
+    totalWorkMinutes:Int
+    timeStatus:String
+}

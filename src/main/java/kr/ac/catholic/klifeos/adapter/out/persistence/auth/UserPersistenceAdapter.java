@@ -9,6 +9,7 @@ import kr.ac.catholic.klifeos.core.feature.profile.port.out.UserProfilePort;
 import kr.ac.catholic.klifeos.core.feature.manager.port.out.UserPort;
 import kr.ac.catholic.klifeos.core.shared.result.PageResult;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -88,6 +89,7 @@ public class UserPersistenceAdapter
         repository.save(UserJpaMapper.toEntity(user));
     }
 
+    @Cacheable(value = "userProfile", key = "#userId", cacheManager = "redisCacheManager")
     @Override
     public Optional<User> loadUserProfileById(Long userId) {
         return this.getById(userId);

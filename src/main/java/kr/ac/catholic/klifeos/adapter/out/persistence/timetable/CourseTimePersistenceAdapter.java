@@ -7,6 +7,7 @@ import kr.ac.catholic.klifeos.core.feature.timetable.port.out.CourseTimePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.time.DayOfWeek;
 import java.util.List;
 
 @Component
@@ -29,6 +30,14 @@ public class CourseTimePersistenceAdapter implements CourseTimePort {
     @Override
     public List<CourseTime> getAllByCourseIds(List<Long> courseIds) {
         return courseTimeRepository.findAllByCourseIds(courseIds).stream()
+                .map(CourseTimeJpaMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<CourseTime> getTodayCourseTimesByCourseIds(List<Long> courseIds, DayOfWeek today) {
+        return courseTimeRepository.findTodayCourseTimes(courseIds, today)
+                .stream()
                 .map(CourseTimeJpaMapper::toDomain)
                 .toList();
     }

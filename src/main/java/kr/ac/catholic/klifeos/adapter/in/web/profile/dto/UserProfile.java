@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Getter
 @Setter
-public class UserDashboard {
+public class UserProfile {
     private Long id;
     private String firstName;
     private String lastName;
@@ -25,7 +25,7 @@ public class UserDashboard {
     private AcademicYear academicYear;
     private Boolean certifiedUniversity;
 
-    public UserDashboard(ProfileResult result) {
+    public UserProfile(ProfileResult result) {
         this.id = result.id();
         this.firstName = result.firstNam();
         this.lastName = result.lastName();

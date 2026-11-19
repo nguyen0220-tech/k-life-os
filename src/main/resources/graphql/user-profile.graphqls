@@ -1,8 +1,8 @@
 extend type Query{
-    profile:UserDashboard
+    profile:UserProfile
 }
 
-type UserDashboard{
+type UserProfile{
     firstName:String!
     lastName:String!
     visa:Visa!
@@ -13,13 +13,4 @@ type UserDashboard{
     academicYear:AcademicYear
     certifiedUniversity:Boolean
 
-    avatarUrl:String
-
-    weeklyWorkHours:WeeklyWorkHours
-}
-
-type WeeklyWorkHours{
-    allowedWorkMinutes:Int
-    totalWorkMinutes:Int
-    timeStatus:String
-}
+    avatarUrl:String}
