@@ -13,7 +13,7 @@ import java.util.List;
 
 @UseCase
 @RequiredArgsConstructor
-public class GetTodayCoursesByUserIdUseCaseService implements GetTodayCoursesByUserIdUseCase {
+public class GetTodayCoursesByUserIdService implements GetTodayCoursesByUserIdUseCase {
     private final CoursePort coursePort;
 
     @Override

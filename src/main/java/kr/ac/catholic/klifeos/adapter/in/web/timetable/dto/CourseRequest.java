@@ -21,7 +21,7 @@ public class CourseRequest {
 
     @NotNull(message = "학점은 필수 입력 항목입니다.")
     @Min(value = 0, message = "학점은 0 이상이어야 합니다.")
-    @Max(value = 10, message = "학점은 6 이하여야 합니다.")
+    @Max(value = 10, message = "학점은 10 이하여야 합니다.")
     private Integer credits;
 
     @NotNull(message = "수업 유형은 필수 입력 항목입니다.")

@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 
 @UseCase
 @RequiredArgsConstructor
-public class DeleteTimetableByIdUseCaseService implements DeleteTimetableByIdUseCase {
+public class DeleteTimetableByIdService implements DeleteTimetableByIdUseCase {
     private final TimetablePort timetablePort;
 
     @Override

@@ -1,5 +1,7 @@
 package kr.ac.catholic.klifeos.commom;
 
+import java.util.Locale;
+
 public class HelperUtils {
     public static String encodeEmail(String email) {
         StringBuilder rs = new StringBuilder();
@@ -13,6 +15,12 @@ public class HelperUtils {
             }
         }
         return rs.toString();
+    }
+
+    public static String normalizeCourseName(String courseName) {
+        return courseName.trim()
+                .replaceAll("\\s+", " ")
+                .toUpperCase(Locale.ROOT);
     }
 
     public static String normalizeEmail(String email) {

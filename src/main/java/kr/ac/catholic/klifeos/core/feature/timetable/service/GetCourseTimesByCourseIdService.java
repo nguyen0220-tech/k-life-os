@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 @UseCase
 @RequiredArgsConstructor
-public class GetCourseTimesByCourseIdUseCaseService implements GetCourseTimesByCourseIdUseCase {
+public class GetCourseTimesByCourseIdService implements GetCourseTimesByCourseIdUseCase {
     private final CourseTimePort courseTimePort;
 
     @Override

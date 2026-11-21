@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.Locale;
-
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -23,7 +21,7 @@ public class Course {
     private CourseType type;
 
     public void updateInfo(String courseName, int credits, CourseType type) {
-        this.courseName = normalizeCourseName(courseName);
+        this.courseName = courseName;
         setCourseCredits(credits);
         this.type = type;
     }
@@ -33,11 +31,5 @@ public class Course {
             throw new IllegalArgumentException("유효한 학점을 입력하세요");
         }
         this.credits = credits;
-    }
-
-    private String normalizeCourseName(String courseName) {
-        return courseName.trim()
-                .replaceAll("\\s+", " ")
-                .toUpperCase(Locale.ROOT);
     }
 }

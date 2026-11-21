@@ -13,10 +13,10 @@ public interface SDataCourseTimeRepository extends JpaRepository<CourseTimeJpaEn
     @Query("""
                 SELECT ct
                 FROM CourseTimeJpaEntity ct
-                JOIN ct.course c
+                JOIN FETCH ct.course c
                 WHERE c.timetable.id = :timetableId
             """)
-    List<CourseTimeJpaEntity> findAllByCourseTimetableId(@Param("timetableId") Long timetableId);
+    List<CourseTimeJpaEntity> findAllWithCourseByCourseTimetableId(@Param("timetableId") Long timetableId);
 
     @Query("""
             SELECT ct

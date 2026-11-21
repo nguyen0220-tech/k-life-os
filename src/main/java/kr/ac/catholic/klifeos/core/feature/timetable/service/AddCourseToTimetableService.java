@@ -1,9 +1,11 @@
 package kr.ac.catholic.klifeos.core.feature.timetable.service;
 
+import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.domain.Course;
 import kr.ac.catholic.klifeos.core.domain.CourseTime;
 import kr.ac.catholic.klifeos.core.domain.Timetable;
 import kr.ac.catholic.klifeos.core.exception.AccessDeniedException;
+import kr.ac.catholic.klifeos.core.exception.AlreadyExistsException;
 import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.command.CourseCommand;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.command.CourseTimeCommand;
@@ -17,17 +19,19 @@ import lombok.RequiredArgsConstructor;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @UseCase
 @RequiredArgsConstructor
-public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableUseCase {
+public class AddCourseToTimetableService implements AddCourseToTimetableUseCase {
     private final TimetablePort timetablePort;
     private final CoursePort coursePort;
     private final CourseTimePort courseTimePort;
 
     @Override
     public void execute(Long userId, Long timetableId, CourseCommand command) {
-        // Kiểm tra các lịch mới với nhau
+        // rule 1: Kiểm tra các lịch mới với nhau
         validateNewCourseTimeNoOverlapping(command.getCourseTimes());
 
         Timetable timetable = timetablePort.getTimetableById(timetableId)
@@ -36,18 +40,22 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
         if (!timetable.getUser().getId().equals(userId)) {
             throw new AccessDeniedException("해당자가 아닙니다");
         }
-        // 1. Lấy lịch học hiện tại một lần
+        // Lấy lịch học hiện tại một lần
         List<CourseTime> existingCourseTimes =
                 courseTimePort.getAllByTimetableId(timetableId);
 
-        // 2. Kiểm tra chồng chéo
+        // rule 2: kiểm tra môn học mới đã tồn tại chưa?
+        String norCourseName = HelperUtils.normalizeCourseName(command.getCourseName());
+        validateExistingCourseName(existingCourseTimes, norCourseName);
+
+        // rule 3: Kiểm tra chồng chéo
         validateNoOverlapping(command.getCourseTimes(), existingCourseTimes);
 
         // 3. Lưu Course
         Course course = new Course();
         course.setTimetable(timetable);
         course.updateInfo(
-                command.getCourseName(),
+                norCourseName,
                 command.getCredits(),
                 command.getType()
         );
@@ -57,6 +65,17 @@ public class AddCourseToTimetableUseCaseService implements AddCourseToTimetableU
         // 4. Lưu CourseTime
         createCourseTime(command, saveCourse);
 
+    }
+
+    private void validateExistingCourseName(List<CourseTime> existingCourseTimes, String norCourseName) {
+        Set<String> existingCourseNames = existingCourseTimes.stream()
+                .map(CourseTime::getCourse)
+                .map(Course::getCourseName)
+                .collect(Collectors.toSet());
+
+        if (existingCourseNames.contains(norCourseName)) {
+            throw new AlreadyExistsException(norCourseName + " 이미 등록되었습니다");
+        }
     }
 
 

@@ -14,8 +14,7 @@ import java.util.List;
 
 @UseCase
 @RequiredArgsConstructor
-public class CreateTimetableUseCaseService
-        implements CreateTimetableUseCase {
+public class CreateTimetableService implements CreateTimetableUseCase {
 
     private final TimetableLockPort timetableLockPort;
     private final TimetablePort timetablePort;

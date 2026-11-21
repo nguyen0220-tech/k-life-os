@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.feature.profile.service;
 
+import kr.ac.catholic.klifeos.core.exception.UnauthorizedException;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
@@ -16,6 +17,9 @@ public class GetMyProfileService implements GetMyProfileUseCase {
 
     @Override
     public ProfileResult execute(Long userId) {
+        if (userId == null) {
+            throw new UnauthorizedException("");
+        }
         User myProfile = profilePort.loadUserProfileById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 

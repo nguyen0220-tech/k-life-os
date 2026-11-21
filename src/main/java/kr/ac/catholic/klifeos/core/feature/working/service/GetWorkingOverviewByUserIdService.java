@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.feature.working.service;
 
+import kr.ac.catholic.klifeos.core.exception.UnauthorizedException;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWageCommand;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.TaxSummary;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
@@ -40,6 +41,9 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
 
     @Override
     public WorkingOverviewResult execute(Long userId) {
+        if (userId == null) {
+            throw new UnauthorizedException("");
+        }
         List<WorkingContract> workingContracts = workingContractPort.getAllByUserId(userId);
         YearMonth yearMonth = YearMonth.now();
         if (workingContracts.isEmpty()) {

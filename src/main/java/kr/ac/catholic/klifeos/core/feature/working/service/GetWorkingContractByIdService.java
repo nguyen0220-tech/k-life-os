@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.feature.working.service;
 
+import kr.ac.catholic.klifeos.core.exception.UnauthorizedException;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.exception.AccessDeniedException;
@@ -17,6 +18,10 @@ public class GetWorkingContractByIdService implements GetWorkingContractByIdUseC
 
     @Override
     public WorkingContractResult execute(Long userId, Long id) {
+        if (userId == null) {
+            throw new UnauthorizedException("");
+        }
+
         WorkingContract workingContract = workingContractPort.getWorkingContractWithJuHyuSuDangContractual(id)
                 .orElseThrow(() -> new ResourceNotFoundException("WorkingContract not found"));
 

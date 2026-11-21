@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.graphql.data.method.annotation.SchemaMapping;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,6 +29,7 @@ public class WorkingResolver {
     private final GetWorkRecordsByContractIdUseCase getWorkRecordsByContractIdUseCase;
     private final GetTotalWorksByUserId getTotalWorksByUserId;
 
+    @PreAuthorize("isAuthenticated()")
     @QueryMapping
     public WorkingOverview workingContracts(
             @AuthenticationPrincipal Long userId) {
@@ -42,6 +44,7 @@ public class WorkingResolver {
                 result.getThisMonth());
     }
 
+    @PreAuthorize("isAuthenticated()")
     @QueryMapping
     public WorkingContractDTO workingContract(
             @AuthenticationPrincipal Long userId,
@@ -50,6 +53,7 @@ public class WorkingResolver {
         return WorkingWebMapper.workingContractDTO(result);
     }
 
+    @PreAuthorize("isAuthenticated()")
     @QueryMapping
     public List<WorkSummaryDTO> totalWorks(
             @AuthenticationPrincipal Long userId,

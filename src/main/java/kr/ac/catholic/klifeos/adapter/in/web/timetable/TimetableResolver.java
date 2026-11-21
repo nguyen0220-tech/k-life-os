@@ -6,6 +6,7 @@ import kr.ac.catholic.klifeos.core.feature.timetable.port.in.usecase.GetAllTimet
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.usecase.GetCurrentTimetableByUserIdUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 
@@ -17,6 +18,7 @@ public class TimetableResolver {
     private final GetCurrentTimetableByUserIdUseCase currentTimetableUseCase;
     private final GetAllTimetablesByUserIdUseCase timetablesByUserIdUseCase;
 
+    @PreAuthorize("isAuthenticated()")
     @QueryMapping
     public List<TimetableDTO> timetables(@AuthenticationPrincipal Long userId) {
         return timetablesByUserIdUseCase.execute(userId).stream()
@@ -24,6 +26,7 @@ public class TimetableResolver {
                 .toList();
     }
 
+    @PreAuthorize("isAuthenticated()")
     @QueryMapping
     public TimetableDTO currentTimetable(@AuthenticationPrincipal Long userId) {
         return currentTimetableUseCase.execute(userId)

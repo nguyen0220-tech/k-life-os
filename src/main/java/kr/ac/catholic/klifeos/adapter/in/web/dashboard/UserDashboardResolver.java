@@ -16,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.graphql.data.method.annotation.SchemaMapping;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 
@@ -31,6 +32,7 @@ public class UserDashboardResolver {
     private final GetTodayCoursesByUserIdUseCase getTodayCoursesByUserIdUseCase;
     private final GetTodayCourseTimesByCourseIdsUseCase getTodayCourseTimesByCourseIdsUseCase;
 
+    @PreAuthorize("isAuthenticated()")
     @QueryMapping
     public UserDashboard myDashboard(@AuthenticationPrincipal Long userId) {
         return UserDashboardMapper.toDashboard(getMyProfileUseCase.execute(userId));
