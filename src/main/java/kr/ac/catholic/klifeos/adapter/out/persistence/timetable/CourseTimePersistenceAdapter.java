@@ -23,7 +23,7 @@ public class CourseTimePersistenceAdapter implements CourseTimePort {
     @Override
     public List<CourseTime> getAllByTimetableId(Long timetableId) {
         return courseTimeRepository.findAllWithCourseByCourseTimetableId(timetableId).stream()
-                .map(CourseTimeJpaMapper::toDomain)
+                .map(CourseTimeJpaMapper::toFullDomain)
                 .toList();
     }
 

@@ -28,4 +28,16 @@ public class CourseJpaMapper {
 
         return domain;
     }
+
+    public static Course toFullDomain(CourseJpaEntity entity) {
+        Course domain = new Course();
+        domain.setId(entity.getId());
+        domain.setTimetable(TimetableJpaMapper.toDomain(entity.getTimetable()));
+        domain.setCourseName(entity.getCourseName());
+        domain.setCredits(entity.getCredits());
+        domain.setType(entity.getType());
+
+        return domain;
+    }
+
 }

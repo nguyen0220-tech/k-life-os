@@ -9,11 +9,18 @@ import org.springframework.stereotype.Component;
 
 import java.time.DayOfWeek;
 import java.util.List;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
 public class CoursePersistenceAdapter implements CoursePort {
     private final SDataCourseRepository courseRepository;
+
+    @Override
+    public Optional<Course> getCourseById(Long courseId) {
+        return courseRepository.findCourserWithTimetableByCourseId(courseId)
+                .map(CourseJpaMapper::toFullDomain);
+    }
 
     @Override
     public Course save(Course course) {
@@ -33,5 +40,10 @@ public class CoursePersistenceAdapter implements CoursePort {
         return courseRepository.findTodayCoursesByUserId(userId, today).stream()
                 .map(CourseJpaMapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public void deleteCourseById(Long courseId) {
+        courseRepository.customDeleteCourseById(courseId);
     }
 }

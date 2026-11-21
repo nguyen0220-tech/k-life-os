@@ -73,6 +73,8 @@ public class AddCourseToTimetableService implements AddCourseToTimetableUseCase 
                 .map(Course::getCourseName)
                 .collect(Collectors.toSet());
 
+        System.out.println("course names: " + existingCourseNames);
+
         if (existingCourseNames.contains(norCourseName)) {
             throw new AlreadyExistsException(norCourseName + " 이미 등록되었습니다");
         }
