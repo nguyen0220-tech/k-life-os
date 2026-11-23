@@ -73,14 +73,17 @@ public class CalculateAllowedWorkingHoursService implements CalculateAllowedWork
         return workRecordPort.getWeeklyWorkRecordsWithContract(userId, startOfWeek, endOfWeek);
     }
 
-    //법무부법에 따라 주말 근무시간이 제외됨
+    // 법무부법에 따라 주말 근무시간이 제외됨
     private long calculateWorkHours(List<WorkRecord> records) {
         long totalMinutes = 0;
+        LocalDate now = LocalDate.now();
 
         for (WorkRecord record : records) {
-            DayOfWeek day = record.getWorkingDay().getDayOfWeek();
+            LocalDate workingDay = record.getWorkingDay();
+            DayOfWeek day = workingDay.getDayOfWeek();
 
-            if (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY) {
+            // Bỏ qua thứ 7, Chủ nhật và các ngày ở tương lai (sau ngày hôm nay)
+            if (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY || workingDay.isAfter(now)) {
                 continue;
             }
 
