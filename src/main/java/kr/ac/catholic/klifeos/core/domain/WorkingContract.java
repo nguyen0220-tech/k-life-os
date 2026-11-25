@@ -1,9 +1,6 @@
 package kr.ac.catholic.klifeos.core.domain;
 
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.DailyWorkingContractCommand;
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.MonthlyWorkingContractCommand;
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.WeeklyWorkingContractCommand;
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.WorkingContractCommand;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.*;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
 import kr.ac.catholic.klifeos.core.domain.constant.PayType;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
@@ -32,6 +29,7 @@ public class WorkingContract {
     private static final long STANDARD_WEEKLY_MINUTES = 2400; // 40*60
     private static final long STANDARD_DAILY_WORK_MINUTES = 480; // 8*60
     private static final long MINUTES_PER_HOUR = 60;
+    private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
 
     private Long id;
     private User user;
@@ -302,5 +300,56 @@ public class WorkingContract {
         else {
             return YearMonth.from(currentDate).minusMonths(1);
         }
+    }
+
+
+    public BigDecimal calculateTotalTax(
+            BigDecimal grossSalary,
+            BigDecimal nationalPensionRate,
+            BigDecimal healthInsuranceRate, BigDecimal longTermCareRate,
+            BigDecimal employmentInsuranceRate,
+            BigDecimal mockIncomeTaxRate, BigDecimal localIncomeTaxRate) {
+
+        BigDecimal pension = BigDecimal.ZERO;
+        BigDecimal health = BigDecimal.ZERO;
+        BigDecimal longTermCare = BigDecimal.ZERO;
+        BigDecimal employment = BigDecimal.ZERO;
+        BigDecimal incomeTax = BigDecimal.ZERO;
+        BigDecimal localTax = BigDecimal.ZERO;
+        BigDecimal manualEntry = BigDecimal.ZERO;
+
+        if (this.taxPolicy.isNationalPension()) {
+            pension = grossSalary.multiply(nationalPensionRate)
+                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
+        }
+
+        if (this.taxPolicy.isHealthInsurance()) {
+            health = grossSalary.multiply(healthInsuranceRate)
+                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
+            longTermCare = health.multiply(longTermCareRate)
+                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
+        }
+
+        if (this.taxPolicy.isEmploymentInsurance()) {
+            employment = grossSalary.multiply(employmentInsuranceRate)
+                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
+        }
+
+        if (this.taxPolicy.isHasIncomeTax()) {
+            incomeTax = grossSalary.multiply(mockIncomeTaxRate)
+                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
+        }
+
+        if (this.taxPolicy.isHasLocalIncomeTax()) {
+            localTax = incomeTax.multiply(localIncomeTaxRate)
+                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
+        }
+
+        if (this.taxPolicy.getManualEntry() != null) {
+            manualEntry = grossSalary.multiply(this.taxPolicy.getManualEntry())
+                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
+        }
+
+        return pension.add(health).add(employment).add(incomeTax).add(longTermCare).add(localTax).add(manualEntry);
     }
 }

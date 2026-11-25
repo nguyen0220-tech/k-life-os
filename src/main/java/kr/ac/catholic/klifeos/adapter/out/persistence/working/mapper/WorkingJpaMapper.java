@@ -84,32 +84,6 @@ public class WorkingJpaMapper {
         return domain;
     }
 
-    public static WorkingContract toDomainNonJuhyuSuDang(WorkingContractJpaEntity entity) {
-        WorkingContract domain = toDomainProxy(entity);
-        domain.setWorkingPlace(entity.getWorkingPlace());
-        domain.setNote(entity.getNote());
-        domain.setPayType(entity.getPayType());
-        domain.setPayCycle(entity.getPayCycle());
-        domain.setEndOfMonthPay(entity.isEndOfMonthPay());
-        domain.setPayDayOfMonth(entity.getPayDayOfMonth());
-        domain.setPayDayOfWeek(entity.getPayDayOfWeek());
-        domain.setBaseWage(entity.getBaseWage());
-        domain.setWeekendRate(entity.getWeekendRate());
-        domain.setHolidayRate(entity.getHolidayRate());
-        domain.setNightShiftRate(entity.getNightShiftRate());
-        domain.setOvertimeRate(entity.getOvertimeRate());
-        domain.setPaidBreak(entity.isPaidBreak());
-        domain.setEligibleForWeeklyHolidayAllowance(entity.isEligibleForWeeklyHolidayAllowance());
-        domain.setCreatedAt(entity.getCreatedAt());
-
-        TaxPolicyEmbeddable taxPolicy = entity.getTaxPolicy();
-        if (taxPolicy != null) {
-            domain.setTaxPolicy(toTaxPolicyDomain(taxPolicy));
-        }
-
-        return domain;
-    }
-
     private static TaxPolicy toTaxPolicyDomain(TaxPolicyEmbeddable entity) {
         return new TaxPolicy(
                 entity.isNationalPension(),

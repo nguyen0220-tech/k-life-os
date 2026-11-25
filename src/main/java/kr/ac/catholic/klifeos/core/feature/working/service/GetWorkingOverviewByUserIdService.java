@@ -2,7 +2,6 @@ package kr.ac.catholic.klifeos.core.feature.working.service;
 
 import kr.ac.catholic.klifeos.core.exception.UnauthorizedException;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWageCommand;
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.TaxSummary;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.Holiday;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
@@ -20,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.HashMap;
@@ -32,8 +30,6 @@ import java.util.stream.Collectors;
 @UseCase
 @RequiredArgsConstructor
 public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUserIdUseCase {
-    private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
-
     private final WorkingContractPort workingContractPort;
     private final WorkRecordPort workRecordPort;
     private final HolidayPort holidayPort;
@@ -121,7 +117,13 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
         BigDecimal grossSalary = contract.getGrossSalary(workRecords)
                 .add(juHyuSuDang);
 
-        BigDecimal totalTax = calculateTotalTax(grossSalary, command.taxSummary(), taxRates);
+        BigDecimal totalTax = contract.calculateTotalTax(
+                grossSalary,
+                taxRates.nationalPension(),
+                taxRates.healthInsurance(), taxRates.longTermCare(),
+                taxRates.employmentInsurance(),
+                taxRates.mockIncomeTax(), taxRates.localIncomeTax()
+        );
         BigDecimal netSalary = grossSalary.subtract(totalTax);
 
         result.setNetSalary(netSalary);
@@ -148,50 +150,6 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
                 .distinct()
                 .max(LocalDate::compareTo)
                 .orElse(null);
-    }
-
-    private BigDecimal calculateTotalTax(BigDecimal grossSalary, TaxSummary taxSummary, TaxRates rates) {
-        BigDecimal pension = BigDecimal.ZERO;
-        BigDecimal health = BigDecimal.ZERO;
-        BigDecimal longTermCare = BigDecimal.ZERO;
-        BigDecimal employment = BigDecimal.ZERO;
-        BigDecimal incomeTax = BigDecimal.ZERO;
-        BigDecimal localTax = BigDecimal.ZERO;
-        BigDecimal manualEntry = BigDecimal.ZERO;
-
-        if (taxSummary.nationalPension()) {
-            pension = grossSalary.multiply(rates.nationalPension())
-                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
-        }
-
-        if (taxSummary.healthInsurance()) {
-            health = grossSalary.multiply(rates.healthInsurance())
-                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
-            longTermCare = health.multiply(rates.longTermCare())
-                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
-        }
-
-        if (taxSummary.employmentInsurance()) {
-            employment = grossSalary.multiply(rates.employmentInsurance())
-                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
-        }
-
-        if (taxSummary.hasIncomeTax()) {
-            incomeTax = grossSalary.multiply(rates.mockIncomeTax())
-                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
-        }
-
-        if (taxSummary.hasLocalIncomeTax()) {
-            localTax = incomeTax.multiply(rates.localIncomeTax())
-                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
-        }
-
-        if (taxSummary.manualEntry() != null) {
-            manualEntry = grossSalary.multiply(taxSummary.manualEntry())
-                    .divide(ONE_HUNDRED, 0, RoundingMode.DOWN);
-        }
-
-        return pension.add(health).add(employment).add(incomeTax).add(longTermCare).add(localTax).add(manualEntry);
     }
 }
 

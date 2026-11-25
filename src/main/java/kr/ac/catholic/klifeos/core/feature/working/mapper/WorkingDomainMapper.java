@@ -1,7 +1,6 @@
 package kr.ac.catholic.klifeos.core.feature.working.mapper;
 
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWageCommand;
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.TaxSummary;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.domain.constant.PayCycle;
@@ -99,15 +98,7 @@ public class WorkingDomainMapper {
                 contract.getWeekendRate(),
                 contract.getHolidayRate(),
                 contract.getNightShiftRate(),
-                contract.getOvertimeRate(),
-                new TaxSummary(
-                        contract.getTaxPolicy().isNationalPension(),
-                        contract.getTaxPolicy().isHealthInsurance(),
-                        contract.getTaxPolicy().isEmploymentInsurance(),
-                        contract.getTaxPolicy().isHasIncomeTax(),
-                        contract.getTaxPolicy().isHasLocalIncomeTax(),
-                        contract.getTaxPolicy().getManualEntry()
-                )
+                contract.getOvertimeRate()
         );
     }
 }

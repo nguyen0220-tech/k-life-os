@@ -11,7 +11,6 @@ public record CalculateWageCommand(
         BigDecimal weekendRate,
         BigDecimal holidayRate,
         BigDecimal nightShiftRate,
-        BigDecimal overtimeRate,
-        TaxSummary taxSummary
+        BigDecimal overtimeRate
 ) {
 }
