@@ -1,0 +1,34 @@
+extend type Query {
+    incomeAnalytics(
+        from: String!
+        to: String!
+    ): IncomeAnalytics!
+}
+
+type IncomeAnalytics {
+    currency: String!            # won/$
+    months: [MonthlyIncome!]!    # luôn đủ các tháng, tháng không có dữ liệu = 0
+    summary: IncomeSummary!
+}
+
+type MonthlyIncome {
+    yearMonth: String!
+    totalIncome: BigDecimal!
+    totalWorkMinutes: Int!
+    changeRate: BigDecimal       # so với tháng trước, null nếu không tính được
+    isEstimated: Boolean!        # ước lượng (tháng hiện tại do chưa chốt cuối tháng)
+    workplaces: [WorkplaceIncome!]!
+}
+
+type WorkplaceIncome {
+    workplaceId: ID!
+    workplaceName: String!
+    income: BigDecimal!
+    workMinutes: Int!
+}
+
+type IncomeSummary {
+    totalIncome: BigDecimal!
+    averageMonthlyIncome: BigDecimal!
+    bestMonth: String
+}
