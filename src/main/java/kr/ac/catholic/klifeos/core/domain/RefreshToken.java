@@ -12,6 +12,8 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class RefreshToken {
+    private static final int PLUS_DAY = 3;
+
     private String token;
     private User user;
     private String deviceId;
@@ -19,18 +21,18 @@ public class RefreshToken {
     private boolean revoked;
     private LocalDateTime createAt;
 
-    public static RefreshToken create(String token, User user, String deviceId) {
+    public static RefreshToken create(String token, User user, String deviceId, LocalDateTime now) {
         return new RefreshToken(
                 token,
                 user,
                 deviceId,
-                LocalDateTime.now().plusDays(3),
+                now.plusDays(PLUS_DAY),
                 false,
-                LocalDateTime.now()
+                now
         );
     }
 
-    public boolean isValid() {
-        return !this.isRevoked() && this.getExpiryDate().isAfter(LocalDateTime.now());
+    public boolean isValid(LocalDateTime now) {
+        return !this.isRevoked() && this.getExpiryDate().isAfter(now);
     }
 }

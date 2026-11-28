@@ -8,6 +8,7 @@ import kr.ac.catholic.klifeos.core.feature.timetable.port.out.CourseTimePort;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import lombok.RequiredArgsConstructor;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
@@ -17,11 +18,12 @@ import java.util.stream.Collectors;
 @UseCase
 @RequiredArgsConstructor
 public class GetTodayCourseTimesByCourseIdsService implements GetTodayCourseTimesByCourseIdsUseCase {
+    private final Clock clock;
     private final CourseTimePort courseTimePort;
 
     @Override
     public Map<Long, List<CourseTimeResult>> execute(List<Long> courseIds) {
-        DayOfWeek today = LocalDate.now().getDayOfWeek();
+        DayOfWeek today = LocalDate.now(clock).getDayOfWeek();
 
         List<CourseTime> courseTimes = courseTimePort.getTodayCourseTimesByCourseIds(courseIds, today);
         if (courseTimes.isEmpty()) {

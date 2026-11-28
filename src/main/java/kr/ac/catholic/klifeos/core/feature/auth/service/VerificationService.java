@@ -12,12 +12,16 @@ import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.AuthenticationPort;
 import lombok.RequiredArgsConstructor;
 
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @UseCase
 @RequiredArgsConstructor
 public class VerificationService implements VerificationUseCase {
+    private static final long VERIFICATION_EXPIRY_MINUTES = 15;
+
+    private final Clock clock;
     private final AccountVerificationPort accountVerificationPort;
     private final AuthenticationPort authenticationPort;
     private final EventPublisherPort publisherPort;
@@ -27,8 +31,9 @@ public class VerificationService implements VerificationUseCase {
         AccountVerification verification = accountVerificationPort.findByCode(code)
                 .orElseThrow(() -> new BadRequestException("인증 실패"));
 
-        if (verification.getExpiryDate().isBefore(LocalDateTime.now())) {
-            resendVerifyCode(verification);
+        LocalDateTime now = LocalDateTime.now(clock);
+        if (verification.getExpiryDate().isBefore(now)) {
+            resendVerifyCode(verification, now);
 
             return "인증 기간이 만료되었습니다. 새로 에메일이 발송됩니다.";
         }
@@ -46,10 +51,12 @@ public class VerificationService implements VerificationUseCase {
         return "새로운 계정이 정상적으로 확정되었습니다";
     }
 
-    private void resendVerifyCode(AccountVerification verification) {
+    private void resendVerifyCode(AccountVerification verification, LocalDateTime now) {
         verification.setCode(UUID.randomUUID().toString());
-        verification.setCreated(LocalDateTime.now());
-        verification.setExpiryDate(LocalDateTime.now().plusMinutes(15));
+        verification.setCreated(now);
+        verification.setExpiryDate(
+                now.plusMinutes(VERIFICATION_EXPIRY_MINUTES)
+        );
         accountVerificationPort.save(verification);
 
         User user = verification.getUser();

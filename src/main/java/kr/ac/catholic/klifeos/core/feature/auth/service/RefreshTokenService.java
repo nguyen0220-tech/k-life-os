@@ -11,9 +11,13 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.out.RefreshTokenPort;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.TokenGeneratorPort;
 import lombok.RequiredArgsConstructor;
 
+import java.time.Clock;
+import java.time.LocalDateTime;
+
 @UseCase
 @RequiredArgsConstructor
 public class RefreshTokenService implements RefreshTokenUseCase {
+    private final Clock clock;
     private final RefreshTokenPort refreshTokenPort;
     private final TokenGeneratorPort tokenGeneratorPort;
 
@@ -22,7 +26,8 @@ public class RefreshTokenService implements RefreshTokenUseCase {
         RefreshToken refreshToken = refreshTokenPort.getByToken(refreshTokenStr)
                 .orElseThrow(() -> new ResourceNotFoundException("Refresh token not found"));
 
-        if (!refreshToken.isValid()) {
+        LocalDateTime now = LocalDateTime.now(clock);
+        if (!refreshToken.isValid(now)) {
             throw new IllegalStateException("Invalid refresh token");
         }
 
@@ -37,7 +42,9 @@ public class RefreshTokenService implements RefreshTokenUseCase {
         RefreshToken newRefreshToken = RefreshToken.create(
                 newRefreshTokenStr,
                 user,
-                refreshToken.getDeviceId());
+                refreshToken.getDeviceId(),
+                now
+        );
 
         refreshTokenPort.save(newRefreshToken);
 

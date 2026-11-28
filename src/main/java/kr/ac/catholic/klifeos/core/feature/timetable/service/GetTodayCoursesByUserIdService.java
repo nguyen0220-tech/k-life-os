@@ -7,6 +7,7 @@ import kr.ac.catholic.klifeos.core.feature.timetable.port.out.CoursePort;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import lombok.RequiredArgsConstructor;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
@@ -14,11 +15,12 @@ import java.util.List;
 @UseCase
 @RequiredArgsConstructor
 public class GetTodayCoursesByUserIdService implements GetTodayCoursesByUserIdUseCase {
+    private final Clock clock;
     private final CoursePort coursePort;
 
     @Override
     public List<TodayCourseResult> execute(Long userId) {
-        DayOfWeek today = LocalDate.now().getDayOfWeek();
+        DayOfWeek today = LocalDate.now(clock).getDayOfWeek();
         return coursePort.getTodayCoursesByUserId(userId, today)
                 .stream()
                 .map(TimetableDomainMapper::toTodayCourseResult)

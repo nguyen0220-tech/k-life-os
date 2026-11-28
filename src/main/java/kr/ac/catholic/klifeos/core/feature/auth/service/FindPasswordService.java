@@ -14,6 +14,7 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.out.FindPasswordPort;
 import lombok.RequiredArgsConstructor;
 
 import java.security.SecureRandom;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -21,6 +22,10 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class FindPasswordService implements FindPasswordUseCase {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+    private static final int ONE_DAY_LIMIT = 3;
+
+
+    private final Clock clock;
     private final FindPasswordPort findPasswordPort;
     private final AuthenticationPort authenticationPort;
     private final EventPublisherPort publisherPort;
@@ -34,14 +39,13 @@ public class FindPasswordService implements FindPasswordUseCase {
             throw new TooManyRequestsException("3분 후에 시도해주세요");
         }
 
-        final int ONE_DAY_LIMIT = 3;
         int todayAttempts = findPasswordPort.getCurrentAttempts(usernameNor);
-        if (todayAttempts >= ONE_DAY_LIMIT) { // Dùng >= thay vì > để chặt chẽ hơn
+        if (todayAttempts >= ONE_DAY_LIMIT) {
             throw new IllegalStateException("내일 다시 시도해주세요");
         }
 
         if (!findPasswordPort.existRateLimit(usernameNor)) {
-            FindPasswordLimit limit = new FindPasswordLimit(1, LocalDateTime.now());
+            FindPasswordLimit limit = new FindPasswordLimit(1, LocalDateTime.now(clock));
             findPasswordPort.issueRateLimit(usernameNor, limit);
         } else {
             findPasswordPort.newRequested(usernameNor);

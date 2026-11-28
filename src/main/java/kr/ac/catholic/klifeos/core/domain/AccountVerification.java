@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.security.SecureRandom;
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 @AllArgsConstructor
@@ -14,6 +15,7 @@ import java.time.LocalDateTime;
 @Setter
 public class AccountVerification {
     private static final SecureRandom RANDOM = new SecureRandom();
+    private static final Duration VALID_DURATION = Duration.ofDays(3);
 
     private Long id;
     private User user;
@@ -22,10 +24,10 @@ public class AccountVerification {
     private int failedAttempts;
     private LocalDateTime created;
 
-    public void issue() {
+    public void issue(LocalDateTime now) {
         this.code = generateOtp();
-        this.expiryDate = LocalDateTime.now().plusDays(3);
-        this.created = LocalDateTime.now();
+        this.created = now;
+        this.expiryDate = now.plus(VALID_DURATION);
     }
 
     public static String generateOtp() {

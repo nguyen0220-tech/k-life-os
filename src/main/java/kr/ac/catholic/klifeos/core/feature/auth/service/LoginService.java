@@ -13,9 +13,13 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.LoginUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.*;
 import lombok.RequiredArgsConstructor;
 
+import java.time.Clock;
+import java.time.LocalDateTime;
+
 @UseCase
 @RequiredArgsConstructor
 public class LoginService implements LoginUseCase {
+    private final Clock clock;
     private final AuthenticationPort authenticationPort;
     private final LoginAttemptPort loginAttemptPort;
     private final PasswordEncoderPort passwordEncoderPort;
@@ -53,7 +57,12 @@ public class LoginService implements LoginUseCase {
         String refreshTokenStr = tokenGeneratorPort.generateRefreshToken();
 
         refreshTokenPort.revokeTokenByUserIdAndDeviceId(user.getId(), deviceId);
-        RefreshToken refreshToken = RefreshToken.create(refreshTokenStr, user, deviceId);
+        RefreshToken refreshToken = RefreshToken.create(
+                refreshTokenStr,
+                user,
+                deviceId,
+                LocalDateTime.now(clock)
+        );
 
         refreshTokenPort.save(refreshToken);
 

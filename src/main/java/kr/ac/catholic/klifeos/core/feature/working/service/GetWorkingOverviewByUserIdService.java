@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.LocalDate;
 import java.time.Year;
 import java.time.YearMonth;
@@ -31,6 +32,7 @@ import java.util.stream.Collectors;
 @UseCase
 @RequiredArgsConstructor
 public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUserIdUseCase {
+    private final Clock clock;
     private final WorkingContractPort workingContractPort;
     private final WorkRecordPort workRecordPort;
     private final HolidayPort holidayPort;
@@ -42,12 +44,12 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
             throw new UnauthorizedException("");
         }
         List<WorkingContract> workingContracts = workingContractPort.getAllByUserId(userId);
-        YearMonth yearMonth = YearMonth.now();
+        YearMonth yearMonth = YearMonth.now(clock);
         if (workingContracts.isEmpty()) {
             return new WorkingOverviewResult(List.of(), 0, yearMonth);
         }
 
-        LocalDate now = LocalDate.now();
+        LocalDate now = LocalDate.now(clock);
 
         Map<Long, List<WorkRecord>> allRecordsByContract = extractWorkRecordsByContract(workingContracts, now);
 
@@ -57,7 +59,7 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
         List<WorkingContractOverviewResult> workingContractResults = workingContracts.stream()
                 .map(contract -> {
                     List<WorkRecord> workRecords = allRecordsByContract.getOrDefault(contract.getId(), List.of());
-                    return buildContractOverviewResult(contract, workRecords, holidays, taxRates);
+                    return buildContractOverviewResult(contract, workRecords, holidays, taxRates, now);
                 })
                 .toList();
 
@@ -98,7 +100,8 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
             WorkingContract contract,
             List<WorkRecord> workRecords,
             Set<LocalDate> holidays,
-            TaxRates taxRates) {
+            TaxRates taxRates,
+            LocalDate now) {
 
         CalculateWageCommand command = WorkingDomainMapper.convertToCommand(contract);
 
@@ -128,7 +131,7 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
         BigDecimal netSalary = grossSalary.subtract(totalTax);
 
         result.setNetSalary(netSalary);
-        result.setThisMonthWorkLastDate(getLastWorkingDay(workRecords));
+        result.setThisMonthWorkLastDate(getLastWorkingDay(workRecords, now));
 
         return result;
     }
@@ -139,12 +142,10 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
                 .collect(Collectors.toSet());
     }
 
-    private LocalDate getLastWorkingDay(List<WorkRecord> workRecords) {
-        LocalDate today = LocalDate.now();
-
+    private LocalDate getLastWorkingDay(List<WorkRecord> workRecords, LocalDate now) {
         return workRecords.stream()
                 .map(WorkRecord::getWorkingDay)
-                .filter(workingDay -> workingDay.isBefore(today))
+                .filter(workingDay -> workingDay.isBefore(now))
                 .distinct()
                 .max(LocalDate::compareTo)
                 .orElse(null);

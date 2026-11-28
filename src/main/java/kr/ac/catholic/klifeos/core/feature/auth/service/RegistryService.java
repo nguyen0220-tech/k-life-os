@@ -15,6 +15,7 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.out.PasswordEncoderPort;
 import kr.ac.catholic.klifeos.core.feature.manager.port.out.UserPort;
 import lombok.RequiredArgsConstructor;
 
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -23,6 +24,7 @@ import java.util.Optional;
 public class RegistryService implements RegistryUseCase {
     private static final int MAX_RETRY_ONE_DAY = 5;
 
+    private final Clock clock;
     private final UserPort userPort;
     private final PasswordEncoderPort passwordEncoderPort;
     private final AccountVerificationPort verificationPort;
@@ -59,7 +61,7 @@ public class RegistryService implements RegistryUseCase {
     private void verifyUserProcess(User user) {
         Optional<AccountVerification> verificationOptional = verificationPort.findByUserId(user.getId());
 
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(clock);
         AccountVerification verification;
 
         if (verificationOptional.isPresent()) {
@@ -70,7 +72,7 @@ public class RegistryService implements RegistryUseCase {
                 verification.setFailedAttempts(0);
             }
 
-            if (verification.getCreated().isAfter(LocalDateTime.now().minusMinutes(3))) {
+            if (verification.getCreated().isAfter(now.minusMinutes(3))) {
                 throw new IllegalStateException("3분 후에 시도해주세요.");
             }
 
@@ -78,12 +80,12 @@ public class RegistryService implements RegistryUseCase {
                 throw new IllegalStateException("5번 이상 시도했으므로 내일 다시 시도해 주세요.");
             }
 
-            verification.issue();
+            verification.issue(now);
             verification.setFailedAttempts(verification.getFailedAttempts() + 1);
         } else {
 
             verification = new AccountVerification();
-            verification.issue();
+            verification.issue(now);
             verification.setUser(user);
             verification.setFailedAttempts(0);
         }

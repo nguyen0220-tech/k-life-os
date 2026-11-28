@@ -11,6 +11,7 @@ import kr.ac.catholic.klifeos.core.feature.working.port.in.usercase.CalculateAll
 import kr.ac.catholic.klifeos.core.feature.working.port.out.WorkRecordPort;
 import kr.ac.catholic.klifeos.core.feature.working.service.strategy.CalculateAllowedWorkingTimeHandler;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
 public class CalculateAllowedWorkingHoursService implements CalculateAllowedWorkingHoursUseCase {
     private final Map<ProgramType, CalculateAllowedWorkingTimeHandler> handlerMap;
     private final WorkRecordPort workRecordPort;
+    private final Clock clock;
 
     private static final Map<Visa, ProgramType> programTypeMap = Map.of(
             Visa.D_4_1, ProgramType.LANGUAGE,
@@ -32,17 +34,21 @@ public class CalculateAllowedWorkingHoursService implements CalculateAllowedWork
 
     public CalculateAllowedWorkingHoursService(
             List<CalculateAllowedWorkingTimeHandler> handlers,
-            WorkRecordPort workRecordPort) {
+            WorkRecordPort workRecordPort,
+            Clock clock) {
         this.handlerMap = handlers.stream()
                 .collect(Collectors.toMap(
                         CalculateAllowedWorkingTimeHandler::getProgramType,
                         handler -> handler
                 ));
         this.workRecordPort = workRecordPort;
+        this.clock = clock;
     }
 
     @Override
     public WeeklyWokHoursResult execute(CalculateWorkingHoursCommand command) {
+        LocalDate today = LocalDate.now(clock);
+
         ProgramType type = Optional.ofNullable(programTypeMap.get(command.getVisa()))
                 .orElse(ProgramType.UNKNOWN);
 
@@ -53,8 +59,8 @@ public class CalculateAllowedWorkingHoursService implements CalculateAllowedWork
 
         long allowedMinutes = handler.calculateAllowedTimes(command);
 
-        List<WorkRecord> records = getWeeklyWorkRecords(command.getUserId());
-        long workMinutes = calculateWorkHours(records);
+        List<WorkRecord> records = getWeeklyWorkRecords(command.getUserId(), today);
+        long workMinutes = calculateWorkHours(records, today);
 
         String timeStatus = buildWorkTimeStatus(workMinutes, allowedMinutes);
 
@@ -65,25 +71,23 @@ public class CalculateAllowedWorkingHoursService implements CalculateAllowedWork
         );
     }
 
-    private List<WorkRecord> getWeeklyWorkRecords(Long userId) {
-        LocalDate now = LocalDate.now();
-        LocalDate startOfWeek = now.with(DayOfWeek.MONDAY);
-        LocalDate endOfWeek = now.with(DayOfWeek.SUNDAY);
+    private List<WorkRecord> getWeeklyWorkRecords(Long userId, LocalDate today) {
+        LocalDate startOfWeek = today.with(DayOfWeek.MONDAY);
+        LocalDate endOfWeek = today.with(DayOfWeek.SUNDAY);
 
         return workRecordPort.getWeeklyWorkRecordsWithContract(userId, startOfWeek, endOfWeek);
     }
 
     // 법무부법에 따라 주말 근무시간이 제외됨
-    private long calculateWorkHours(List<WorkRecord> records) {
+    private long calculateWorkHours(List<WorkRecord> records, LocalDate today) {
         long totalMinutes = 0;
-        LocalDate now = LocalDate.now();
 
         for (WorkRecord record : records) {
             LocalDate workingDay = record.getWorkingDay();
             DayOfWeek day = workingDay.getDayOfWeek();
 
             // Bỏ qua thứ 7, Chủ nhật và các ngày ở tương lai (sau ngày hôm nay)
-            if (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY || workingDay.isAfter(now)) {
+            if (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY || workingDay.isAfter(today)) {
                 continue;
             }
 

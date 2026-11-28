@@ -14,6 +14,7 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.out.FindUsernamePort;
 import lombok.RequiredArgsConstructor;
 
 import java.security.SecureRandom;
+import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -21,6 +22,9 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class FindUsernameService implements FindUsernameUseCase {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+    private static final int BOUND_RANDOM = 1000000;
+
+    private final Clock clock;
     private final AuthenticationPort authenticationPort;
     private final FindUsernamePort findUsernamePort;
     private final EventPublisherPort publisher;
@@ -58,7 +62,7 @@ public class FindUsernameService implements FindUsernameUseCase {
 
     private String generateOtp() {
         //đảm bảo luôn có 6 số kể cả khi random ra số nhỏ (ví dụ 001234)
-        return String.format("%06d", SECURE_RANDOM.nextInt(1000000));
+        return String.format("%06d", SECURE_RANDOM.nextInt(BOUND_RANDOM));
 
     }
 
@@ -68,7 +72,7 @@ public class FindUsernameService implements FindUsernameUseCase {
                 email,
                 username,
                 0,
-                LocalDateTime.now()
+                LocalDateTime.now(clock)
         );
     }
 }

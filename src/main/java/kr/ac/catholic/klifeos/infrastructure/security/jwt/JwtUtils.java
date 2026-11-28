@@ -8,16 +8,21 @@ import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
+import java.time.Clock;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.Date;
 import java.util.Map;
 
 @Component
 public class JwtUtils {
+    private static final int TOKEN_EXPIRATION_MINUTES = 15;
     private final String secret;
+    private final Clock clock;
 
-    public JwtUtils(@Value("${jwt.secret}") String secret) {
+    public JwtUtils(@Value("${jwt.secret}") String secret, Clock clock) {
         this.secret = secret;
+        this.clock = clock;
     }
 
     private Key getKey() {
@@ -25,15 +30,17 @@ public class JwtUtils {
     }
 
     public String generateAccessToken(String username, Map<String, Object> claims) {
-        return generateToken(username, claims, Duration.ofMinutes(15));
+        return generateToken(username, claims, Duration.ofMinutes(TOKEN_EXPIRATION_MINUTES));
     }
 
     private String generateToken(String username, Map<String, Object> claims, Duration duration) {
+        Instant now = clock.instant();
+
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(username)
-                .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + duration.toMillis()))
+                .setIssuedAt(Date.from(now))
+                .setExpiration(Date.from(now.plus(duration)))
                 .signWith(getKey())
                 .compact();
     }
