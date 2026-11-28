@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -14,6 +15,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Objects;
 
+@Slf4j
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -192,22 +194,22 @@ public class WorkRecord {
             BigDecimal nightShiftRate,
             BigDecimal overtimeRate) {
 
-        System.out.println("\n========== [WAGE DEBUG START] ==========");
+        log.debug("[WAGE] ===== start (recordId={}, workingDay={}) =====", id, workingDay);
         boolean isWeekend = isWeekend();
-        System.out.printf("[WAGE DEBUG] Context - isWeekend: %b | isHoliday: %b | isPaidBreak: %b%n", isWeekend, isHoliday, isPaidBreak);
-        System.out.printf("[WAGE DEBUG] Input Rates - Hourly: %s | Weekend: %s | Holiday: %s | Night: %s | OT: %s%n",
+        log.debug("[WAGE] context - isWeekend={}, isHoliday={}, isPaidBreak={}", isWeekend, isHoliday, isPaidBreak);
+        log.debug("[WAGE] input rates - hourly={}, weekend={}, holiday={}, night={}, ot={}",
                 hourlyWage, weekendRate, holidayRate, nightShiftRate, overtimeRate);
 
         long normalMinutes = this.normalMinutes;
         long nightMinutes = this.nightMinutes;
 
-        System.out.printf("[WAGE DEBUG] Base Minutes - Normal: %d | Night: %d | OT Normal: %d | OT Night: %d%n",
+        log.debug("[WAGE] base minutes - normal={}, night={}, otNormal={}, otNight={}",
                 normalMinutes, nightMinutes, this.overtimeNormalMinutes, this.overtimeNightMinutes);
 
         if (isPaidBreak) {
             normalMinutes += this.breakNormalMinutes;
             nightMinutes += this.breakNightMinutes;
-            System.out.printf("[WAGE DEBUG] After Paid Break Adjust - Normal: %d (+%d) | Night: %d (+%d)%n",
+            log.debug("[WAGE] after paid break adjust - normal={} (+{}), night={} (+{})",
                     normalMinutes, this.breakNormalMinutes, nightMinutes, this.breakNightMinutes);
         }
 
@@ -221,7 +223,7 @@ public class WorkRecord {
         // Hệ số cho OT rơi vào ban đêm = Base + Phụ cấp OT + Phụ cấp Night
         BigDecimal otNightRate = otNormalRate.add(nightShiftRate).subtract(BASE_RATE_PERCENTAGE);
 
-        System.out.printf("[WAGE DEBUG] Computed Rates (%%) - Base: %s | Night: %s | OT Normal: %s | OT Night: %s%n",
+        log.debug("[WAGE] computed rates (%) - base={}, night={}, otNormal={}, otNight={}",
                 baseDayRate, nightRate, otNormalRate, otNightRate);
 
         // 3. Tính tiền từng phần
@@ -230,16 +232,15 @@ public class WorkRecord {
         BigDecimal otNormalWage = calculateSegmentWage(hourlyWage, otNormalRate, this.overtimeNormalMinutes);
         BigDecimal otNightWage = calculateSegmentWage(hourlyWage, otNightRate, this.overtimeNightMinutes);
 
-        System.out.printf("[WAGE DEBUG] Segment Raw Wages - Normal: %s | Night: %s | OT Normal: %s | OT Night: %s%n",
+        log.debug("[WAGE] segment raw wages - normal={}, night={}, otNormal={}, otNight={}",
                 normalWage, nightWage, otNormalWage, otNightWage);
 
         // 4. Tổng hợp
         BigDecimal totalRawWage = normalWage.add(nightWage).add(otNormalWage).add(otNightWage);
         BigDecimal finalRoundedWage = totalRawWage.divide(WAGE_CALCULATION_DIVISOR, 0, RoundingMode.HALF_UP);
 
-        System.out.printf("[WAGE DEBUG] Total Raw Wage (Before Divisor): %s%n", totalRawWage);
-        System.out.printf("[WAGE DEBUG] Final Rounded Wage: %s%n", finalRoundedWage);
-        System.out.println("========== [WAGE DEBUG END] ==========\n");
+        log.debug("[WAGE] total raw wage (before divisor)={}, final rounded wage={}", totalRawWage, finalRoundedWage);
+        log.debug("[WAGE] ===== end =====");
 
         return finalRoundedWage;
     }

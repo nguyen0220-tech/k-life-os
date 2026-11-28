@@ -1,4 +1,3 @@
-
 package kr.ac.catholic.klifeos.core.feature.analysis.service;
 
 import kr.ac.catholic.klifeos.core.domain.Holiday;
@@ -22,17 +21,21 @@ import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Clock;
 import java.time.LocalDate;
+import java.time.Year;
 import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 @UseCase
 @RequiredArgsConstructor
 public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCase {
     private static final int MAX_RANGE_MONTH = 12;
+    private static final int MAX_PAST_YEARS = 5;
     private static final int DECIMAL_SCALE = 2;
     private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
     private static final String CURRENCY = "KRW";
@@ -41,29 +44,26 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
     private final WorkRecordPort workRecordPort;
     private final HolidayPort holidayPort;
     private final TaxRatePort taxRatePort;
+    private final Clock clock;
 
     @Override
     public IncomeAnalyticsResult execute(Long userId, YearMonth from, YearMonth to) {
-        validateInput(userId, from, to);
+        LocalDate today = LocalDate.now(clock);
+        YearMonth currentMonth = YearMonth.from(today);
 
-        // Lấy tất cả contract của user
-        List<WorkingContract> workingContracts =
-                workingContractPort.getAllByUserId(userId);
+        validateInput(userId, from, to, currentMonth);
 
-        if (workingContracts.isEmpty()) {
-            return new IncomeAnalyticsResult(CURRENCY, null, null);
-        }
+        // Lấy tất cả contract của user (có thể rỗng -> trả về các tháng có thu nhập 0)
+        List<WorkingContract> workingContracts = workingContractPort.getAllByUserId(userId);
 
         LocalDate fromDate = from.atDay(1);
-        LocalDate today = LocalDate.now();
-        LocalDate toDate = to.equals(YearMonth.from(today))
-                ? today
-                : to.atEndOfMonth();
+        LocalDate endOfTo = to.atEndOfMonth();
+        // Tháng hiện tại chỉ tính đến hôm nay
+        LocalDate toDate = endOfTo.isAfter(today) ? today : endOfTo;
 
-        List<WorkRecord> workRecords =
-                getWorkRecords(workingContracts, fromDate, toDate);
+        List<WorkRecord> workRecords = getWorkRecords(workingContracts, fromDate, toDate);
 
-        Set<LocalDate> holidaySet = getHolidaySet(fromDate, toDate);
+        Set<LocalDate> holidaySet = getHolidaySet(from, to);
 
         // Map contractId -> WorkingContract
         Map<Long, WorkingContract> contractsById = workingContracts.stream()
@@ -118,7 +118,7 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
             });
 
             MonthlyIncomeResult monthlyIncome = buildMonthlyIncomeResult(
-                    month, workplacesIncome
+                    month, workplacesIncome, currentMonth
             );
 
             monthlyIncomeResults.add(monthlyIncome);
@@ -172,24 +172,30 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
         return result;
     }
 
-    private void validateInput(Long userId, YearMonth from, YearMonth to) {
+    private void validateInput(Long userId, YearMonth from, YearMonth to, YearMonth currentMonth) {
         if (userId == null) {
             throw new UnauthorizedException("로그인해 주세요");
         }
 
         if (from == null || to == null) {
-            throw new IllegalArgumentException("시작과 종료는 필수 함목입니다");
+            throw new IllegalArgumentException("시작 월과 종료 월은 필수 항목입니다");
         }
 
         if (from.isAfter(to)) {
-            throw new IllegalArgumentException("세월를 다시 확인하세요");
+            throw new IllegalArgumentException("시작 월이 종료 월보다 늦을 수 없습니다");
+        }
+
+        if (to.isAfter(currentMonth)) {
+            throw new IllegalArgumentException("미래 월은 분석할 수 없습니다");
+        }
+
+        if (from.isBefore(currentMonth.minusYears(MAX_PAST_YEARS))) {
+            throw new IllegalArgumentException("최근 " + MAX_PAST_YEARS + "년 이내만 분석할 수 있습니다");
         }
 
         long totalMonths = ChronoUnit.MONTHS.between(from, to) + 1;
         if (totalMonths > MAX_RANGE_MONTH) {
-            throw new IllegalArgumentException(
-                    "최대 12개월까지 분석할 수 있습니다."
-            );
+            throw new IllegalArgumentException("최대 " + MAX_RANGE_MONTH + "개월까지 분석할 수 있습니다");
         }
     }
 
@@ -197,6 +203,10 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
             List<WorkingContract> contracts,
             LocalDate from,
             LocalDate to) {
+
+        if (contracts.isEmpty()) {
+            return List.of();
+        }
 
         List<Long> contractIds = contracts.stream()
                 .map(WorkingContract::getId)
@@ -209,10 +219,13 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
         );
     }
 
-    private Set<LocalDate> getHolidaySet(LocalDate from, LocalDate to) {
-        return holidayPort.getHolidaysFromDB(from, to).stream()
+    private Set<LocalDate> getHolidaySet(YearMonth from, YearMonth to) {
+        return IntStream.rangeClosed(from.getYear(), to.getYear())
+                .mapToObj(Year::of)
+                .map(holidayPort::getHolidaysByYear)
+                .flatMap(Set::stream)
                 .map(Holiday::getDate)
-                .collect(Collectors.toSet());
+                .collect(Collectors.toUnmodifiableSet());
     }
 
     private WorkplaceIncomeResult buildWorkplaceIncomeResult(
@@ -251,7 +264,8 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
 
     private MonthlyIncomeResult buildMonthlyIncomeResult(
             YearMonth month,
-            List<WorkplaceIncomeResult> workplacesIncome) {
+            List<WorkplaceIncomeResult> workplacesIncome,
+            YearMonth currentMonth) {
 
         MonthlyIncomeResult result = new MonthlyIncomeResult();
 
@@ -266,7 +280,7 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
                 .sum());
 
         // Tháng hiện tại là tháng có dữ liệu ước tính
-        result.setEstimated(month.equals(YearMonth.now()));
+        result.setEstimated(month.equals(currentMonth));
 
         result.setWorkplaces(workplacesIncome);
 
@@ -315,17 +329,29 @@ public class AnalyseIncomeByUserIdService implements AnalyseIncomeByUserIdUseCas
 
         result.setTotalIncome(totalIncome);
 
-        result.setAverageMonthlyIncome(
-                totalIncome.divide(
-                        BigDecimal.valueOf(monthlyIncomeResults.size()), DECIMAL_SCALE, RoundingMode.HALF_UP
-                )
-        );
+        // Trung bình chỉ tính các tháng đã hoàn tất;
+        // nếu không có tháng nào hoàn tất (vd: from = to = tháng hiện tại) thì dùng tất cả
+        List<MonthlyIncomeResult> completedMonths = monthlyIncomeResults.stream()
+                .filter(m -> !m.isEstimated())
+                .toList();
 
+        List<MonthlyIncomeResult> averageBase =
+                completedMonths.isEmpty() ? monthlyIncomeResults : completedMonths;
+
+        BigDecimal averageIncome = averageBase.isEmpty()
+                ? BigDecimal.ZERO
+                : averageBase.stream()
+                .map(MonthlyIncomeResult::getTotalIncome)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .divide(BigDecimal.valueOf(averageBase.size()), DECIMAL_SCALE, RoundingMode.HALF_UP);
+
+        result.setAverageMonthlyIncome(averageIncome);
+
+        // Không có tháng nào có thu nhập > 0 thì bestMonth = null
         result.setBestMonth(
                 monthlyIncomeResults.stream()
-                        .max(Comparator.comparing(
-                                MonthlyIncomeResult::getTotalIncome
-                        ))
+                        .filter(m -> m.getTotalIncome().signum() > 0)
+                        .max(Comparator.comparing(MonthlyIncomeResult::getTotalIncome))
                         .map(MonthlyIncomeResult::getYearMonth)
                         .orElse(null)
         );

@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Year;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Set;
@@ -66,10 +67,7 @@ public class GetWorkRecordsByContractIdService implements GetWorkRecordsByContra
     }
 
     private Set<LocalDate> getHolidaySet(YearMonth yearMonth) {
-        LocalDate firstMonth = yearMonth.atDay(1);
-        LocalDate lastMonth = yearMonth.atEndOfMonth();
-
-        return holidayPort.getHolidaysFromDB(firstMonth, lastMonth).stream()
+        return holidayPort.getHolidaysByYear(Year.from(yearMonth)).stream()
                 .map(Holiday::getDate)
                 .collect(Collectors.toSet());
     }

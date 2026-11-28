@@ -33,3 +33,8 @@ build/
 .vscode/
 
 .env
+
+### Logs ###
+logs/
+*.log
+*.log.gz

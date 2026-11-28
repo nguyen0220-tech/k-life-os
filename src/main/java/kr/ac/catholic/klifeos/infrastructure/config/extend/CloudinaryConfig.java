@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.infrastructure.config;
+package kr.ac.catholic.klifeos.infrastructure.config.extend;
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;

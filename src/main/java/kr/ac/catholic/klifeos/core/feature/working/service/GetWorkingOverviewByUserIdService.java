@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.Year;
 import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
@@ -133,10 +134,7 @@ public class GetWorkingOverviewByUserIdService implements GetWorkingOverviewByUs
     }
 
     private Set<LocalDate> getHolidaySet(YearMonth yearMonth) {
-        LocalDate firstMonth = yearMonth.atDay(1);
-        LocalDate lastMonth = yearMonth.atEndOfMonth();
-
-        return holidayPort.getHolidaysFromDB(firstMonth, lastMonth).stream()
+        return holidayPort.getHolidaysByYear(Year.from(yearMonth)).stream()
                 .map(Holiday::getDate)
                 .collect(Collectors.toSet());
     }

@@ -14,5 +14,5 @@ public interface HolidayPort {
 
     void saveAll(List<Holiday> newData);
 
-    Set<Holiday> getHolidaysFromDB(LocalDate firstMonth, LocalDate lastMonth);
+    Set<Holiday> getHolidaysByYear(Year year);
 }

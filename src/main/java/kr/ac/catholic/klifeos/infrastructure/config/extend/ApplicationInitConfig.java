@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.infrastructure.config;
+package kr.ac.catholic.klifeos.infrastructure.config.extend;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.UserJpaEntity;
 import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.SDataUserRepository;

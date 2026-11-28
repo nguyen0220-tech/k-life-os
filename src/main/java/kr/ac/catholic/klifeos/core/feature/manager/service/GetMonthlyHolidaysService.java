@@ -7,7 +7,7 @@ import kr.ac.catholic.klifeos.core.feature.manager.port.in.usecase.GetMonthlyHol
 import kr.ac.catholic.klifeos.core.feature.manager.port.out.HolidayPort;
 import lombok.RequiredArgsConstructor;
 
-import java.time.LocalDate;
+import java.time.Year;
 import java.time.YearMonth;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -19,9 +19,7 @@ public class GetMonthlyHolidaysService implements GetMonthlyHolidaysUseCase {
 
     @Override
     public Set<HolidayResult> execute(YearMonth yearMonth) {
-        LocalDate firstMonth = yearMonth.atDay(1);
-        LocalDate lastMonth = yearMonth.atEndOfMonth();
-        return holidayPort.getHolidaysFromDB(firstMonth, lastMonth).stream()
+        return holidayPort.getHolidaysByYear(Year.from(yearMonth)).stream()
                 .map(HolidayDomainMapper::toHolidayResult)
                 .collect(Collectors.toSet());
     }

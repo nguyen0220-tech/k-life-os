@@ -15,6 +15,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 import java.net.URI;
 import java.time.LocalDate;
 import java.time.Year;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Set;
@@ -83,10 +84,12 @@ public class HolidayOpenApiAdapter implements HolidayPort {
         holidayRepository.saveAll(entities);
     }
 
-    @Cacheable(value = "holidays", key = "#firstMonth.toString() + '_' + #lastMonth.toString()")
+    @Cacheable(value = "holidays", key = "#year")
     @Override
-    public Set<Holiday> getHolidaysFromDB(LocalDate firstMonth, LocalDate lastMonth) {
-        return holidayRepository.findAllDates(firstMonth, lastMonth)
+    public Set<Holiday> getHolidaysByYear(Year year) {
+        LocalDate firstDate = year.atDay(1);
+        LocalDate lastDate = year.atDay(year.length());
+        return holidayRepository.findAllDates(firstDate, lastDate)
                 .stream().map(this::toDomain)
                 .collect(Collectors.toSet());
     }
