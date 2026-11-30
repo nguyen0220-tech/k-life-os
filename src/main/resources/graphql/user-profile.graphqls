@@ -5,12 +5,13 @@ extend type Query{
 type UserProfile{
     firstName:String!
     lastName:String!
-    visa:Visa!
-    visaExpire:String!
-    topikLevel:TopikLevel!
+    visa:Visa
+    visaExpire:String
+    topikLevel:TopikLevel
     topikExpire:String
     gpa:Float
     academicYear:AcademicYear
     certifiedUniversity:Boolean
 
-    avatarUrl:String}
+    avatarUrl:String
+}

@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.0</version>
+        <version>4.1.3</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>kr.ac.catholic</groupId>
@@ -54,7 +54,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.14</version>
+            <version>42.7.15</version>
             <scope>runtime</scope>
         </dependency>
         <!-- Flyway Core -->
@@ -145,6 +145,13 @@
             <version>0.11.5</version>
             <scope>runtime</scope>
         </dependency>
+
+        <!--  oauth2    -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-client</artifactId>
+        </dependency>
+
 
         <!--Caffeine Cache-->
         <dependency>

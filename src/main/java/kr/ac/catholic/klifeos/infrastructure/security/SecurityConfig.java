@@ -1,8 +1,10 @@
 package kr.ac.catholic.klifeos.infrastructure.security;
 
 import jakarta.servlet.DispatcherType;
-import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.UserJpaEntity;
+import kr.ac.catholic.klifeos.adapter.in.web.auth.oauth2.OAuth2LoginFailureHandler;
+import kr.ac.catholic.klifeos.adapter.in.web.auth.oauth2.OAuth2LoginSuccessHandler;
 import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.SDataUserRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.UserJpaEntity;
 import kr.ac.catholic.klifeos.infrastructure.security.jwt.JwtAuthFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -18,7 +20,6 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -35,21 +36,21 @@ public class SecurityConfig {
     private final JwtAuthFilter jwtAuthFilter;
     private final String reactPortLocal;
     private final String reactPortVercel;
+    private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
+    private final OAuth2LoginFailureHandler oAuth2LoginFailureHandler;
 
     public SecurityConfig(SDataUserRepository userRepository,
                           JwtAuthFilter jwtAuthFilter,
                           @Value("${react.port.local}") String reactPortLocal,
-                          @Value("${react.port.vercel}") String reactPortVercel) {
+                          @Value("${react.port.vercel}") String reactPortVercel,
+                          OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler,
+                          OAuth2LoginFailureHandler oAuth2LoginFailureHandler) {
         this.userRepository = userRepository;
         this.jwtAuthFilter = jwtAuthFilter;
         this.reactPortLocal = reactPortLocal;
         this.reactPortVercel = reactPortVercel;
-    }
-
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+        this.oAuth2LoginSuccessHandler = oAuth2LoginSuccessHandler;
+        this.oAuth2LoginFailureHandler = oAuth2LoginFailureHandler;
     }
 
     @Bean
@@ -66,9 +67,13 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationProvider authenticationProvider() {
-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService());
-        authProvider.setPasswordEncoder(passwordEncoder());
+    public AuthenticationProvider authenticationProvider(
+            UserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder) {
+
+        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService);
+
+        authProvider.setPasswordEncoder(passwordEncoder);
         return authProvider;
     }
 
@@ -102,10 +107,16 @@ public class SecurityConfig {
                         auth -> auth
                                 .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
                                 .requestMatchers("/api/auth/**").permitAll()
+                                .requestMatchers("/oauth2/**").permitAll()
+                                .requestMatchers("/login/oauth2/**").permitAll()
                                 .requestMatchers("/graphiql", "/graphiql/**").permitAll()
                                 .requestMatchers("/graphql").permitAll()
                                 .anyRequest()
                                 .authenticated())
+                .oauth2Login(oauth2 ->
+                        oauth2.successHandler(oAuth2LoginSuccessHandler)
+                                .failureHandler(oAuth2LoginFailureHandler)
+                )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

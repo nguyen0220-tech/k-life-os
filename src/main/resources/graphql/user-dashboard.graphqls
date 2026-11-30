@@ -3,9 +3,9 @@ extend type Query{
 }
 
 type UserDashboard{
-    visa:Visa!
-    visaExpire:String!
-    topikLevel:TopikLevel!
+    visa:Visa
+    visaExpire:String
+    topikLevel:TopikLevel
     topikExpire:String
     gpa:Float
 

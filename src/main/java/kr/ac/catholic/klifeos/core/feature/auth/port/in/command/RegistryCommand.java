@@ -28,4 +28,11 @@ public class RegistryCommand {
     private Float gpa;
     private AcademicYear academicYear;
     private boolean certifiedUniversity;
+
+    public RegistryCommand(String email, String phone, String firstName, String lastName) {
+        this.email = email;
+        this.phone = phone;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
 }

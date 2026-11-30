@@ -1,0 +1,2 @@
+ALTER TABLE users
+    ALTER COLUMN academic_year DROP NOT NULL

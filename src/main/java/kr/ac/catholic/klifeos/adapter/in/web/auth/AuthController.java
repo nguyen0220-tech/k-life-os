@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import kr.ac.catholic.klifeos.adapter.in.shared.ApiResponse;
+import kr.ac.catholic.klifeos.adapter.in.shared.HttpCookieUtils;
 import kr.ac.catholic.klifeos.adapter.in.web.auth.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
 import kr.ac.catholic.klifeos.commom.HelperUtils;
@@ -15,8 +16,6 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.AuthResult;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.CheckExistingResult;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.ResponseCookie;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +23,10 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 public class AuthController {
+    private static final String DEVICE_ID_HEADER = "X-Device-ID";
+    private static final String UNKNOWN_DEVICE = "UNKNOWN-DEVICE";
+
+    private final HttpCookieUtils httpCookieUtils;
     private final LoginUseCase loginUseCase;
     private final RefreshTokenUseCase refreshTokenUseCase;
     private final LogoutUseCase logoutUseCase;
@@ -92,9 +95,9 @@ public class AuthController {
             HttpServletRequest request,
             HttpServletResponse response) {
 
-        String deviceId = request.getHeader("X-Device-ID");
+        String deviceId = request.getHeader(DEVICE_ID_HEADER);
         if (deviceId == null || deviceId.isEmpty()) {
-            deviceId = "UNKNOWN-DEVICE";
+            deviceId = UNKNOWN_DEVICE;
         }
 
         LoginCommand command = new LoginCommand(
@@ -104,7 +107,9 @@ public class AuthController {
 
         AuthResult authResult = loginUseCase.execute(command);
 
-        setHttpOnlyCookie(response, authResult.getRefreshToken(), 3 * 24 * 60 * 60);
+        httpCookieUtils.setRefreshTokenCookie(
+                response, authResult.getRefreshToken(), HttpCookieUtils.REFRESH_TOKEN_MAX_AGE_SECONDS
+        );
 
         TokenResponse tokenResponse = new TokenResponse(
                 authResult.getUsername(), authResult.getAccessToken());
@@ -112,24 +117,6 @@ public class AuthController {
         return ApiResponse.success("로그인 성공", tokenResponse);
 
     }
-
-    private static void setHttpOnlyCookie(HttpServletResponse httpResponse,
-                                          String refreshToken,
-                                          long maxAge) {
-        ResponseCookie cookie = ResponseCookie.from("refreshToken", refreshToken)
-                .httpOnly(true)    // JavaScript ở Frontend KHÔNG THỂ đọc được cookie này -> Chống XSS
-                .secure(true)     // Set = true nếu chạy HTTPS (trên production bắt buộc phải true)
-                .path("/")         // Cookie có hiệu lực trên toàn bộ domain
-                .maxAge(maxAge) // Thời gian sống (3 ngày, tính bằng giây)
-                .sameSite("None")   // Bảo vệ khỏi tấn công CSRF ("Strict" hoặc "Lax")
-                .build();
-        httpResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-    }
-    /*
-    Frontend ở Vercel (domain A) muốn nhận cookie từ Backend ở DuckDNS (domain B),
-     BẮT BUỘC phải set .sameSite("None")
-    và .secure(true). Nếu để "Lax", trình duyệt sẽ vứt cookie đó đi ngay lập tức
-     */
 
     @RateLimit(limit = 5)
     @PostMapping("/refresh")
@@ -139,7 +126,9 @@ public class AuthController {
 
         AuthResult authResult = refreshTokenUseCase.execute(refreshTokenString);
 
-        setHttpOnlyCookie(response, authResult.getRefreshToken(), 3 * 24 * 60 * 60);
+        httpCookieUtils.setRefreshTokenCookie(
+                response, authResult.getRefreshToken(), HttpCookieUtils.REFRESH_TOKEN_MAX_AGE_SECONDS
+        );
 
         TokenResponse tokenResponse = new TokenResponse(
                 authResult.getUsername(), authResult.getAccessToken()
@@ -155,7 +144,7 @@ public class AuthController {
 
         String result = logoutUseCase.execute(refreshTokenString);
         if (refreshTokenString != null) {
-            setHttpOnlyCookie(response, "", 0);
+            httpCookieUtils.clearRefreshTokenCookie(response);
         }
 
         return ApiResponse.success(result);

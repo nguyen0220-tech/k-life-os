@@ -1,11 +1,11 @@
 package kr.ac.catholic.klifeos.core.domain;
 
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -64,6 +64,25 @@ public class User {
         this.enabled = false;
         this.createdAt = LocalDateTime.now();
     }
+
+    public void registerWithOAuth2(RegistryCommand command, LocalDateTime createdAt) {
+        this.email = command.getEmail();
+        this.phone = command.getPhone();
+        this.firstName = command.getFirstName();
+        this.lastName = command.getLastName();
+        this.role = UserRole.USER;
+        this.visa = null;
+        this.visaExpire = null;
+        this.topikLevel = null;
+        this.topikExpire = null;
+        this.gpa = null;
+        this.academicYear = null;
+        this.certifiedUniversity = null;
+        this.isBlocked = false;
+        this.enabled = true;
+        this.createdAt = createdAt;
+    }
+
 
     private void validateVisaExpire(LocalDate visaExpire) {
         LocalDate now = LocalDate.now();
