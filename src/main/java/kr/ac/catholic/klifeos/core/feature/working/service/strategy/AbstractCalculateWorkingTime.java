@@ -1,24 +1,24 @@
 package kr.ac.catholic.klifeos.core.feature.working.service.strategy;
 
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWorkingHoursCommand;
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWorkingHoursCommand;
 
 public abstract class AbstractCalculateWorkingTime implements CalculateAllowedWorkingTimeHandler {
 
     @Override
-    public final long calculateAllowedTimes(CalculateWorkingHoursCommand command) {
-        if (command.getCertifiedUniversity()) {
+    public final Long calculateAllowedTimes(CalculateWorkingHoursCommand command) {
+        if (command.getCertifiedUniversity() == Boolean.TRUE) {
             return calculateWorkingTimesForCertifiedUniversity(
                     command.getTopikLevel(), command.getAcademicYear());
-        } else {
+        } else if (command.getCertifiedUniversity() == Boolean.FALSE) {
             return calculateWorkingTimesForNonCertifiedUniversity(
                     command.getTopikLevel(), command.getAcademicYear()
             );
-        }
+        } else return null;
     }
 
-    public abstract long calculateWorkingTimesForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear);
+    public abstract Long calculateWorkingTimesForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear);
 
-    public abstract long calculateWorkingTimesForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear);
+    public abstract Long calculateWorkingTimesForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear);
 }

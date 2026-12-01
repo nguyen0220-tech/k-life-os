@@ -1,11 +1,11 @@
 package kr.ac.catholic.klifeos.core.feature.working.service;
 
-import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWorkingHoursCommand;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
+import kr.ac.catholic.klifeos.core.exception.UnsupportedStrategyException;
+import kr.ac.catholic.klifeos.core.feature.working.port.in.command.CalculateWorkingHoursCommand;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.ProgramType;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.WorkTimeStatus;
-import kr.ac.catholic.klifeos.core.exception.UnsupportedStrategyException;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.result.WeeklyWokHoursResult;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.usercase.CalculateAllowedWorkingHoursUseCase;
 import kr.ac.catholic.klifeos.core.feature.working.port.out.WorkRecordPort;
@@ -16,7 +16,6 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class CalculateAllowedWorkingHoursService implements CalculateAllowedWorkingHoursUseCase {
@@ -49,15 +48,16 @@ public class CalculateAllowedWorkingHoursService implements CalculateAllowedWork
     public WeeklyWokHoursResult execute(CalculateWorkingHoursCommand command) {
         LocalDate today = LocalDate.now(clock);
 
-        ProgramType type = Optional.ofNullable(programTypeMap.get(command.getVisa()))
-                .orElse(ProgramType.UNKNOWN);
+        ProgramType type = command.getVisa() == null
+                ? ProgramType.UNKNOWN
+                : programTypeMap.getOrDefault(command.getVisa(), ProgramType.UNKNOWN);
 
         CalculateAllowedWorkingTimeHandler handler = handlerMap.get(type);
         if (handler == null) {
             throw new UnsupportedStrategyException("지원하지 않는 프로그램입니다");
         }
 
-        long allowedMinutes = handler.calculateAllowedTimes(command);
+        Long allowedMinutes = handler.calculateAllowedTimes(command);
 
         List<WorkRecord> records = getWeeklyWorkRecords(command.getUserId(), today);
         long workMinutes = calculateWorkHours(records, today);
@@ -98,7 +98,10 @@ public class CalculateAllowedWorkingHoursService implements CalculateAllowedWork
         return totalMinutes;
     }
 
-    private String buildWorkTimeStatus(long workMinutes, long allowedMinutes) {
+    private String buildWorkTimeStatus(long workMinutes, Long allowedMinutes) {
+        if (allowedMinutes == null) {
+            return WorkTimeStatus.NOT_AVAILABLE.getMessage();
+        }
         if (workMinutes < allowedMinutes) {
             return WorkTimeStatus.NORMAL.getMessage();
         } else if (workMinutes == allowedMinutes) {

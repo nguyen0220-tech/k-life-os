@@ -6,5 +6,5 @@ import kr.ac.catholic.klifeos.core.feature.working.port.in.command.ProgramType;
 public interface CalculateAllowedWorkingTimeHandler {
     ProgramType getProgramType();
 
-    long calculateAllowedTimes(CalculateWorkingHoursCommand command);
+    Long calculateAllowedTimes(CalculateWorkingHoursCommand command);
 }

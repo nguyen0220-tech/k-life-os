@@ -40,7 +40,7 @@ public class GetTotalWorksByUserIdService implements GetTotalWorksByUserId {
         List<WorkingContract> contracts = workingContractPort.getAllByUserId(userId);
 
         if (contracts.isEmpty()) {
-            return null;
+            return List.of();
         }
 
         List<Long> contractIds = contracts.stream()

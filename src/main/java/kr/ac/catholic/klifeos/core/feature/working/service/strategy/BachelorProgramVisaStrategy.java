@@ -20,21 +20,21 @@ public class BachelorProgramVisaStrategy extends AbstractCalculateWorkingTime
     }
 
     @Override
-    public long calculateWorkingTimesForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
+    public Long calculateWorkingTimesForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
         return calculateByAcademicYear(topikLevel, academicYear, CER_UNI_MAX_MINUTES);
     }
 
     @Override
-    public long calculateWorkingTimesForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
+    public Long calculateWorkingTimesForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
         return calculateByAcademicYear(topikLevel, academicYear, NON_CER_UNI_MAX_MINUTES);
     }
 
-    private long calculateByAcademicYear(TopikLevel topikLevel, AcademicYear academicYear, long maxHours) {
+    private Long calculateByAcademicYear(TopikLevel topikLevel, AcademicYear academicYear, long maxHours) {
         if (academicYear == AcademicYear.FIRST_YEAR || academicYear == AcademicYear.SECOND_YEAR) {
             return topikLevel.getValue() >= TOPIK_CONDITION_3 ? maxHours : PENALTY_MINUTES;
         } else if (academicYear == AcademicYear.THIRD_YEAR || academicYear == AcademicYear.FOURTH_YEAR) {
             return topikLevel.getValue() >= TOPIK_CONDITION_4 ? maxHours : PENALTY_MINUTES;
-        }
-        return 0;
+        } else
+            return null;
     }
 }

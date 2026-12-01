@@ -10,7 +10,7 @@ public class UnknownProgramStrategy implements CalculateAllowedWorkingTimeHandle
     }
 
     @Override
-    public long calculateAllowedTimes(CalculateWorkingHoursCommand command) {
-        return 0;
+    public Long calculateAllowedTimes(CalculateWorkingHoursCommand command) {
+        return null;
     }
 }

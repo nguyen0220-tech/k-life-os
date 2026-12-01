@@ -9,9 +9,9 @@ public class MasterProgramVisaStrategy extends AbstractCalculateWorkingTime
         implements CalculateAllowedWorkingTimeHandler {
 
     private static final int TOPIK_CONDITION_4 = 4;
-    private static final int CER_UNI_MAX_MINUTES = 2100; // 35*60
-    private static final int NON_CER_UNI_MAX_MINUTES = 1800;
-    private static final int PENALTY_MINUTES = 900;
+    private static final Long CER_UNI_MAX_MINUTES = 2100L; // 35*60
+    private static final Long NON_CER_UNI_MAX_MINUTES = 1800L;
+    private static final Long PENALTY_MINUTES = 900L;
 
     @Override
     public ProgramType getProgramType() {
@@ -19,12 +19,12 @@ public class MasterProgramVisaStrategy extends AbstractCalculateWorkingTime
     }
 
     @Override
-    public long calculateWorkingTimesForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
+    public Long calculateWorkingTimesForCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
         return topikLevel.getValue() >= TOPIK_CONDITION_4 ? CER_UNI_MAX_MINUTES : PENALTY_MINUTES;
     }
 
     @Override
-    public long calculateWorkingTimesForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
+    public Long calculateWorkingTimesForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
         return topikLevel.getValue() >= TOPIK_CONDITION_4 ? NON_CER_UNI_MAX_MINUTES : PENALTY_MINUTES;
     }
 }

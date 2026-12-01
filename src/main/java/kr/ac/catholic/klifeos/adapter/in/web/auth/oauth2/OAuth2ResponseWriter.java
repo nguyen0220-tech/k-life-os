@@ -13,13 +13,16 @@ public class OAuth2ResponseWriter {
 
     private final ObjectMapper objectMapper;
     private final String frontendOrigin;
+    private final String vercelFrontendOrigin;
 
     public OAuth2ResponseWriter(
             ObjectMapper objectMapper,
-            @Value("${react.port.local}") String frontendOrigin
+            @Value("${react.port.local}") String frontendOrigin,
+            @Value("${react.port.vercel}") String vercelFrontendOrigin
     ) {
         this.objectMapper = objectMapper;
         this.frontendOrigin = frontendOrigin;
+        this.vercelFrontendOrigin = vercelFrontendOrigin;
     }
 
     public void write(
@@ -33,7 +36,7 @@ public class OAuth2ResponseWriter {
                 .replace("<", "\\u003c");
 
         String targetOrigin =
-                objectMapper.writeValueAsString(frontendOrigin);
+                objectMapper.writeValueAsString(vercelFrontendOrigin);
 
         String safeFallbackMessage =
                 objectMapper.writeValueAsString(fallbackMessage);
