@@ -1,0 +1,51 @@
+type Query{
+    users(page:Int!, size:Int!):ListUser
+    user(id:ID!):User
+    adminDashboard(days: Int!): AdminDashboard!
+}
+
+type AdminDashboard {
+    signupsSummary:SignupSummary!
+    oauth2Signups:Int!
+    dailySignups: [DailySignup!]!            # luôn đủ `days` ngày, ngày không có = 0
+    visaDistribution: [VisaCount!]!
+}
+
+type SignupSummary{
+    totalUsers: Int!
+    todaySignups: Int!
+    pendingEmailVerificationCount: Int!
+}
+
+type DailySignup {
+    date: String!                            # "YYYY-MM-DD"
+    count: Int!
+}
+
+type VisaCount {
+    visa: String
+    count: Int!
+    rate: BigDecimal!
+}
+
+type ListUser{
+    data:[User]
+    page:PageDetails
+}
+
+type User{
+    id:ID!
+    username:String!
+    email:String!
+    phone:String
+    firstName:String!
+    lastName:String!
+    role:UserRole!
+    visa:Visa
+    visaExpire:String
+    topikLevel:TopikLevel
+    gpa:Float
+    isBlocked:Boolean!
+    enabled:Boolean!
+    createdAt:String!
+}

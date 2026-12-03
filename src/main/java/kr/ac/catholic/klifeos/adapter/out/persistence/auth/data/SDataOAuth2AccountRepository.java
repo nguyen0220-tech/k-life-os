@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Repository
@@ -19,5 +20,16 @@ public interface SDataOAuth2AccountRepository extends JpaRepository<OAuth2Accoun
     Optional<OAuth2AccountJpaEntity> findOAuthAccountWithUserByProviderAndProviderId(
             @Param("provider") OAuth2Provider provider,
             @Param("providerId") String providerId
+    );
+
+    @Query("""
+            SELECT COUNT(ou)
+            FROM OAuth2AccountJpaEntity ou
+            WHERE ou.createdAt >= :from
+              AND ou.createdAt < :to
+            """)
+    long countByCreatedAtRange(
+            @Param("from") LocalDateTime from,
+            @Param("to") LocalDateTime to
     );
 }
