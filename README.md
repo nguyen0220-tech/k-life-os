@@ -2,6 +2,17 @@
 
 재한 유학생이나 외국인의 비자 규정 준수, 알바 급여 자동 계산 및 시간 관리를 위한 All-in-One 라이프 오퍼레이팅 시스템(Life OS) 백엔드 API입니다.
 
+🌐 Live Demo (서비스 체험)
+
+Try k-life-os: https://k-life-os-fe.vercel.app/
+
+### 🔑 Demo Account
+
+| 항목       | 계정 정보          |
+|----------|----------------|
+| Username | `userdemo`     |
+| Password | `userdemo123@` |
+
 본 프로젝트는 다음과 같은 일반적인 백엔드 과제들을 해결하는 데 중점을 둡니다:
 
 * **복잡한 도메인 로직 및 룰 엔진 (Rule Engine):** 학점(GPA) 및 TOPIK 등급에 따른 비자 제한 근로 시간을 교차 검증합니다.
@@ -12,7 +23,7 @@
 
 ## 🛠 기술 스택 (Tech Stack)
 
-* **백엔드:** Java 21, Spring Boot 3
+* **백엔드:** Java 21, Spring Boot 4.1.3
 * **API 아키텍처:** 하이브리드 API -> REST (인증, 파일 업로드) + GraphQL (알바, 비자, 일정 조회)
 * **보안:** Spring Security (JWT)
 * **데이터베이스:** PostgreSQL
