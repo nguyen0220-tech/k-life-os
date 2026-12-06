@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Repository
@@ -40,4 +41,12 @@ public interface SDataRefreshTokenRepository extends JpaRepository<RefreshTokenJ
             "SET r.revoked = true " +
             "WHERE r.user.id = :userId AND r.deviceId != :deviceId AND r.revoked = false")
     void revokeByUserIdAndOtherDeviceId(Long userId, String deviceId);
+
+    @Modifying
+    @Query("""
+            DELETE FROM RefreshTokenJpaEntity rt
+            WHERE rt.revoked = true
+               OR rt.expiryDate < :now
+            """)
+    void deleteInvalidRefreshToken(@Param("now") LocalDateTime now);
 }

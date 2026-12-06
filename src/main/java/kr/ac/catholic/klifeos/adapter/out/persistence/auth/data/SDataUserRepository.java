@@ -4,6 +4,7 @@ import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.projection.Daily
 import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.projection.SignupSummaryProjection;
 import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.projection.VisaDistributionProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -75,5 +76,11 @@ public interface SDataUserRepository extends JpaRepository<UserJpaEntity, Long> 
             @Param("to") LocalDateTime to
     );
 
-
+    @Modifying
+    @Query("""
+            DELETE FROM UserJpaEntity u
+            WHERE u.enabled = false
+              AND u.createdAt <= :expired
+            """)
+    void deleteUnactiveUser(@Param("expired") LocalDateTime expired);
 }

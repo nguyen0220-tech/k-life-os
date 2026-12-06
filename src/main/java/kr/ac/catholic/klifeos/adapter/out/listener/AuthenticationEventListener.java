@@ -35,7 +35,7 @@ public class AuthenticationEventListener {
 
         String userFullName = event.userFullName();
         String code = event.code();
-        String verificationUrl = reactPortLocal + "/account-verification";
+        String verificationUrl = reactPortVercel + "/account-verification";
 
         String body = """
                 <div style="background-color: #f4f7f9; padding: 40px 20px; font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #333333;">
@@ -103,7 +103,7 @@ public class AuthenticationEventListener {
     public void handleFindUsernameEvent(FindUsernameEvent event) {
         String email = event.email();
         String otp = event.otp();
-        String verifyUrl = reactPortLocal + "/find-account?email="
+        String verifyUrl = reactPortVercel + "/find-account?email="
                 + URLEncoder.encode(email, StandardCharsets.UTF_8);
 
         String subject = "[KLifeOS] 아이디 찾기 인증번호 안내";
@@ -141,7 +141,7 @@ public class AuthenticationEventListener {
     public void handleFindPasswordEvent(FindPasswordEvent event) {
         String email = event.email();
         String otp = event.otp();
-        String verifyUrl = reactPortLocal + "/find-account?email="
+        String verifyUrl = reactPortVercel + "/find-account?email="
                 + URLEncoder.encode(email, StandardCharsets.UTF_8)
                 + "&type=password";
 
