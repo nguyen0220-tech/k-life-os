@@ -4,7 +4,7 @@
 
 🌐 Live Demo (서비스 체험)
 
-Try k-life-os: https://k-life-os-fe.vercel.app/
+Try k-life-os: https://klifeos.me
 
 ### 🔑 Demo Account
 
