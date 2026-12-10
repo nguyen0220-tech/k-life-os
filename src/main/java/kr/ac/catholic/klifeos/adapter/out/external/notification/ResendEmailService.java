@@ -10,21 +10,24 @@ import org.springframework.stereotype.Service;
 @Service
 public class ResendEmailService {
     private final Resend resend;
+    private final String fromEmail;
 
-    public ResendEmailService(@Value("${resend.api.key}") String apiKey) {
+    public ResendEmailService(
+            @Value("${resend.api.key}") String apiKey,
+            @Value("${resend.from.email}") String fromEmail) {
         this.resend = new Resend(apiKey);
+        this.fromEmail = fromEmail;
     }
 
     public void sendEmail(String to, String subject, String body) {
 
         /*
-            Resend는 확정된(verify) domain 필요함으로 인해 가상 이메일 보내기 상황임.
-            실제는 to: 사용자의 아메일임
+            onboarding@resend.dev // dev 위해 resend 제공하는 이메일
          */
 
         CreateEmailOptions request = CreateEmailOptions.builder()
-                .from("onboarding@resend.dev")  // dev 위해 resend 제공하는 이메일
-                .to("teemee202@gmail.com")
+                .from(fromEmail)
+                .to(to)
                 .subject(subject)
                 .html(body)
                 .build();
