@@ -22,9 +22,9 @@ public class HttpCookieUtils {
         ResponseCookie cookie = ResponseCookie.from(REFRESH_TOKEN_COOKIE_NAME, refreshToken)
                 .httpOnly(true)    // JavaScript ở Frontend KHÔNG THỂ đọc được cookie này -> Chống XSS
                 .secure(true)     // Set = true nếu chạy HTTPS (trên production bắt buộc phải true)
-                .path("/")         // Cookie có hiệu lực trên toàn bộ domain
+                .path("/api/auth")
                 .maxAge(maxAgeSeconds) // Thời gian sống (3 ngày, tính bằng giây)
-                .sameSite("None")   // Bảo vệ khỏi tấn công CSRF ("Strict" hoặc "Lax")
+                .sameSite("Lax")   // Bảo vệ khỏi tấn công CSRF ("Strict" hoặc "Lax")
                 .build();
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
