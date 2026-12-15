@@ -8,7 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class AuthResult {
-    private String username;
+    private String fullName;
     private String accessToken;
     private String refreshToken;
 

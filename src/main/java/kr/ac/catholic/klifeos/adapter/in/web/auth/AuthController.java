@@ -112,7 +112,7 @@ public class AuthController {
         );
 
         TokenResponse tokenResponse = new TokenResponse(
-                authResult.getUsername(), authResult.getAccessToken());
+                authResult.getFullName(), authResult.getAccessToken());
 
         return ApiResponse.success("로그인 성공", tokenResponse);
 
@@ -131,7 +131,7 @@ public class AuthController {
         );
 
         TokenResponse tokenResponse = new TokenResponse(
-                authResult.getUsername(), authResult.getAccessToken()
+                authResult.getFullName(), authResult.getAccessToken()
         );
 
         return ApiResponse.success("성공", tokenResponse);

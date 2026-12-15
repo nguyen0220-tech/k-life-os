@@ -1,16 +1,16 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
 import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.LoginCommand;
-import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.RefreshToken;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AccountBlockedException;
 import kr.ac.catholic.klifeos.core.exception.AccountInactiveException;
 import kr.ac.catholic.klifeos.core.exception.InvalidCredentialsException;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.AuthResult;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.LoginUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.*;
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import lombok.RequiredArgsConstructor;
 
 import java.time.Clock;
@@ -66,6 +66,10 @@ public class LoginService implements LoginUseCase {
 
         refreshTokenPort.save(refreshToken);
 
-        return new AuthResult(HelperUtils.extractFullName(user.getFirstName(), user.getLastName()), accessToken, refreshTokenStr);
+        return new AuthResult(
+                HelperUtils.extractFullName(user.getFirstName(), user.getLastName()),
+                accessToken,
+                refreshTokenStr
+        );
     }
 }

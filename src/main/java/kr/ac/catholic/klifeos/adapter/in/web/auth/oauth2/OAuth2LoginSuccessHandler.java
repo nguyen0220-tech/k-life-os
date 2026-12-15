@@ -61,7 +61,7 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
                     ApiResponse.success(
                             "구글 로그인이 완료되었습니다.",
                             new TokenResponse(
-                                    result.getUsername(),
+                                    result.getFullName(),
                                     result.getAccessToken()
                             )
                     );

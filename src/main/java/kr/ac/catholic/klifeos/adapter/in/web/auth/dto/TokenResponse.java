@@ -8,6 +8,6 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class TokenResponse {
-    private String username;
+    private String fullName;
     private String accessToken;
 }
