@@ -2,7 +2,6 @@ package kr.ac.catholic.klifeos.core.feature.auth.service;
 
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindPasswordResult;
-import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.VerifyOtpPasswordUseCase;
@@ -18,7 +17,7 @@ public class VerifyOtpPasswordService implements VerifyOtpPasswordUseCase {
 
     @Override
     public String execute(String email, String otp) {
-        String emailNor = HelperUtils.normalizeString(email);
+        String emailNor = email.trim();
 
         if (findPasswordPort.isMaxAttempts(emailNor)) {
             throw new IllegalStateException("코드입력이 제한됩니다. 다시 시도하세요");

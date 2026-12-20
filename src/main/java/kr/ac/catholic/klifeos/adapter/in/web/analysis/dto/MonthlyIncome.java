@@ -1,6 +1,5 @@
 package kr.ac.catholic.klifeos.adapter.in.web.analysis.dto;
 
-import kr.ac.catholic.klifeos.core.feature.analysis.port.in.result.WorkplaceIncomeResult;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

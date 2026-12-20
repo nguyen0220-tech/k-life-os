@@ -1,10 +1,9 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.commom.event.FindPasswordEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.event.FindPasswordEvent;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.FindPasswordLimit;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindPasswordResult;
-import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.TooManyRequestsException;
@@ -32,8 +31,8 @@ public class FindPasswordService implements FindPasswordUseCase {
 
     @Override
     public String execute(String username, String email) {
-        String usernameNor = HelperUtils.normalizeString(username);
-        String emailNor = HelperUtils.normalizeString(email);
+        String usernameNor = username.trim();
+        String emailNor = email.trim();
 
         if (findPasswordPort.isRecentlyRequested(usernameNor)) {
             throw new TooManyRequestsException("3분 후에 시도해주세요");

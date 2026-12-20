@@ -18,6 +18,7 @@ public class WorkShift {
     private String workPlace;
     private LocalTime startTime;
     private LocalTime endTime;
+    private long durationMinutes;
     private LocalDate workingDay;
     private WorkStatus status;
     private boolean endsNextDay;

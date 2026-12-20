@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.core.feature.manager.service;
 
-import kr.ac.catholic.klifeos.commom.event.UserUnblockedEvent;
+import kr.ac.catholic.klifeos.core.feature.manager.event.UserUnblockedEvent;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;

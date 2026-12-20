@@ -1,15 +1,14 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
-import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.feature.auth.event.NewRegistryEvent;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.VerificationUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.AccountVerificationPort;
-import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.AuthenticationPort;
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import lombok.RequiredArgsConstructor;
 
 import java.time.Clock;
@@ -62,7 +61,7 @@ public class VerificationService implements VerificationUseCase {
         User user = verification.getUser();
         publisherPort.publish(
                 new NewRegistryEvent(
-                        HelperUtils.extractFullName(user.getFirstName(), user.getLastName()),
+                        user.getFirstName() + " " + user.getLastName(),
                         user.getEmail(),
                         verification.getCode()));
     }

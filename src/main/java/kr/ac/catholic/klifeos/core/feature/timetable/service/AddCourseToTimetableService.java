@@ -1,6 +1,5 @@
 package kr.ac.catholic.klifeos.core.feature.timetable.service;
 
-import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.domain.Course;
 import kr.ac.catholic.klifeos.core.domain.CourseTime;
 import kr.ac.catholic.klifeos.core.domain.Timetable;
@@ -19,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -45,7 +45,7 @@ public class AddCourseToTimetableService implements AddCourseToTimetableUseCase 
                 courseTimePort.getAllByTimetableId(timetableId);
 
         // rule 2: kiểm tra môn học mới đã tồn tại chưa?
-        String norCourseName = HelperUtils.normalizeCourseName(command.getCourseName());
+        String norCourseName = normalizeToUpperCase(command.getCourseName());
         validateExistingCourseName(existingCourseTimes, norCourseName);
 
         // rule 3: Kiểm tra chồng chéo
@@ -110,7 +110,11 @@ public class AddCourseToTimetableService implements AddCourseToTimetableUseCase 
             CourseTime courseTime = new CourseTime();
             courseTime.setCourse(saveCourse);
             courseTime.updateInfo(
-                    ctc.getStartTime(), ctc.getEndTime(), ctc.getDayOfWeek(), ctc.getLocation(), saveCourse.getType()
+                    ctc.getStartTime(),
+                    ctc.getEndTime(),
+                    ctc.getDayOfWeek(),
+                    normalizeToUpperCase(ctc.getLocation()),
+                    saveCourse.getType()
             );
             courseTimes.add(courseTime);
         }
@@ -139,7 +143,6 @@ public class AddCourseToTimetableService implements AddCourseToTimetableUseCase 
                 }
             }
         }
-
     }
 
     private boolean isOverlapping(
@@ -149,5 +152,11 @@ public class AddCourseToTimetableService implements AddCourseToTimetableUseCase 
             LocalTime end2
     ) {
         return start1.isBefore(end2) && start2.isBefore(end1);
+    }
+
+    public String normalizeToUpperCase(String input) {
+        return input.trim()
+                .replaceAll("\\s+", " ")
+                .toUpperCase(Locale.ROOT);
     }
 }

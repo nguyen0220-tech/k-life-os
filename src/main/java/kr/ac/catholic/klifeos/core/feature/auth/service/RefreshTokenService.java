@@ -1,7 +1,5 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.domain.RefreshToken;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.ResourceNotFoundException;
@@ -9,6 +7,7 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.AuthResult;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.RefreshTokenUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.RefreshTokenPort;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.TokenGeneratorPort;
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import lombok.RequiredArgsConstructor;
 
 import java.time.Clock;
@@ -49,7 +48,7 @@ public class RefreshTokenService implements RefreshTokenUseCase {
         refreshTokenPort.save(newRefreshToken);
 
         return new AuthResult(
-                HelperUtils.extractFullName(refreshToken.getUser().getFirstName(), refreshToken.getUser().getLastName()),
+                refreshToken.getUser().getFirstName() + " " + refreshToken.getUser().getLastName(),
                 accessToken,
                 newRefreshTokenStr);
     }

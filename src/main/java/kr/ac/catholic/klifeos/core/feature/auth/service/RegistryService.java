@@ -1,18 +1,17 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
-import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
-import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
+import kr.ac.catholic.klifeos.core.feature.auth.event.NewRegistryEvent;
 import kr.ac.catholic.klifeos.core.domain.AccountVerification;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.AlreadyExistsException;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.RegistryUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.AccountVerificationPort;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.PasswordEncoderPort;
 import kr.ac.catholic.klifeos.core.feature.manager.port.out.UserPort;
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import lombok.RequiredArgsConstructor;
 
 import java.time.Clock;
@@ -54,7 +53,7 @@ public class RegistryService implements RegistryUseCase {
         User result = userPort.save(newUser);
         verifyUserProcess(result);
 
-        return "회원 가입해 주셔 감사합니다. 이메일 (" + HelperUtils.encodeEmail(newUser.getEmail()) + ")을 확인해 주세요";
+        return "회원 가입해 주셔 감사합니다. 이메일 (" + encodeEmail(newUser.getEmail()) + ")을 확인해 주세요";
 
     }
 
@@ -93,10 +92,24 @@ public class RegistryService implements RegistryUseCase {
         verificationPort.save(verification);
 
         publisherPort.publish(new NewRegistryEvent(
-                HelperUtils.extractFullName(user.getFirstName(), user.getLastName()),
+                user.getFirstName() + " " + user.getLastName(),
                 user.getEmail(),
                 verification.getCode()
         ));
 
+    }
+
+    private String encodeEmail(String email) {
+        StringBuilder rs = new StringBuilder();
+        int domainIndex = email.indexOf("@");
+
+        for (int i = 0; i < email.length(); i++) {
+            if (i == 0 || i == domainIndex - 1 || i >= domainIndex) {
+                rs.append(email.charAt(i));
+            } else {
+                rs.append("*");
+            }
+        }
+        return rs.toString();
     }
 }

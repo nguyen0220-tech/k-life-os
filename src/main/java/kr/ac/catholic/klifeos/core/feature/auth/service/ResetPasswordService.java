@@ -1,6 +1,6 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.commom.event.ResetPasswordSuccessEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.event.ResetPasswordSuccessEvent;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.ResetPasswordCommand;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;

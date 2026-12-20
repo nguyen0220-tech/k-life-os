@@ -52,6 +52,7 @@ type WorkShift {
     workPlace:String!
     startTime: LocalTime!
     endTime: LocalTime!
+    durationMinutes:Int!
     status: WorkStatus!
     conflictCourse: Boolean!                         # trùng giờ học
     conflictShift: Boolean!                         # trùng ca làm

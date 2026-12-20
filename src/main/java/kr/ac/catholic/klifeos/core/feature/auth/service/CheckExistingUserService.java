@@ -1,13 +1,12 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.commom.HelperUtils;
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.CheckExistingCommand;
-import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.CheckExistingType;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.CheckExistingCommand;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.CheckExistingType;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.CheckExistingResult;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.CheckExistingUserUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.AuthenticationPort;
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Map;
@@ -31,7 +30,7 @@ public class CheckExistingUserService implements CheckExistingUserUseCase {
     }
 
     private CheckExistingResult existingByUsername(String username) {
-        if (!HelperUtils.isUsername(username)) {
+        if (!isValidUsername(username)) {
             throw new BadRequestException("아이디 형식이 올바르지 않습니다");
         }
 
@@ -43,8 +42,12 @@ public class CheckExistingUserService implements CheckExistingUserUseCase {
         return new CheckExistingResult(exist, message);
     }
 
+    private boolean isValidUsername(String username) {
+        return username.matches("^[a-zA-Z0-9]+$");
+    }
+
     private CheckExistingResult existingByEmail(String email) {
-        if (!HelperUtils.isEmail(email)) {
+        if (!isValidEmail(email)) {
             throw new BadRequestException("이메일 형식이 올바르지 않습니다");
         }
 
@@ -56,8 +59,12 @@ public class CheckExistingUserService implements CheckExistingUserUseCase {
         return new CheckExistingResult(exist, message);
     }
 
+    private boolean isValidEmail(String email) {
+        return email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+    }
+
     private CheckExistingResult existingByPhone(String phone) {
-        if (!HelperUtils.isPhone(phone)) {
+        if (!isValidPhone(phone)) {
             throw new BadRequestException("전화번호 형식이 올바르지 않습니다");
         }
 
@@ -68,6 +75,11 @@ public class CheckExistingUserService implements CheckExistingUserUseCase {
 
         return new CheckExistingResult(exist, message);
     }
+
+    private boolean isValidPhone(String phone) {
+        return phone.matches("^\\d{9,11}$");
+    }
+
 
     private String buildMessage(CheckExistingType type, String info, boolean existing) {
 

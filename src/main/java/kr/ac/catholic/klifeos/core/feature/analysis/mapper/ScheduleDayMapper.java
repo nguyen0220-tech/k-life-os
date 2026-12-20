@@ -22,6 +22,7 @@ public class ScheduleDayMapper {
 
         workShift.setStartTime(startTime);
         workShift.setEndTime(endTime);
+        workShift.setDurationMinutes(record.getTotalMinutes() + record.getOvertimeMinutes());
         workShift.setWorkingDay(record.getWorkingDay());
         workShift.setEndsNextDay(endTime.isBefore(startTime));
 

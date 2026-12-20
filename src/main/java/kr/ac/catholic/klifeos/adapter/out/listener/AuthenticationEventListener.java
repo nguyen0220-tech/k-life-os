@@ -1,9 +1,9 @@
 package kr.ac.catholic.klifeos.adapter.out.listener;
 
 import kr.ac.catholic.klifeos.adapter.out.external.notification.ResendEmailService;
-import kr.ac.catholic.klifeos.commom.event.FindPasswordEvent;
-import kr.ac.catholic.klifeos.commom.event.FindUsernameEvent;
-import kr.ac.catholic.klifeos.commom.event.NewRegistryEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.event.FindPasswordEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.event.FindUsernameEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.event.NewRegistryEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.event.EventListener;

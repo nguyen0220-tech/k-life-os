@@ -1,6 +1,6 @@
-package kr.ac.catholic.klifeos.commom.event;
+package kr.ac.catholic.klifeos.core.feature.auth.event;
 
-import kr.ac.catholic.klifeos.core.domain.DomainEvent;
+import kr.ac.catholic.klifeos.core.shared.event.DomainEvent;
 
 public record NewRegistryEvent(
         String userFullName,

@@ -27,7 +27,7 @@ public class UploadAvatarService implements UploadAvatarUseCase {
         verificationFile(fileData, contentFile, fileName);
 
         // 1. Upload file lên Cloud
-        FileStorageResult storageResult = fileStoragePort.uploadFile(userId, fileData, fileName);
+        FileStorageResult storageResult = fileStoragePort.uploadFile(userId, fileData);
 
         // 2. Tìm hoặc tạo mới Domain
         UserAvatar userAvatar = userAvatarPort.findByUserId(userId)

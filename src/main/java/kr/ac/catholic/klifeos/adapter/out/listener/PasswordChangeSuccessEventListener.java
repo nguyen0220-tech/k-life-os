@@ -1,8 +1,8 @@
 package kr.ac.catholic.klifeos.adapter.out.listener;
 
 import kr.ac.catholic.klifeos.adapter.out.persistence.auth.data.SDataRefreshTokenRepository;
-import kr.ac.catholic.klifeos.commom.event.ChangePasswordSuccessEvent;
-import kr.ac.catholic.klifeos.commom.event.ResetPasswordSuccessEvent;
+import kr.ac.catholic.klifeos.core.feature.profile.event.ChangePasswordSuccessEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.event.ResetPasswordSuccessEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;

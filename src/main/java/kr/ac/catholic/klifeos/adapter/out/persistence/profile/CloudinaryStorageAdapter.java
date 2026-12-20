@@ -20,7 +20,7 @@ public class CloudinaryStorageAdapter implements FileStoragePort {
     }
 
     @Override
-    public FileStorageResult uploadFile(Long userId, byte[] fileData, String fileName) {
+    public FileStorageResult uploadFile(Long userId, byte[] fileData) {
         try {
             Map<?, ?> result = cloudinary.uploader().upload(
                     fileData, ObjectUtils.asMap(

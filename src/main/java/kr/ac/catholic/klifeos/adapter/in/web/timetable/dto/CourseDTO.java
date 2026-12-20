@@ -1,7 +1,5 @@
 package kr.ac.catholic.klifeos.adapter.in.web.timetable.dto;
 
-import jakarta.persistence.*;
-import kr.ac.catholic.klifeos.adapter.out.persistence.timetable.data.TimetableJpaEntity;
 import kr.ac.catholic.klifeos.core.domain.constant.CourseType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

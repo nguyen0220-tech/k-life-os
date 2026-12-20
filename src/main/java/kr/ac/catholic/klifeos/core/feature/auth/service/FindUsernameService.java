@@ -2,8 +2,7 @@ package kr.ac.catholic.klifeos.core.feature.auth.service;
 
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindUsernameResult;
-import kr.ac.catholic.klifeos.commom.event.FindUsernameEvent;
-import kr.ac.catholic.klifeos.commom.HelperUtils;
+import kr.ac.catholic.klifeos.core.feature.auth.event.FindUsernameEvent;
 import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
@@ -31,7 +30,7 @@ public class FindUsernameService implements FindUsernameUseCase {
 
     @Override
     public String execute(String email) {
-        if (!HelperUtils.isEmail(email)) {
+        if (!isValidEmail(email)) {
             throw new BadRequestException("이메일 형식이 올바르지 않습니다");
         }
 
@@ -58,6 +57,10 @@ public class FindUsernameService implements FindUsernameUseCase {
         ));
 
         return "아이디가 존재하면 이메일이 발송됩니다";
+    }
+
+    private boolean isValidEmail(String email) {
+        return email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
     }
 
     private String generateOtp() {

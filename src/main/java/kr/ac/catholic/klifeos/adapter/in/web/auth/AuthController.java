@@ -7,7 +7,6 @@ import kr.ac.catholic.klifeos.adapter.in.shared.ApiResponse;
 import kr.ac.catholic.klifeos.adapter.in.shared.HttpCookieUtils;
 import kr.ac.catholic.klifeos.adapter.in.web.auth.dto.*;
 import kr.ac.catholic.klifeos.adapter.in.web.interceptor.RateLimit;
-import kr.ac.catholic.klifeos.commom.HelperUtils;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.CheckExistingCommand;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.LoginCommand;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
@@ -53,12 +52,12 @@ public class AuthController {
     private RegistryCommand toRegistryCommand(RegistryRequest request) {
 
         return new RegistryCommand(
-                HelperUtils.normalizeString(request.getUsername()),
-                HelperUtils.normalizeString(request.getPassword()),
+                request.getUsername().trim(),
+                request.getPassword().trim(),
                 request.getEmail(),
                 request.getPhone(),
-                HelperUtils.toUpperCase(request.getFirstName()),
-                HelperUtils.toUpperCase(request.getLastName()),
+                request.getFirstName().trim().toUpperCase(),
+                request.getLastName().trim().toUpperCase(),
                 request.getVisa(),
                 request.getVisaExpire(),
                 request.getTopikLevel(),
@@ -101,8 +100,8 @@ public class AuthController {
         }
 
         LoginCommand command = new LoginCommand(
-                HelperUtils.normalizeString(loginRequest.getUsername()),
-                HelperUtils.normalizeString(loginRequest.getPassword()),
+                loginRequest.getUsername().trim(),
+                loginRequest.getPassword().trim(),
                 deviceId);
 
         AuthResult authResult = loginUseCase.execute(command);

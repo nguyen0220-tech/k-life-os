@@ -76,6 +76,7 @@ public class AnalyseWeekScheduleService implements AnalyseWeekScheduleUseCase {
 
         Long userId = command.getUserId();
         List<WorkRecord> records = getWeekWorkRecords(userId, weekStart, weekEnd);
+        records.forEach(WorkRecord::setWorkTimeDetails);
 
         WeekWorkSummaryResult workSummary = buildWorkSummary(allowedMinutes, records, today);
 
@@ -129,7 +130,6 @@ public class AnalyseWeekScheduleService implements AnalyseWeekScheduleUseCase {
         long planedMinutes = 0;
 
         for (WorkRecord record : records) {
-            record.setWorkTimeDetails();
 
             LocalDate workingDate = record.getWorkingDay();
             DayOfWeek day = workingDate.getDayOfWeek();
