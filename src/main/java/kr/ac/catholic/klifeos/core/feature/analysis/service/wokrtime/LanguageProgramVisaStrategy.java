@@ -1,21 +1,21 @@
-package kr.ac.catholic.klifeos.core.feature.working.service.strategy;
+package kr.ac.catholic.klifeos.core.feature.analysis.service.wokrtime;
 
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.feature.working.port.in.command.ProgramType;
 
-//전문대
-public class AssociateProgramVisaStrategy extends AbstractCalculateWorkingTime
+//어학당
+public class LanguageProgramVisaStrategy extends AbstractCalculateWorkingTime
         implements CalculateAllowedWorkingTimeHandler {
 
-    private static final int TOPIK_CONDITION = 3;
-    private static final Long CER_UNI_MAX_MINUTES = 1800L; //30*60
-    private static final Long NON_CER_UNI_MAX_MINUTES = 1500L; // 25*60
-    private static final Long PENALTY_MINUTES = 600L; //10*60
+    private static final int TOPIK_CONDITION = 2;
+    private static final Long CER_UNI_MAX_MINUTES = 1500L;
+    private static final Long NON_CER_UNI_MAX_MINUTES = 1200L;
+    private static final Long PENALTY_MINUTES = 600L;
 
     @Override
     public ProgramType getProgramType() {
-        return ProgramType.ASSOCIATE;
+        return ProgramType.LANGUAGE;
     }
 
     @Override
@@ -27,4 +27,5 @@ public class AssociateProgramVisaStrategy extends AbstractCalculateWorkingTime
     public Long calculateWorkingTimesForNonCertifiedUniversity(TopikLevel topikLevel, AcademicYear academicYear) {
         return topikLevel.getValue() >= TOPIK_CONDITION ? NON_CER_UNI_MAX_MINUTES : PENALTY_MINUTES;
     }
+
 }

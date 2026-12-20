@@ -156,4 +156,29 @@ public class WorkingJpaMapper {
 
         return domain;
     }
+
+    public static WorkRecord toDomainOnlyWorkPlace(WorkRecordJpaEntity entity) {
+        WorkRecord domain = new WorkRecord();
+
+        domain.setId(entity.getId());
+        WorkingContract contractProxy = toDomainOnlyIdAndPlace(entity.getContract());
+        domain.setContract(contractProxy);
+        domain.setStartTime(entity.getStartTime());
+        domain.setEndTime(entity.getEndTime());
+        domain.setWorkingDay(entity.getWorkingDay());
+        domain.setBreakStartTime(entity.getBreakStartTime());
+        domain.setBreakEndTime(entity.getBreakEndTime());
+        domain.setOvertimeMinutes(entity.getOvertimeMinutes());
+        domain.setNote(entity.getNote());
+
+        return domain;
+    }
+
+    private static WorkingContract toDomainOnlyIdAndPlace(WorkingContractJpaEntity entity) {
+        WorkingContract domain = new WorkingContract();
+        domain.setId(entity.getId());
+        domain.setWorkingPlace(entity.getWorkingPlace());
+
+        return domain;
+    }
 }

@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.feature.working.port.in.command;
+package kr.ac.catholic.klifeos.core.feature.analysis.port.in.command;
 
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
@@ -12,6 +12,8 @@ import lombok.Setter;
 @Setter
 public class CalculateWorkingHoursCommand {
     private Long userId;
+    private Long visaRemainingDays;
+    private Long topikRemainingDays;
     private Visa visa;
     private TopikLevel topikLevel;
     private AcademicYear academicYear;

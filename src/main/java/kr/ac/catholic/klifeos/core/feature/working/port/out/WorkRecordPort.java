@@ -20,7 +20,7 @@ public interface WorkRecordPort {
 
     List<WorkRecord> getThisMonthWorkRecordsByContractIds(List<Long> contractIds, YearMonth yearMonth);
 
-    List<WorkRecord> getWeeklyWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek);
+    List<WorkRecord> getWeekWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek);
 
     List<WorkRecord> getWorkRecordsByContractIdsAndDateRange(List<Long> contractIds, LocalDate rangeStartDate, LocalDate rangeEndDate);
 }

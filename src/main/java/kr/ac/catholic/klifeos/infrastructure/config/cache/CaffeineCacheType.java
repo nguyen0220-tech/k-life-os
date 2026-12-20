@@ -5,7 +5,7 @@ import lombok.Getter;
 @Getter
 public enum CaffeineCacheType {
 
-    // Tên cache, TTL (min), Max size (số lượng bản ghi tối đa)
+    // Tên cache, TTL (min), Max size (số lượng bản ghi tối aaa)
     HOLIDAYS("holidays", 600, 1000);
 
     private final String cacheName;

@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.working.data;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -14,7 +15,6 @@ import java.util.Optional;
 public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEntity, Long> {
     boolean existsByContractIdAndWorkingDay(Long contractId, LocalDate workingDay);
 
-    //    @EntityGraph(attributePaths = {"contract"})
     @Query("""
             SELECT wr
             FROM WorkRecordJpaEntity wr
@@ -49,15 +49,16 @@ public interface SDataWorkRecordRepository extends JpaRepository<WorkRecordJpaEn
             """)
     void deleteWorkRecordByIdDirectly(@Param("id") Long id);
 
+    @EntityGraph(attributePaths = {"contract"})
     @Query("""
             SELECT wr
             FROM WorkRecordJpaEntity wr
-            JOIN WorkingContractJpaEntity wc ON wr.contract = wc
-            WHERE wc.user.id = :userId
+            WHERE wr.contract.user.id = :userId
               AND wr.workingDay BETWEEN :startOfWeek AND :endOfWeek
             """)
-    List<WorkRecordJpaEntity> findWeeklyRecordsWithContract(
+    List<WorkRecordJpaEntity> findRecordsWithContractByRange(
             @Param("userId") Long userId,
             @Param("startOfWeek") LocalDate startOfWeek,
-            @Param("endOfWeek") LocalDate endOfWeek);
+            @Param("endOfWeek") LocalDate endOfWeek
+    );
 }

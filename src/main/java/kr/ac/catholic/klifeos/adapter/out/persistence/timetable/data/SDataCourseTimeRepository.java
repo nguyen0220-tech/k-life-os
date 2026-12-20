@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -26,13 +26,16 @@ public interface SDataCourseTimeRepository extends JpaRepository<CourseTimeJpaEn
     List<CourseTimeJpaEntity> findAllByCourseIds(@Param("courseIds") List<Long> courseIds);
 
     @Query("""
-            SELECT ct
-            FROM CourseTimeJpaEntity ct
-            WHERE ct.course.id IN :courseIds
-              AND ct.dayOfWeek = :today
+                SELECT ct
+                FROM CourseTimeJpaEntity ct
+                JOIN FETCH ct.course c
+                JOIN c.timetable t
+                WHERE t.user.id = :userId
+                  AND t.startDate <= :startDate AND t.endDate >= :endDate
             """)
-    List<CourseTimeJpaEntity> findTodayCourseTimes(
-            @Param("courseIds") List<Long> courseIds,
-            @Param("today") DayOfWeek today
-    );
+    List<CourseTimeJpaEntity> findAllWithCourseByUserIdAndRange(
+            @Param("userId") Long userId,
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate);
+
 }

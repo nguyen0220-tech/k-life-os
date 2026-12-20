@@ -6,7 +6,6 @@ import kr.ac.catholic.klifeos.core.domain.Timetable;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.result.CourseResult;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.result.CourseTimeResult;
 import kr.ac.catholic.klifeos.core.feature.timetable.port.in.result.TimetableResult;
-import kr.ac.catholic.klifeos.core.feature.timetable.port.in.result.TodayCourseResult;
 
 public class TimetableDomainMapper {
     public static TimetableResult toTimetableResult(Timetable timetable) {
@@ -32,15 +31,6 @@ public class TimetableDomainMapper {
         result.setType(course.getType());
 
         return result;
-    }
-
-    public static TodayCourseResult toTodayCourseResult(Course course) {
-        return new TodayCourseResult(
-                course.getId(),
-                course.getCourseName(),
-                course.getCredits(),
-                course.getType()
-        );
     }
 
     public static CourseTimeResult toCourseTimeResult(CourseTime courseTime) {

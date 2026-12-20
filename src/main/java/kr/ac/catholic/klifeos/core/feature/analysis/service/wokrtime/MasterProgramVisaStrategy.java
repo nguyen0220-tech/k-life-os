@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.core.feature.working.service.strategy;
+package kr.ac.catholic.klifeos.core.feature.analysis.service.wokrtime;
 
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;

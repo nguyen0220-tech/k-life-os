@@ -1,8 +1,8 @@
 package kr.ac.catholic.klifeos.adapter.out.persistence.working;
 
-import kr.ac.catholic.klifeos.adapter.out.persistence.working.mapper.WorkingJpaMapper;
 import kr.ac.catholic.klifeos.adapter.out.persistence.working.data.SDataWorkRecordRepository;
 import kr.ac.catholic.klifeos.adapter.out.persistence.working.data.SDataWorkingContractRepository;
+import kr.ac.catholic.klifeos.adapter.out.persistence.working.mapper.WorkingJpaMapper;
 import kr.ac.catholic.klifeos.core.domain.WorkRecord;
 import kr.ac.catholic.klifeos.core.domain.WorkingContract;
 import kr.ac.catholic.klifeos.core.feature.working.port.out.WorkRecordPort;
@@ -101,10 +101,10 @@ public class WorkingPersistenceAdapter
     }
 
     @Override
-    public List<WorkRecord> getWeeklyWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek) {
+    public List<WorkRecord> getWeekWorkRecordsWithContract(Long userId, LocalDate startOfWeek, LocalDate endOfWeek) {
 
-        return workRecordRepository.findWeeklyRecordsWithContract(userId, startOfWeek, endOfWeek).stream()
-                .map(WorkingJpaMapper::toDomainNonUser)
+        return workRecordRepository.findRecordsWithContractByRange(userId, startOfWeek, endOfWeek).stream()
+                .map(WorkingJpaMapper::toDomainOnlyWorkPlace)
                 .toList();
     }
 

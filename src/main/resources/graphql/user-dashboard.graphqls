@@ -1,28 +1,66 @@
-extend type Query{
-    myDashboard:UserDashboard!
+extend type Query {
+    myDashboard: UserDashboard!
 }
 
-type UserDashboard{
-    visa:Visa
-    visaExpire:String
-    topikLevel:TopikLevel
-    topikExpire:String
-    gpa:Float
+type UserDashboard {
+    visa: Visa
+    visaExpire: String
+    visaRemainingDays: Int
+    topikLevel: TopikLevel
+    topikExpire: String
+    topikRemainingDays: Int
+    gpa: Float
 
-    weeklyWorkHours:WeeklyWorkHours!
-    todayCourses: [TodayCourse!]!
+    week: WeekSchedule!
 }
 
-type TodayCourse {
-    id: ID!
+type WeekSchedule {
+    today: Date!
+    weekStart: Date!
+    weekEnd: Date!
+    workSummary: WeekWorkSummary!
+    days: [ScheduleDay!]!                      # luôn 7 phần tử, thứ Hai → Chủ nhật
+    alerts: [Alert!]!                          # trùng lịch, sắp vượt giờ, ca chưa xác nhận
+}
+
+type WeekWorkSummary {
+    allowedWorkMinutes: Int
+    completedWorkMinutes: Int
+    plannedWorkMinutes: Int
+}
+
+type ScheduleDay {
+    date: Date!
+    dayOfWeek: DayOfWeek!
+    courses: [CourseSession!]!
+    shifts: [WorkShift!]!
+}
+
+type CourseSession {
+    timetableId: ID!
+    courseId: ID!
     courseName: String!
-    credits: Int!
-    type: CourseType!
-    courseTimes: [CourseTime!]!
+    startTime: LocalTime!
+    endTime: LocalTime!
+    location:String!
+    type:CourseType!
 }
 
-type WeeklyWorkHours{
-    allowedWorkMinutes:Int
-    totalWorkMinutes:Int
-    timeStatus:String
+type WorkShift {
+    id: ID!
+    contractId:ID!
+    workPlace:String!
+    startTime: LocalTime!
+    endTime: LocalTime!
+    status: WorkStatus!
+    conflictCourse: Boolean!                         # trùng giờ học
+    conflictShift: Boolean!                         # trùng ca làm
+    endsNextDay: Boolean!
+}
+
+type Alert {
+    code: AlertCode!
+    severity: AlertSeverity!                   # mức độ
+    message: String!
+    contractId: ID                             # job liên quan, nếu có
 }

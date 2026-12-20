@@ -1,4 +1,4 @@
-package kr.ac.catholic.klifeos.adapter.in.web.dashboard.dto;
+package kr.ac.catholic.klifeos.adapter.in.web.analysis.dto;
 
 import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
@@ -18,8 +18,10 @@ public class UserDashboard {
     private Long id;
     private Visa visa;
     private LocalDate visaExpire;
+    private Long visaRemainingDays;
     private TopikLevel topikLevel;
     private LocalDate topikExpire;
+    private Long topikRemainingDays;
     private Float gpa;
     private AcademicYear academicYear;
     private Boolean certifiedUniversity;

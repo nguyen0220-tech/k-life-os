@@ -53,9 +53,4 @@ public class ApiResponse<T> {
                 code, message, path, null);
     }
 
-    public static <T> ApiResponse<T> exception(int status, String code, String message, String path, T data) {
-        return new ApiResponse<>(
-                LocalDateTime.now(), status, false
-                , code, message, path, data);
-    }
 }
