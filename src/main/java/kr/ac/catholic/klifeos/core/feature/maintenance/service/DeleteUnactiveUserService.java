@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class DeleteUnactiveUserService implements DeleteUnactiveUserUseCase {
 
-    private static final int LIMIT_DAY = 15;
+    private static final int LIMIT_DAY = 10;
 
     private final Clock clock;
     private final CleanupExpiredDataPort cleanupExpiredDataPort;

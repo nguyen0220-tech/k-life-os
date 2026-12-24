@@ -17,7 +17,7 @@ public class DatabaseCleanupScheduler {
         deleteInvalidRefreshTokenUseCase.execute();
     }
 
-    @Scheduled(cron = "0 44 11 * * *")
+    @Scheduled(cron = "0 00 03 * * *")
     public void cleanupUsers() {
         deleteUnactiveUserUseCase.execute();
     }
