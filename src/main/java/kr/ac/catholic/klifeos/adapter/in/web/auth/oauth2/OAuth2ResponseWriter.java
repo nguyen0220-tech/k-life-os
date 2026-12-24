@@ -36,7 +36,7 @@ public class OAuth2ResponseWriter {
                 .replace("<", "\\u003c");
 
         String targetOrigin =
-                objectMapper.writeValueAsString(frontendOrigin);
+                objectMapper.writeValueAsString(vercelFrontendOrigin);
 
         String safeFallbackMessage =
                 objectMapper.writeValueAsString(fallbackMessage);
