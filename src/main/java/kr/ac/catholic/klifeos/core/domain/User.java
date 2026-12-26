@@ -145,9 +145,14 @@ public class User {
             throw new AccountBlockedException("계정이 잠겼습니다.");
         }
 
-        if (!Boolean.TRUE.equals(this.enabled)) {
+        if (Boolean.FALSE.equals(this.enabled)) {
             throw new AccountInactiveException("계정이 비활성화되었습니다.");
         }
+    }
+
+    public boolean isActive() {
+        return Boolean.TRUE.equals(this.enabled) &&
+                Boolean.FALSE.equals(this.isBlocked);
     }
 
     public boolean isPasswordValid(String password) {

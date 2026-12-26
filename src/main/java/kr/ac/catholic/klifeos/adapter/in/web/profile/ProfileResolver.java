@@ -29,6 +29,7 @@ public class ProfileResolver {
         return new UserProfile(myProfile);
     }
 
+
     @BatchMapping
     public Map<UserProfile, String> avatarUrl(List<UserProfile> dashboards) {
         List<Long> userIds = dashboards.stream()

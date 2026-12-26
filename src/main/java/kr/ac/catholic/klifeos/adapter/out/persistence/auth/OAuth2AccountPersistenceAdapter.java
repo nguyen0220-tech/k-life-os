@@ -27,4 +27,9 @@ public class OAuth2AccountPersistenceAdapter implements OAuth2AccountPort {
                 OAuth2AccountMapper.toEntity(oAuth2Account)
         );
     }
+
+    @Override
+    public boolean existsByUserId(Long userId) {
+        return oAuth2AccountRepository.existsByUser_Id(userId);
+    }
 }

@@ -1,15 +1,16 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.core.feature.auth.event.FindPasswordEvent;
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.FindPasswordLimit;
-import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindPasswordResult;
-import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.TooManyRequestsException;
+import kr.ac.catholic.klifeos.core.feature.auth.event.FindPasswordEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.FindPasswordLimit;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindPasswordResult;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.FindPasswordUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.AuthenticationPort;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.FindPasswordPort;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.OAuth2AccountPort;
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import lombok.RequiredArgsConstructor;
 
 import java.security.SecureRandom;
@@ -22,11 +23,12 @@ import java.util.Optional;
 public class FindPasswordService implements FindPasswordUseCase {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final int ONE_DAY_LIMIT = 3;
-
+    private static final String GENERIC_MESSAGE = "아이디가 존재하면 이메일이 발송됩니다";
 
     private final Clock clock;
     private final FindPasswordPort findPasswordPort;
     private final AuthenticationPort authenticationPort;
+    private final OAuth2AccountPort oAuth2AccountPort;
     private final EventPublisherPort publisherPort;
 
     @Override
@@ -53,11 +55,13 @@ public class FindPasswordService implements FindPasswordUseCase {
         Optional<User> userOpt = authenticationPort.findByUsernameAndEmail(usernameNor, emailNor);
 
         if (userOpt.isEmpty()) {
-            return "아이디가 존재하면 이메일이 발송됩니다";
+            return GENERIC_MESSAGE;
         }
 
         User user = userOpt.get();
-        user.validateUserStatus();
+        if (!user.isActive() || oAuth2AccountPort.existsByUserId(user.getId())) {
+            return GENERIC_MESSAGE;
+        }
 
         FindPasswordResult result = createPasswordResult(user);
 

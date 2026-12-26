@@ -32,4 +32,6 @@ public interface SDataOAuth2AccountRepository extends JpaRepository<OAuth2Accoun
             @Param("from") LocalDateTime from,
             @Param("to") LocalDateTime to
     );
+
+    boolean existsByUser_Id(Long userId);
 }

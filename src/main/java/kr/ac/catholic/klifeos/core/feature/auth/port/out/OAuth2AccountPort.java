@@ -9,4 +9,6 @@ public interface OAuth2AccountPort {
     Optional<OAuth2Account> getOAuth2AccountByProviderAndSub(OAuth2Provider provider, String sub);
 
     void save(OAuth2Account oAuth2Account);
+
+    boolean existsByUserId(Long userId);
 }

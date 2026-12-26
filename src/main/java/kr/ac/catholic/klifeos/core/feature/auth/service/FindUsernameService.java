@@ -1,15 +1,16 @@
 package kr.ac.catholic.klifeos.core.feature.auth.service;
 
-import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
-import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindUsernameResult;
-import kr.ac.catholic.klifeos.core.feature.auth.event.FindUsernameEvent;
-import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.exception.TooManyRequestsException;
+import kr.ac.catholic.klifeos.core.feature.auth.event.FindUsernameEvent;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.result.FindUsernameResult;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.FindUsernameUseCase;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.AuthenticationPort;
 import kr.ac.catholic.klifeos.core.feature.auth.port.out.FindUsernamePort;
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.OAuth2AccountPort;
+import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
+import kr.ac.catholic.klifeos.core.shared.event.EventPublisherPort;
 import lombok.RequiredArgsConstructor;
 
 import java.security.SecureRandom;
@@ -22,9 +23,11 @@ import java.util.Optional;
 public class FindUsernameService implements FindUsernameUseCase {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final int BOUND_RANDOM = 1000000;
+    private static final String GENERIC_MESSAGE = "아이디가 존재하면 이메일이 발송됩니다";
 
     private final Clock clock;
     private final AuthenticationPort authenticationPort;
+    private final OAuth2AccountPort oAuth2AccountPort;
     private final FindUsernamePort findUsernamePort;
     private final EventPublisherPort publisher;
 
@@ -40,11 +43,14 @@ public class FindUsernameService implements FindUsernameUseCase {
 
         Optional<User> userOpt = authenticationPort.getUserByEmail(email);
         if (userOpt.isEmpty()) {
-            return "아이디가 존재하면 이메일이 발송됩니다";
+            return GENERIC_MESSAGE;
         }
 
         User user = userOpt.get();
-        user.validateUserStatus();
+
+        if (!user.isActive() || oAuth2AccountPort.existsByUserId(user.getId())) {
+            return GENERIC_MESSAGE;
+        }
 
         String username = user.getUsername();
         String userEmail = user.getEmail();
@@ -56,7 +62,7 @@ public class FindUsernameService implements FindUsernameUseCase {
                 userEmail, result.getOtp()
         ));
 
-        return "아이디가 존재하면 이메일이 발송됩니다";
+        return GENERIC_MESSAGE;
     }
 
     private boolean isValidEmail(String email) {

@@ -1,5 +1,6 @@
 package kr.ac.catholic.klifeos.core.feature.profile.service;
 
+import kr.ac.catholic.klifeos.core.feature.auth.port.out.OAuth2AccountPort;
 import kr.ac.catholic.klifeos.core.feature.profile.event.ChangePasswordSuccessEvent;
 import kr.ac.catholic.klifeos.core.feature.profile.port.in.command.ChangePasswordCommand;
 import kr.ac.catholic.klifeos.core.shared.annotation.UseCase;
@@ -19,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 public class ChangePasswordService implements ChangePasswordUseCase {
     private final UserProfilePort userProfilePort;
     private final PasswordEncoderPort passwordEncoderPort;
+    private final OAuth2AccountPort oAuth2AccountPort;
     private final TokenGeneratorPort tokenGeneratorPort;
     private final EventPublisherPort publisherPort;
 
@@ -41,6 +43,10 @@ public class ChangePasswordService implements ChangePasswordUseCase {
 
         if (!command.getNewPassword().equals(command.getConfirmPassword())) {
             throw new IllegalArgumentException("새 비밀번호가 일치하지 않습니다.");
+        }
+
+        if (!user.isActive() || oAuth2AccountPort.existsByUserId(user.getId())) {
+            throw new IllegalStateException("구글 연동 계정은 지원하지 않습니다.");
         }
 
         user.setPassword(passwordEncoderPort.encode(command.getNewPassword()));
