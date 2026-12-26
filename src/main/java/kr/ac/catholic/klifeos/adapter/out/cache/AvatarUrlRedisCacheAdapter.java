@@ -44,14 +44,17 @@ public class AvatarUrlRedisCacheAdapter implements AvatarUrlCachePort {
         return cacheMap;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public void cacheAvatars(Map<Long, String> avatarsToCache) {
+        if (avatarsToCache == null || avatarsToCache.isEmpty()) {
+            return;
+        }
         redisTemplate.executePipelined(new SessionCallback<>() {
             @Override
             public <K, V> Object execute(@NonNull RedisOperations<K, V> operations) throws DataAccessException {
 
                 // Ép kiểu operations về String, String an toàn vì ta đang dùng StringRedisTemplate
+                @SuppressWarnings("unchecked")
                 RedisOperations<String, String> stringOps = (RedisOperations<String, String>) operations;
 
                 avatarsToCache.forEach((userId, url) -> {

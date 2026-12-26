@@ -1,9 +1,10 @@
 package kr.ac.catholic.klifeos.adapter.in.web.profile;
 
 import kr.ac.catholic.klifeos.adapter.in.web.profile.dto.UserProfile;
+import kr.ac.catholic.klifeos.core.feature.auth.port.in.usecase.GetOauth2sLinkedByUserIdsUseCase;
+import kr.ac.catholic.klifeos.core.feature.profile.port.in.result.ProfileResult;
 import kr.ac.catholic.klifeos.core.feature.profile.port.in.usecase.GetAvatarUrlsByUserIdsUseCase;
 import kr.ac.catholic.klifeos.core.feature.profile.port.in.usecase.GetMyProfileUseCase;
-import kr.ac.catholic.klifeos.core.feature.profile.port.in.result.ProfileResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
@@ -19,6 +20,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ProfileResolver {
     private final GetMyProfileUseCase myProfileUseCase;
+    private final GetOauth2sLinkedByUserIdsUseCase getOauth2sLinkedByUserIdsUseCase;
     private final GetAvatarUrlsByUserIdsUseCase getAvatarUrlsByUserIdsUseCase;
 
     @PreAuthorize("isAuthenticated()")
@@ -29,22 +31,38 @@ public class ProfileResolver {
         return new UserProfile(myProfile);
     }
 
-
     @BatchMapping
-    public Map<UserProfile, String> avatarUrl(List<UserProfile> dashboards) {
-        List<Long> userIds = dashboards.stream()
-                .map(UserProfile::getId)
-                .toList();
+    public Map<UserProfile, Boolean> oauth2Linked(List<UserProfile> profiles) {
+        List<Long> userIds = getUserIds(profiles);
 
-        Map<Long, String> map = getAvatarUrlsByUserIdsUseCase.execute(userIds);
+        Map<Long, Boolean> map = getOauth2sLinkedByUserIdsUseCase.execute(userIds);
 
-        //null OK
-        Map<UserProfile, String> resultMap = new HashMap<>();
-        for (UserProfile p : dashboards) {
+        Map<UserProfile, Boolean> resultMap = new HashMap<>();
+        for (UserProfile p : profiles) {
             resultMap.put(p, map.get(p.getId()));
         }
 
         return resultMap;
     }
 
+    @BatchMapping
+    public Map<UserProfile, String> avatarUrl(List<UserProfile> profiles) {
+        List<Long> userIds = getUserIds(profiles);
+
+        Map<Long, String> map = getAvatarUrlsByUserIdsUseCase.execute(userIds);
+
+        //null OK
+        Map<UserProfile, String> resultMap = new HashMap<>();
+        for (UserProfile p : profiles) {
+            resultMap.put(p, map.get(p.getId()));
+        }
+
+        return resultMap;
+    }
+
+    private List<Long> getUserIds(List<UserProfile> userProfiles) {
+        return userProfiles.stream()
+                .map(UserProfile::getId)
+                .toList();
+    }
 }

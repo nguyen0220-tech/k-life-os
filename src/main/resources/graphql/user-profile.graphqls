@@ -13,5 +13,6 @@ type UserProfile{
     academicYear:AcademicYear
     certifiedUniversity:Boolean
 
+    oauth2Linked:Boolean!
     avatarUrl:String
 }

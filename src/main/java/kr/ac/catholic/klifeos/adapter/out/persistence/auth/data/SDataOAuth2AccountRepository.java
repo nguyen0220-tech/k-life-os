@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -34,4 +35,11 @@ public interface SDataOAuth2AccountRepository extends JpaRepository<OAuth2Accoun
     );
 
     boolean existsByUser_Id(Long userId);
+
+    @Query("""
+            select oa
+            FROM OAuth2AccountJpaEntity oa
+            WHERE oa.user.id IN :ids
+            """)
+    List<OAuth2AccountJpaEntity> findAllByUserIds(@Param("ids") List<Long> ids);
 }

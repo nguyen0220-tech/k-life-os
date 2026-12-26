@@ -8,6 +8,7 @@ import kr.ac.catholic.klifeos.core.feature.auth.port.out.OAuth2AccountPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -31,5 +32,12 @@ public class OAuth2AccountPersistenceAdapter implements OAuth2AccountPort {
     @Override
     public boolean existsByUserId(Long userId) {
         return oAuth2AccountRepository.existsByUser_Id(userId);
+    }
+
+    @Override
+    public List<OAuth2Account> getAllByUserIds(List<Long> ids) {
+        return oAuth2AccountRepository.findAllByUserIds(ids).stream()
+                .map(OAuth2AccountMapper::toDomainNonUser)
+                .toList();
     }
 }
