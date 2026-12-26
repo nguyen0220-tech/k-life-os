@@ -6,7 +6,6 @@ import kr.ac.catholic.klifeos.core.domain.constant.OAuth2Provider;
 import java.util.Optional;
 
 public interface OAuth2AccountPort {
-    //fetc luon ca user
     Optional<OAuth2Account> getOAuth2AccountByProviderAndSub(OAuth2Provider provider, String sub);
 
     void save(OAuth2Account oAuth2Account);

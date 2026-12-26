@@ -5,8 +5,6 @@ import kr.ac.catholic.klifeos.core.domain.RefreshToken;
 import kr.ac.catholic.klifeos.core.domain.User;
 import kr.ac.catholic.klifeos.core.domain.UserAvatar;
 import kr.ac.catholic.klifeos.core.domain.constant.OAuth2Provider;
-import kr.ac.catholic.klifeos.core.exception.AccountBlockedException;
-import kr.ac.catholic.klifeos.core.exception.AccountInactiveException;
 import kr.ac.catholic.klifeos.core.exception.AccountLinkRequiredException;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.OAuth2LoginCommand;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
@@ -55,7 +53,7 @@ public class OAuth2LoginService implements OAuth2LoginUseCase {
 //        nếu đã liên kết thì tạo access token + refresh token
         if (oAuthOptional.isPresent()) {
             User user = oAuthOptional.get().getUser();
-            validateUserStatus(user);
+            user.validateUserStatus();
 
             return directLogin(user, deviceId);
         }
@@ -88,16 +86,6 @@ public class OAuth2LoginService implements OAuth2LoginUseCase {
         }
 
         return directLogin(savedUser, deviceId);
-    }
-
-    private void validateUserStatus(User user) {
-        if (Boolean.TRUE.equals(user.getIsBlocked())) {
-            throw new AccountBlockedException("계정이 잠겼습니다.");
-        }
-
-        if (!Boolean.TRUE.equals(user.getEnabled())) {
-            throw new AccountInactiveException("계정이 비활성화되었습니다.");
-        }
     }
 
     private RegistryCommand toRegistryCommand(OAuth2LoginCommand command) {

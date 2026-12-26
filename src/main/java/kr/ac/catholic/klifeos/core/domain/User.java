@@ -4,6 +4,8 @@ import kr.ac.catholic.klifeos.core.domain.constant.AcademicYear;
 import kr.ac.catholic.klifeos.core.domain.constant.TopikLevel;
 import kr.ac.catholic.klifeos.core.domain.constant.UserRole;
 import kr.ac.catholic.klifeos.core.domain.constant.Visa;
+import kr.ac.catholic.klifeos.core.exception.AccountBlockedException;
+import kr.ac.catholic.klifeos.core.exception.AccountInactiveException;
 import kr.ac.catholic.klifeos.core.exception.BadRequestException;
 import kr.ac.catholic.klifeos.core.feature.auth.port.in.command.RegistryCommand;
 import lombok.AllArgsConstructor;
@@ -139,8 +141,12 @@ public class User {
     }
 
     public void validateUserStatus() {
-        if (!this.enabled || this.isBlocked) {
-            throw new IllegalStateException("block or unenabled");
+        if (Boolean.TRUE.equals(this.isBlocked)) {
+            throw new AccountBlockedException("계정이 잠겼습니다.");
+        }
+
+        if (!Boolean.TRUE.equals(this.enabled)) {
+            throw new AccountInactiveException("계정이 비활성화되었습니다.");
         }
     }
 
