@@ -18,7 +18,7 @@ import java.util.Map;
 @Component
 @RequiredArgsConstructor
 public class AvatarUrlRedisCacheAdapter implements AvatarUrlCachePort {
-    private static final long TTL_HOURS = 24;
+    private static final Duration CACHE_TTL = Duration.ofHours(240);
     private final StringRedisTemplate redisTemplate;
 
     private String getCacheKey(Long userId) {
@@ -59,7 +59,7 @@ public class AvatarUrlRedisCacheAdapter implements AvatarUrlCachePort {
 
                 avatarsToCache.forEach((userId, url) -> {
                     String key = getCacheKey(userId);
-                    stringOps.opsForValue().set(key, url, Duration.ofHours(TTL_HOURS));
+                    stringOps.opsForValue().set(key, url, CACHE_TTL);
                 });
 
                 // Spring Data Redis yêu cầu hàm này luôn phải return null khi dùng Pipeline
@@ -70,7 +70,7 @@ public class AvatarUrlRedisCacheAdapter implements AvatarUrlCachePort {
 
     @Override
     public void updateSingleAvatarCache(Long userId, String newAvatarUrl) {
-        redisTemplate.opsForValue().set(getCacheKey(userId), newAvatarUrl, Duration.ofHours(TTL_HOURS));
+        redisTemplate.opsForValue().set(getCacheKey(userId), newAvatarUrl, CACHE_TTL);
     }
 }
 

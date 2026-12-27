@@ -21,7 +21,7 @@ public class OAuth2LinkedRedisCacheAdapter implements OAuth2LinkedCachePort {
 
     private final StringRedisTemplate redisTemplate;
 
-    private static final Duration CACHE_TTL = Duration.ofHours(24);
+    private static final Duration CACHE_TTL = Duration.ofHours(360);
 
     private String getCacheKey(Long userId) {
         return RedisKeyPrefix.OAUTH2_LINKED.getPrefix() + userId;

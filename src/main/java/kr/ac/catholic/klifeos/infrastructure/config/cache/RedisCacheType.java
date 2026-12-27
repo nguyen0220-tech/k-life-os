@@ -4,15 +4,15 @@ import lombok.Getter;
 
 @Getter
 public enum RedisCacheType {
-    USER_PROFILE("userProfile", 5 * 60),
-    WORKING_CONTRACTS("workingContracts", 60 * 60),
+    USER_PROFILE("userProfile", 720),
+    WORKING_CONTRACTS("workingContracts", 360),
     ;
 
     private final String cacheName;
-    private final int expireAfterSeconds;
+    private final int expireAfterMinutes;
 
-    RedisCacheType(String cacheName, int expireAfterSeconds) {
+    RedisCacheType(String cacheName, int expireAfterMinutes) {
         this.cacheName = cacheName;
-        this.expireAfterSeconds = expireAfterSeconds;
+        this.expireAfterMinutes = expireAfterMinutes;
     }
 }

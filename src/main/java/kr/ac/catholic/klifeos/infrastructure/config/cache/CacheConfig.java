@@ -33,7 +33,7 @@ public class CacheConfig {
             cacheManager.registerCustomCache(
                     cacheType.getCacheName(),
                     Caffeine.newBuilder()
-                            .expireAfterWrite(Duration.ofMinutes(cacheType.getExpireAfterMinutes()))
+                            .expireAfterWrite(Duration.ofHours(cacheType.getExpireAfterHours()))
                             .maximumSize(cacheType.getMaxSize())
                             .build()
             );
@@ -59,7 +59,7 @@ public class CacheConfig {
             builder.withCacheConfiguration(
                     cacheType.getCacheName(),
                     RedisCacheConfiguration.defaultCacheConfig()
-                            .entryTtl(Duration.ofSeconds(cacheType.getExpireAfterSeconds()))
+                            .entryTtl(Duration.ofMinutes(cacheType.getExpireAfterMinutes()))
                             .serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))
                             .serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(
                                     GenericJacksonJsonRedisSerializer.builder().enableUnsafeDefaultTyping().build()
