@@ -38,30 +38,26 @@ public class GetOauth2sLinkedByUserIdsService implements GetOauth2sLinkedByUserI
         return resultMap;
     }
 
-    private void processCacheMissIds(
-            List<Long> missIds,
-            Map<Long, Boolean> resultMap
-    ) {
+    private void processCacheMissIds(List<Long> missIds, Map<Long, Boolean> resultMap) {
 
-        List<OAuth2Account> accounts =
-                oAuth2AccountPort.getAllByUserIds(missIds);
+        List<OAuth2Account> accounts = oAuth2AccountPort.getAllByUserIds(missIds);
 
-        // 1. Initialize all missed users as not linked
+        // 1. Khởi tạo tất cả user chưa có trong cache với trạng thái chưa liên kết OAuth2
         Map<Long, Boolean> newLinkedToCache = new HashMap<>();
 
         for (Long userId : missIds) {
             newLinkedToCache.put(userId, false);
         }
 
-        // 2. Mark users having OAuth2 accounts as linked
+        // 2. Đánh dấu những user có tài khoản OAuth2 là đã liên kết
         for (OAuth2Account account : accounts) {
             newLinkedToCache.put(account.getUser().getId(), true);
         }
 
-        // 3. Cache both positive and negative results
+        // 3. Lưu cả kết quả đã liên kết và chưa liên kết vào cache
         oAuth2LinkedCachePort.cacheOAuth2s(newLinkedToCache);
 
-        // 4. Merge results
+        // 4. Gộp kết quả cache miss vào kết quả tổng
         resultMap.putAll(newLinkedToCache);
     }
 }

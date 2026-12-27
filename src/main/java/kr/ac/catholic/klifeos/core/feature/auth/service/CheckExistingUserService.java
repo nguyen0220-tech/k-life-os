@@ -77,7 +77,7 @@ public class CheckExistingUserService implements CheckExistingUserUseCase {
     }
 
     private boolean isValidPhone(String phone) {
-        return phone.matches("^\\d{9,11}$");
+        return phone.matches("^01[016789][0-9]{7,8}$");
     }
 
 

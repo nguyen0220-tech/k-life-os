@@ -20,13 +20,11 @@ public class RegistryRequest {
 
     @NotBlank(message = "필수 항목")
     @Email(message = "이메일 형식이 올바르지 않습니다")
-    @Pattern(
-            regexp = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
-            message = "이메일 형식이 올바르지 않습니다")
+    @Pattern(regexp = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$", message = "이메일 형식이 올바르지 않습니다")
     private String email;
 
     @NotBlank(message = "필수 항목")
-    @Pattern(regexp = "^[0-9]{9,11}$", message = "휴대폰 번호는 9~11 숫자 입력하세요")
+    @Pattern(regexp = "^01[016789][0-9]{7,8}$", message = "올바른 휴대폰 번호를 입력하세요")
     private String phone;
 
     @NotEmpty(message = "필수 항목")
